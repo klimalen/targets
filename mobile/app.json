@@ -15,7 +15,7 @@
     },
     "ios": {
       "bundleIdentifier": "com.klimalen.habits",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "supportsTablet": false,
       "config": {
         "usesNonExemptEncryption": false
