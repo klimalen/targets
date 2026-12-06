@@ -428,6 +428,9 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 
 /* SETTINGS MODAL */
 .settings-section{margin-bottom:20px}
+.lang-row{display:flex;gap:8px}
+.lang-btn{flex:1;padding:10px 8px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.lang-btn.active{border-color:var(--accent);background:rgba(124,106,247,.18);color:#fff}
 .settings-section:last-child{margin-bottom:0}
 .settings-section-title{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:10px}
 .settings-user-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:13px 14px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -853,7 +856,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
   <p style="margin-top:24px;color:#7c6af7">Для использования приложения включите JavaScript в браузере.</p>
 </div>
 </noscript>
-<div id="crash-banner" style="display:none;position:fixed;inset:0;background:#0f0f13;z-index:9999;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:40px 20px;font-family:'Segoe UI',system-ui,sans-serif;color:#e8e8f0"><div style="font-size:3rem;margin-bottom:16px">⚠️</div><h2 style="margin:0 0 12px;font-size:1.15rem;font-weight:700">Не удалось загрузить приложение</h2><p style="color:#9090a8;margin:0 0 24px;line-height:1.55;max-width:340px">Проверьте интернет-соединение и обновите страницу. Если проблема повторяется — очистите кэш браузера (Ctrl+Shift+R).</p><button onclick="location.reload()" style="padding:10px 22px;background:#7c6af7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600">Обновить страницу</button></div>
+<div id="crash-banner" style="display:none;position:fixed;inset:0;background:#0f0f13;z-index:9999;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:40px 20px;font-family:'Segoe UI',system-ui,sans-serif;color:#e8e8f0"><div style="font-size:3rem;margin-bottom:16px">⚠️</div><h2 style="margin:0 0 12px;font-size:1.15rem;font-weight:700" data-i18n="Не удалось загрузить приложение">Не удалось загрузить приложение</h2><p style="color:#9090a8;margin:0 0 24px;line-height:1.55;max-width:340px" data-i18n="Проверьте интернет-соединение и обновите страницу. Если проблема повторяется — очистите кэш браузера (Ctrl+Shift+R).">Проверьте интернет-соединение и обновите страницу. Если проблема повторяется — очистите кэш браузера (Ctrl+Shift+R).</p><button onclick="location.reload()" style="padding:10px 22px;background:#7c6af7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600" data-i18n="Обновить страницу">Обновить страницу</button></div>
 <div id="app">
 <div id="skeleton" aria-hidden="true">
   <div class="sk-sidebar">
@@ -900,9 +903,9 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
   </div>
   <div class="desktop-view-switcher">
     <div class="tab-switcher" id="vswDesktop">
-      <button class="tab-btn" data-view="week">Неделя</button>
-      <button class="tab-btn active" data-view="month">Месяц</button>
-      <button class="tab-btn" data-view="year">Год</button>
+      <button class="tab-btn" data-view="week" data-i18n="Неделя">Неделя</button>
+      <button class="tab-btn active" data-view="month" data-i18n="Месяц">Месяц</button>
+      <button class="tab-btn" data-view="year" data-i18n="Год">Год</button>
     </div>
   </div>
   <div class="header-auth" id="headerAuth"></div>
@@ -911,40 +914,40 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 <div class="main-content">
 <aside id="sidebar">
   <div class="sb-section">
-    <div class="sb-title">Быстрая статистика</div>
+    <div class="sb-title" data-i18n="Быстрая статистика">Быстрая статистика</div>
     <div class="qs-list" id="qsList"></div>
-    <button class="stats-link-btn" id="mobileStatsBtn">📊 Подробная статистика →</button>
+    <button class="stats-link-btn" id="mobileStatsBtn" data-i18n="📊 Подробная статистика →">📊 Подробная статистика →</button>
   </div>
   <div class="sb-section" id="todayPlanSection" style="display:none">
-    <div class="sb-title">📅 На сегодня</div>
+    <div class="sb-title" data-i18n="📅 На сегодня">📅 На сегодня</div>
     <div id="todayPlanList"></div>
   </div>
   <div class="sb-section">
-    <div class="sb-title">Мои привычки</div>
+    <div class="sb-title" data-i18n="Мои привычки">Мои привычки</div>
     <div id="habitsList"></div>
-    <button class="btn btn-primary btn-full btn-sm" id="addHabitBtn" style="margin-top:10px">+ Добавить привычку</button>
+    <button class="btn btn-primary btn-full btn-sm" id="addHabitBtn" style="margin-top:10px" data-i18n="+ Добавить привычку">+ Добавить привычку</button>
   </div>
   <div class="filter-section" id="filterSection" style="display:none">
     <div class="filter-header">
-      <div class="filter-title">Фильтр календаря</div>
-      <button class="filter-all-btn" id="filterAllBtn">Все</button>
+      <div class="filter-title" data-i18n="Фильтр календаря">Фильтр календаря</div>
+      <button class="filter-all-btn" id="filterAllBtn" data-i18n="Все">Все</button>
     </div>
     <div class="filter-chips" id="filterChips"></div>
   </div>
   <div class="sb-section" style="margin-top:auto">
     <div id="pwaSidebarSection" style="display:none;margin-bottom:8px">
-      <button class="btn btn-secondary btn-full btn-sm" id="pwaInstallSidebarBtn">📲 Установить приложение</button>
+      <button class="btn btn-secondary btn-full btn-sm" id="pwaInstallSidebarBtn" data-i18n="📲 Установить приложение">📲 Установить приложение</button>
     </div>
-    <button class="btn btn-danger btn-full btn-sm" id="clearDataBtn">🗑 Очистить все данные</button>
+    <button class="btn btn-danger btn-full btn-sm" id="clearDataBtn" data-i18n="🗑 Очистить все данные">🗑 Очистить все данные</button>
   </div>
 </aside>
 
 <main id="main">
   <div class="mobile-view-strip">
     <div class="tab-switcher" id="vswMobile">
-      <button class="tab-btn" data-view="week">Неделя</button>
-      <button class="tab-btn active" data-view="month">Месяц</button>
-      <button class="tab-btn" data-view="year">Год</button>
+      <button class="tab-btn" data-view="week" data-i18n="Неделя">Неделя</button>
+      <button class="tab-btn active" data-view="month" data-i18n="Месяц">Месяц</button>
+      <button class="tab-btn" data-view="year" data-i18n="Год">Год</button>
     </div>
   </div>
   <div class="cal-toolbar">
@@ -952,7 +955,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
       <button class="nav-btn" id="prevBtn">‹</button>
       <div class="cal-title" id="calTitle"></div>
       <button class="nav-btn" id="nextBtn">›</button>
-      <button class="today-btn" id="todayBtn">Сегодня</button>
+      <button class="today-btn" id="todayBtn" data-i18n="Сегодня">Сегодня</button>
     </div>
   </div>
   <div id="cal-scroll">
@@ -961,15 +964,15 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
     </div>
     <div id="welcome-banner">
       <div class="wb-top-row">
-        <button class="wb-btn" id="wbAddBtn">+ Добавить привычку</button>
+        <button class="wb-btn" id="wbAddBtn" data-i18n="+ Добавить привычку">+ Добавить привычку</button>
         <span class="wb-emoji">🌱</span>
       </div>
-      <div class="wb-title">Начните планировать и отслеживать привычки</div>
-      <div class="wb-desc">Добавьте первую привычку, запланируйте дни выполнения и смотрите прогресс в реальном времени. Это займёт меньше минуты!</div>
+      <div class="wb-title" data-i18n="Начните планировать и отслеживать привычки">Начните планировать и отслеживать привычки</div>
+      <div class="wb-desc" data-i18n="Добавьте первую привычку, запланируйте дни выполнения и смотрите прогресс в реальном времени. Это займёт меньше минуты!">Добавьте первую привычку, запланируйте дни выполнения и смотрите прогресс в реальном времени. Это займёт меньше минуты!</div>
       <div class="wb-dots">
-        <div class="wb-dot"><div class="wb-dot-icon">📅</div><span>Планируй выполнение на будущие дни</span></div>
-        <div class="wb-dot"><div class="wb-dot-icon">✅</div><span>Отмечай выполнение прямо в календаре</span></div>
-        <div class="wb-dot"><div class="wb-dot-icon">🔥</div><span>Следи за стриками и соблюдением плана</span></div>
+        <div class="wb-dot"><div class="wb-dot-icon">📅</div><span data-i18n="Планируй выполнение на будущие дни">Планируй выполнение на будущие дни</span></div>
+        <div class="wb-dot"><div class="wb-dot-icon">✅</div><span data-i18n="Отмечай выполнение прямо в календаре">Отмечай выполнение прямо в календаре</span></div>
+        <div class="wb-dot"><div class="wb-dot-icon">🔥</div><span data-i18n="Следи за стриками и соблюдением плана">Следи за стриками и соблюдением плана</span></div>
       </div>
     </div>
     <div id="inline-stats"></div>
@@ -977,7 +980,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 </main>
 
 <aside id="stats-panel">
-  <div class="stats-hdr">📊 Статистика</div>
+  <div class="stats-hdr" data-i18n="📊 Статистика">📊 Статистика</div>
   <div class="stats-body-inner" id="statsPanelBody"></div>
 </aside>
 </div>
@@ -986,15 +989,15 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 <!-- Stats screen mobile -->
 <div id="stats-screen">
   <div class="ss-header">
-    <button class="ss-back" id="statsBackBtn">‹ Назад</button>
-    <div class="ss-title">📊 Статистика</div>
+    <button class="ss-back" id="statsBackBtn" data-i18n="‹ Назад">‹ Назад</button>
+    <div class="ss-title" data-i18n="📊 Статистика">📊 Статистика</div>
   </div>
   <div class="ss-toolbar">
     <div class="ss-toolbar-row">
       <div class="tab-switcher" id="vswStats">
-        <button class="tab-btn" data-view="week">Неделя</button>
-        <button class="tab-btn active" data-view="month">Месяц</button>
-        <button class="tab-btn" data-view="year">Год</button>
+        <button class="tab-btn" data-view="week" data-i18n="Неделя">Неделя</button>
+        <button class="tab-btn active" data-view="month" data-i18n="Месяц">Месяц</button>
+        <button class="tab-btn" data-view="year" data-i18n="Год">Год</button>
       </div>
     </div>
     <div class="ss-toolbar-row">
@@ -1002,7 +1005,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
         <button class="nav-btn" id="ssPrevBtn">‹</button>
         <div class="ss-cal-title" id="ssCalTitle"></div>
         <button class="nav-btn" id="ssNextBtn">›</button>
-        <button class="today-btn" id="ssTodayBtn">Сегодня</button>
+        <button class="today-btn" id="ssTodayBtn" data-i18n="Сегодня">Сегодня</button>
       </div>
     </div>
   </div>
@@ -1012,13 +1015,13 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 <!-- Feedback screen -->
 <div id="feedback-screen">
   <div class="fb-header">
-    <button class="fb-back" id="fbBackBtn">‹ Назад</button>
-    <div class="fb-title">💬 Обратная связь</div>
+    <button class="fb-back" id="fbBackBtn" data-i18n="‹ Назад">‹ Назад</button>
+    <div class="fb-title" data-i18n="💬 Обратная связь">💬 Обратная связь</div>
   </div>
   <div class="fb-body">
-    <div class="fb-desc">Расскажите, что можно улучшить, или сообщите об ошибке. Мы читаем каждое сообщение!</div>
-    <textarea class="fb-textarea" id="fbMessage" placeholder="Ваше сообщение..." maxlength="2000"></textarea>
-    <button class="fb-submit" id="fbSubmitBtn">Отправить</button>
+    <div class="fb-desc" data-i18n="Расскажите, что можно улучшить, или сообщите об ошибке. Мы читаем каждое сообщение!">Расскажите, что можно улучшить, или сообщите об ошибке. Мы читаем каждое сообщение!</div>
+    <textarea class="fb-textarea" id="fbMessage" placeholder="Ваше сообщение..." data-i18n-placeholder="Ваше сообщение..." maxlength="2000"></textarea>
+    <button class="fb-submit" id="fbSubmitBtn" data-i18n="Отправить">Отправить</button>
   </div>
 </div>
 
@@ -1026,20 +1029,20 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 <div id="reset-pw-screen">
   <div class="reset-pw-card">
     <div class="reset-pw-logo">🌿</div>
-    <div class="reset-pw-title">Новый пароль</div>
-    <div class="reset-pw-sub">Придумайте новый пароль для вашего аккаунта</div>
+    <div class="reset-pw-title" data-i18n="Новый пароль">Новый пароль</div>
+    <div class="reset-pw-sub" data-i18n="Придумайте новый пароль для вашего аккаунта">Придумайте новый пароль для вашего аккаунта</div>
     <div class="auth-error" id="resetPwError"></div>
     <div class="auth-info" id="resetPwSuccess"></div>
     <div class="form-group">
-      <label class="form-label">Новый пароль</label>
-      <input class="form-input" id="resetPwInput" type="password" autocomplete="new-password" placeholder="Минимум 6 символов">
+      <label class="form-label" data-i18n="Новый пароль">Новый пароль</label>
+      <input class="form-input" id="resetPwInput" type="password" autocomplete="new-password" placeholder="Минимум 6 символов" data-i18n-placeholder="Минимум 6 символов">
     </div>
     <div class="form-group">
-      <label class="form-label">Повторите пароль</label>
-      <input class="form-input" id="resetPwConfirm" type="password" autocomplete="new-password" placeholder="Повторите пароль">
+      <label class="form-label" data-i18n="Повторите пароль">Повторите пароль</label>
+      <input class="form-input" id="resetPwConfirm" type="password" autocomplete="new-password" placeholder="Повторите пароль" data-i18n-placeholder="Повторите пароль">
     </div>
     <button class="auth-submit-btn" id="resetPwSubmitBtn">
-      <span class="auth-btn-text">Сохранить пароль</span>
+      <span class="auth-btn-text" data-i18n="Сохранить пароль">Сохранить пароль</span>
       <div class="auth-spinner"></div>
     </button>
   </div>
@@ -1051,17 +1054,17 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
   <div class="pwa-top">
     <div class="pwa-icon">🌿</div>
     <div>
-      <div class="pwa-title">Установить приложение</div>
-      <div class="pwa-desc">Добавьте Habits на главный экран для быстрого доступа</div>
+      <div class="pwa-title" data-i18n="Установить приложение">Установить приложение</div>
+      <div class="pwa-desc" data-i18n="Добавьте Habits на главный экран для быстрого доступа">Добавьте Habits на главный экран для быстрого доступа</div>
     </div>
   </div>
   <div class="pwa-ios-hint" id="pwaIosHint" style="display:none">
     <span style="font-size:1.1rem;flex-shrink:0">ℹ️</span>
-    <span>Нажмите <strong>Поделиться</strong> (кнопка <strong>⎙</strong> внизу Safari), затем выберите <strong>«На экран «Домой»»</strong></span>
+    <span id="pwaIosHintText">Нажмите <strong>Поделиться</strong> (кнопка <strong>⎙</strong> внизу Safari), затем выберите <strong>«На экран «Домой»»</strong></span>
   </div>
   <div class="pwa-actions">
-    <button class="btn btn-ghost btn-sm" id="pwaDismissBtn">Не сейчас</button>
-    <button class="btn btn-primary btn-sm" id="pwaInstallBtn">📲 Добавить</button>
+    <button class="btn btn-ghost btn-sm" id="pwaDismissBtn" data-i18n="Не сейчас">Не сейчас</button>
+    <button class="btn btn-primary btn-sm" id="pwaInstallBtn" data-i18n="📲 Добавить">📲 Добавить</button>
   </div>
 </div>
 
@@ -1078,48 +1081,48 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 </div>
 
 <!-- Onboarding Modal -->
-<div id="onboarding-overlay" role="dialog" aria-modal="true" aria-label="Добро пожаловать в Habits">
+<div id="onboarding-overlay" role="dialog" aria-modal="true" aria-label="Добро пожаловать в Habits" data-i18n-aria="Добро пожаловать в Habits">
   <div class="onb-card" id="onbCard">
-    <button class="onb-close" id="onbCloseBtn" aria-label="Закрыть">✕</button>
+    <button class="onb-close" id="onbCloseBtn" aria-label="Закрыть" data-i18n-aria="Закрыть">✕</button>
     <div class="onb-body">
       <div class="onb-hero">
         <span class="onb-emoji">🌿</span>
-        <div class="onb-title">Добро пожаловать<br>в <span>Habits!</span></div>
-        <p class="onb-subtitle" style="margin-top:8px">Трекер привычек с планированием, статистикой, геймификацией и стриками</p>
+        <div class="onb-title" id="onbTitle">Добро пожаловать<br>в <span>Habits!</span></div>
+        <p class="onb-subtitle" style="margin-top:8px" data-i18n="Трекер привычек с планированием, статистикой, геймификацией и стриками">Трекер привычек с планированием, статистикой, геймификацией и стриками</p>
       </div>
 
       <div class="onb-steps">
         <div class="onb-step">
           <div class="onb-step-num">1</div>
           <div class="onb-step-text">
-            <div class="onb-step-title">Создай привычку</div>
-            <div class="onb-step-desc">Выбери название, эмодзи и задай цель — например, бегать 3 раза в неделю</div>
+            <div class="onb-step-title" data-i18n="Создай привычку">Создай привычку</div>
+            <div class="onb-step-desc" data-i18n="Выбери название, эмодзи и задай цель — например, бегать 3 раза в неделю">Выбери название, эмодзи и задай цель — например, бегать 3 раза в неделю</div>
           </div>
         </div>
         <div class="onb-step">
           <div class="onb-step-num">2</div>
           <div class="onb-step-text">
-            <div class="onb-step-title">Отмечай выполнение</div>
-            <div class="onb-step-desc">Нажимай на дни в календаре — и фиксируй каждое выполнение</div>
+            <div class="onb-step-title" data-i18n="Отмечай выполнение">Отмечай выполнение</div>
+            <div class="onb-step-desc" data-i18n="Нажимай на дни в календаре — и фиксируй каждое выполнение">Нажимай на дни в календаре — и фиксируй каждое выполнение</div>
           </div>
         </div>
         <div class="onb-step">
           <div class="onb-step-num">3</div>
           <div class="onb-step-text">
-            <div class="onb-step-title">Следи за прогрессом</div>
-            <div class="onb-step-desc">Накапливай стрики, смотри аналитику и получай достижения</div>
+            <div class="onb-step-title" data-i18n="Следи за прогрессом">Следи за прогрессом</div>
+            <div class="onb-step-desc" data-i18n="Накапливай стрики, смотри аналитику и получай достижения">Накапливай стрики, смотри аналитику и получай достижения</div>
           </div>
         </div>
         <div class="onb-step">
           <div class="onb-step-num">4</div>
           <div class="onb-step-text">
-            <div class="onb-step-title">Планируй заранее</div>
-            <div class="onb-step-desc">Нажми на будущую дату — отметь, что планируешь сделать. Это помогает не забыть и видеть план в календаре</div>
+            <div class="onb-step-title" data-i18n="Планируй заранее">Планируй заранее</div>
+            <div class="onb-step-desc" data-i18n="Нажми на будущую дату — отметь, что планируешь сделать. Это помогает не забыть и видеть план в календаре">Нажми на будущую дату — отметь, что планируешь сделать. Это помогает не забыть и видеть план в календаре</div>
           </div>
         </div>
       </div>
 
-      <button class="onb-cta" id="onbCtaBtn">
+      <button class="onb-cta" id="onbCtaBtn" data-i18n="✨ Добавить привычку">
         ✨ Добавить привычку
       </button>
     </div>
@@ -1140,6 +1143,333 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 
 <script>
 'use strict';
+
+/* I18N_DICT_START */
+const LANG_KEY='habitcal_lang';
+function detectLang(){
+  try{
+    const saved=localStorage.getItem(LANG_KEY);
+    if(saved==='ru'||saved==='en')return saved;
+  }catch(e){}
+  const primary=(navigator.language||(navigator.languages&&navigator.languages[0])||'en').toLowerCase();
+  return primary.startsWith('ru')?'ru':'en';
+}
+let lang=detectLang();
+const EN={
+  "Пн": "Mon",
+  "Вт": "Tue",
+  "Ср": "Wed",
+  "Чт": "Thu",
+  "Пт": "Fri",
+  "Сб": "Sat",
+  "Вс": "Sun",
+  "Понедельник": "Monday",
+  "Вторник": "Tuesday",
+  "Среда": "Wednesday",
+  "Четверг": "Thursday",
+  "Пятница": "Friday",
+  "Суббота": "Saturday",
+  "Воскресенье": "Sunday",
+  "воскресенье": "Sunday",
+  "понедельник": "Monday",
+  "вторник": "Tuesday",
+  "среду": "Wednesday",
+  "четверг": "Thursday",
+  "пятницу": "Friday",
+  "субботу": "Saturday",
+  "Январь": "January",
+  "Февраль": "February",
+  "Март": "March",
+  "Апрель": "April",
+  "Май": "May",
+  "Июнь": "June",
+  "Июль": "July",
+  "Август": "August",
+  "Сентябрь": "September",
+  "Октябрь": "October",
+  "Ноябрь": "November",
+  "Декабрь": "December",
+  "января": "Jan",
+  "февраля": "Feb",
+  "марта": "Mar",
+  "апреля": "Apr",
+  "мая": "May",
+  "июня": "Jun",
+  "июля": "Jul",
+  "августа": "Aug",
+  "сентября": "Sep",
+  "октября": "Oct",
+  "ноября": "Nov",
+  "декабря": "Dec",
+  "Неделя": "Week",
+  "Месяц": "Month",
+  "Год": "Year",
+  "Неделю": "Week",
+  "неделю": "this week",
+  "месяц": "this month",
+  "год": "this year",
+  "неделя": "this week",
+  "в нед.": "/ week",
+  "в мес.": "/ month",
+  "в год": "/ year",
+  "за неделю": "this week",
+  "за месяц": "this month",
+  "за год": "this year",
+  "Сегодня": "Today",
+  "‹ Назад": "‹ Back",
+  "Все": "All",
+  "Быстрая статистика": "Quick stats",
+  "📊 Подробная статистика →": "📊 Full statistics →",
+  "📅 На сегодня": "📅 Today",
+  "Мои привычки": "My habits",
+  "+ Добавить привычку": "+ Add habit",
+  "Фильтр календаря": "Calendar filter",
+  "📲 Установить приложение": "📲 Install app",
+  "🗑 Очистить все данные": "🗑 Clear all data",
+  "Начните планировать и отслеживать привычки": "Start planning and tracking habits",
+  "Добавьте первую привычку, запланируйте дни выполнения и смотрите прогресс в реальном времени. Это займёт меньше минуты!": "Add your first habit, plan the days, and watch your progress. It takes less than a minute.",
+  "Планируй выполнение на будущие дни": "Plan upcoming days",
+  "Отмечай выполнение прямо в календаре": "Mark days right on the calendar",
+  "Следи за стриками и соблюдением плана": "Watch streaks and how you follow the plan",
+  "📊 Статистика": "📊 Statistics",
+  "Статистика": "Statistics",
+  "💬 Обратная связь": "💬 Feedback",
+  "Расскажите, что можно улучшить, или сообщите об ошибке. Мы читаем каждое сообщение!": "Tell us what to improve, or report a bug. We read every message.",
+  "Ваше сообщение...": "Your message...",
+  "Отправить": "Send",
+  "Новый пароль": "New password",
+  "Придумайте новый пароль для вашего аккаунта": "Choose a new password for your account",
+  "Повторите пароль": "Repeat password",
+  "Минимум 6 символов": "At least 6 characters",
+  "Сохранить пароль": "Save password",
+  "Установить приложение": "Install the app",
+  "Добавьте Habits на главный экран для быстрого доступа": "Add Habits to your home screen for quick access",
+  "Не сейчас": "Not now",
+  "📲 Добавить": "📲 Add",
+  "Добро пожаловать<br>в <span>Habits!</span>": "Welcome<br>to <span>Habits!</span>",
+  "Трекер привычек с планированием, статистикой, геймификацией и стриками": "A habit tracker with planning, stats, milestones and streaks",
+  "Создай привычку": "Create a habit",
+  "Выбери название, эмодзи и задай цель — например, бегать 3 раза в неделю": "Pick a name, an emoji and a goal — for example, run 3 times a week",
+  "Отмечай выполнение": "Mark it done",
+  "Нажимай на дни в календаре — и фиксируй каждое выполнение": "Tap days on the calendar and log each time you do it",
+  "Следи за прогрессом": "Watch your progress",
+  "Накапливай стрики, смотри аналитику и получай достижения": "Build streaks, check the stats and earn milestones",
+  "Планируй заранее": "Plan ahead",
+  "Нажми на будущую дату — отметь, что планируешь сделать. Это помогает не забыть и видеть план в календаре": "Tap a future date and mark what you plan to do. It keeps the plan on the calendar.",
+  "✨ Добавить привычку": "✨ Add a habit",
+  "Закрыть": "Close",
+  "Добро пожаловать в Habits": "Welcome to Habits",
+  "Не удалось загрузить приложение": "Could not load the app",
+  "Проверьте интернет-соединение и обновите страницу. Если проблема повторяется — очистите кэш браузера (Ctrl+Shift+R).": "Check your connection and refresh. If it keeps happening, reload the page.",
+  "Обновить страницу": "Refresh",
+  "Нажмите <strong>Поделиться</strong> (кнопка <strong>⎙</strong> внизу Safari), затем выберите <strong>«На экран «Домой»»</strong>": "Tap <strong>Share</strong> (the <strong>⎙</strong> button at the bottom of Safari), then choose <strong>Add to Home Screen</strong>",
+  "Войти": "Log in",
+  "Регистрация": "Sign up",
+  "Настройки": "Settings",
+  "⚙️ Настройки": "⚙️ Settings",
+  "Язык": "Language",
+  "Синхронизация...": "Syncing...",
+  "Синхронизировано": "Synced",
+  "Зачем создавать профиль?": "Why create a profile?",
+  "Сохраняйте и планируйте свои привычки": "Save your habits and plan them",
+  "Возвращайтесь к ним с любого устройства": "Open them on any device",
+  "Отслеживайте прогресс и результаты": "Track progress and results",
+  "Введите email вашего аккаунта — мы отправим ссылку для смены пароля.": "Enter your account email and we will send a link to change the password.",
+  "Пароль": "Password",
+  "Отправить ссылку": "Send link",
+  "Забыли пароль?": "Forgot password?",
+  "Создать аккаунт": "Create account",
+  "Сброс пароля": "Reset password",
+  "Нажимая «Создать аккаунт», вы соглашаетесь с": "By tapping “Create account”, you agree to the",
+  "условиями использования": "Terms of Use",
+  "политикой конфиденциальности": "Privacy Policy",
+  "и": "and",
+  "Введите корректный email-адрес.": "Enter a valid email address.",
+  "Введите пароль.": "Enter a password.",
+  "Ваш пароль": "Your password",
+  "Пароль слишком короткий. Минимум 6 символов.": "Password is too short. At least 6 characters.",
+  "Добро пожаловать! 👋": "Welcome! 👋",
+  "Аккаунт создан! Добро пожаловать 🎉": "Account created! Welcome 🎉",
+  "Проверьте почту для подтверждения аккаунта": "Check your email to confirm the account",
+  "Письмо отправлено! Проверьте почту и перейдите по ссылке.": "Email sent. Check your inbox and open the link.",
+  "Пароль успешно изменён! Сейчас выполним вход...": "Password updated. Signing you in...",
+  "Пароль изменён. Добро пожаловать! 🔐": "Password updated. Welcome back.",
+  "Пароль успешно изменён!": "Password updated.",
+  "Пароли не совпадают.": "Passwords do not match.",
+  "Профиль": "Profile",
+  "✅ Авторизован": "✅ Signed in",
+  "Ваши привычки автоматически синхронизируются между всеми устройствами, где вы вошли в аккаунт.": "Your habits sync across every device where you are signed in.",
+  "Аккаунт": "Account",
+  "🔑 Сменить пароль": "🔑 Change password",
+  "🚪 Выйти из аккаунта": "🚪 Log out",
+  "⚠️ Опасная зона": "⚠️ Danger zone",
+  "Удаление профиля необратимо. Все привычки и история будут удалены с сервера.": "Deleting the profile cannot be undone. All habits and history will be removed from the server.",
+  "🗑 Удалить профиль": "🗑 Delete profile",
+  "Версия 2.5.": "Version 2.5.",
+  "Связаться": "Contact",
+  "Удалить профиль?": "Delete profile?",
+  "Все ваши привычки и история выполнения будут безвозвратно удалены. Это действие нельзя отменить.": "All your habits and history will be deleted permanently. This cannot be undone.",
+  "🔑 Смена пароля": "🔑 Change password",
+  "Повторите новый пароль": "Repeat the new password",
+  "Отмена": "Cancel",
+  "Сохранить": "Save",
+  "Вы вышли из аккаунта": "You have logged out",
+  "Профиль удалён": "Profile deleted",
+  "Не удалось удалить профиль. Попробуйте позже.": "Could not delete the profile. Try again later.",
+  "Напишите сообщение": "Write a message",
+  "Отправка...": "Sending...",
+  "Спасибо за обратную связь! 💜": "Thanks for the feedback.",
+  "Не удалось отправить. Попробуйте позже.": "Could not send. Try again later.",
+  "Произошла ошибка. Попробуйте позже.": "Something went wrong. Try again later.",
+  "Неверный email или пароль.": "Wrong email or password.",
+  "Этот email уже зарегистрирован. Попробуйте войти.": "This email is already registered. Try logging in.",
+  "Пользователь не найден.": "User not found.",
+  "Email не подтверждён. Проверьте почту.": "Email is not confirmed. Check your inbox.",
+  "Новый пароль должен отличаться от текущего.": "The new password must be different from the current one.",
+  "Слишком много попыток. Подождите немного.": "Too many attempts. Wait a moment.",
+  "Нет соединения с сервером. Проверьте интернет.": "No connection to the server. Check your internet.",
+  "Не удалось выполнить действие. Попробуйте позже.": "Could not complete that. Try again later.",
+  "Проверяем ссылку...": "Checking the link...",
+  "Ссылка для сброса пароля устарела. Запросите новую.": "The reset link has expired. Request a new one.",
+  "Ссылка недействительна. Запросите новую.": "The link is invalid. Request a new one.",
+  "Переносим ваши данные в облако...": "Moving your data to the cloud...",
+  "Данные успешно перенесены в облако ☁️": "Your data is in the cloud.",
+  "Не удалось перенести данные: превышено время ожидания": "Could not move your data: the server took too long",
+  "Не удалось перенести часть данных. Данные на устройстве сохранены.": "Some data could not be moved. It is still saved on this device.",
+  "Превышено время ожидания сервера": "The server took too long",
+  "Не удалось загрузить данные с сервера": "Could not load data from the server",
+  "Не удалось сохранить отметку": "Could not save the checkmark",
+  "Не удалось сохранить план": "Could not save the plan",
+  "Календарь Привычек": "Habit Calendar",
+  "Вы справились! Продолжайте в том же духе!": "You did it. Keep going.",
+  "Отличная работа! Вы двигаетесь к цели!": "Nice work. You are moving toward the goal.",
+  "Так держать! Последовательность — ключ к успеху!": "Keep it up. Showing up is what makes it stick.",
+  "Вы доказали себе, что это возможно! 💪": "You proved to yourself that this is possible.",
+  "Цель достигнута!": "Goal reached!",
+  "Цель {period} выполнена": "Goal for {period} complete",
+  "{n} раз {period} — выполнено": "{n} times {period} — done",
+  "🙌 Я молодец!": "🙌 Nice work!",
+  "🎯 Цель «{name}» тоже достигнута!": "🎯 Goal “{name}” is complete too!",
+  "Нет привычек": "No habits",
+  "Привычки": "Habits",
+  "Выполнений за всё время": "All-time checkmarks",
+  "Успех прошлой недели": "Last week's success",
+  "Количество активных привычек, которые вы сейчас отслеживаете.": "How many active habits you are tracking right now.",
+  "Суммарное количество отметок выполнения по всем привычкам за всё время.": "Every checkmark across all habits, all time.",
+  "Средний процент выполнения целей за прошлую неделю. Учитываются только привычки с заданными целями.": "Average goal completion for last week. Only habits with a goal count.",
+  "Подробнее": "Details",
+  "Добавьте первую привычку, чтобы начать отслеживать прогресс": "Add your first habit to start tracking",
+  "Нет данных": "No data",
+  "Добавьте привычки, чтобы видеть статистику": "Add habits to see statistics",
+  "🌱 Создать первую привычку": "🌱 Create your first habit",
+  "Создайте первую привычку — и начните отмечать!": "Create your first habit and start checking days.",
+  "Тепловая карта": "Heat map",
+  "🔥 Стрики": "🔥 Streaks",
+  "🔥 Текущая серия": "🔥 Current streak",
+  " — сколько дней подряд вы выполняете привычку прямо сейчас.": " — how many days in a row you have done this habit.",
+  "⭐ Максимальная серия": "⭐ Longest streak",
+  " — самая длинная непрерывная серия за всё время.": " — the longest uninterrupted run.",
+  "Меньше ": "Less ",
+  " Больше": " More",
+  "📈 Аналитика": "📈 Insights",
+  "Продолжайте отмечать привычки — мы накапливаем статистику и скоро здесь появится подробная аналитика!": "Keep checking habits. We are collecting stats, and a fuller picture will show up here soon.",
+  "Лучший день недели": "Best day of the week",
+  "Самая стабильная": "Most consistent",
+  "ВЫПОЛНЕНИЕ ПО НЕДЕЛЯМ": "COMPLETION BY WEEK",
+  "Улучшите показатели на ": "Raise your score by ",
+  ", чтобы получить ранг ": " to reach ",
+  "📅 Следование плану": "📅 Following the plan",
+  "По плану": "On plan",
+  "Вне плана": "Off plan",
+  "Пропущено": "Missed",
+  "Выполнено по плану": "Done as planned",
+  "Выполнено внепланово": "Done off plan",
+  "Пропущено из плана": "Missed from the plan",
+  "Чемпион": "Champion",
+  "Высшая лига": "Top league",
+  "Стабильный темп": "Steady pace",
+  "Разгон": "Building up",
+  "На старте": "Just starting",
+  "Абсолютный максимум! Вы покоряете свои цели.": "Top of the table. You are hitting your goals.",
+  "Ваша дисциплина — пример для подражания.": "Your consistency stands out.",
+  "Вы нашли свой ритм — привычки работают на вас.": "You found your rhythm. The habits are working.",
+  "Набираете обороты — каждый день прибавляет темп!": "You are picking up speed. Every day adds momentum.",
+  "Главное — начать. А вы уже это сделали!": "Starting is the hard part. You already did.",
+  "✓ Готово": "✓ Done",
+  "Отметить": "Mark",
+  "план": "plan",
+  "Другие привычки": "Other habits",
+  "📅 Запланировано на сегодня": "📅 Planned for today",
+  "Очистить день": "Clear day",
+  "Готово": "Done",
+  "Сохранить план": "Save plan",
+  "Отметьте привычки, которые планируете выполнить в этот день": "Mark the habits you plan to do this day",
+  "📅 {date} — план": "📅 {date} — plan",
+  "Нет плана": "No plan",
+  "Нет выполненных": "Nothing done",
+  "День очищен": "Day cleared",
+  "Эмодзи": "Emoji",
+  "Название": "Name",
+  "Например: Бег": "For example: Running",
+  "Цвет": "Color",
+  "Цель (необязательно)": "Goal (optional)",
+  "раз в": "per",
+  "Удалить": "Delete",
+  "Создать": "Create",
+  "✏️ Редактировать": "✏️ Edit",
+  "➕ Новая привычка": "➕ New habit",
+  "Редактировать привычку": "Edit habit",
+  "Новая привычка": "New habit",
+  "Удалить привычку?": "Delete habit?",
+  "Привычка «{name}» и вся история будут удалены.": "The habit “{name}” and its history will be deleted.",
+  "Введите название": "Enter a name",
+  "Привычка обновлена": "Habit updated",
+  "Привычка добавлена 🎉": "Habit added",
+  "Привычка удалена": "Habit deleted",
+  "Подтвердить": "Confirm",
+  "Очистить все данные?": "Clear all data?",
+  "Все привычки и история будут удалены с вашего устройства. Это действие нельзя отменить.": "All habits and history will be deleted from this device. This cannot be undone.",
+  "Все привычки и история будут удалены с устройства И с сервера. Это действие нельзя отменить.": "All habits and history will be deleted from this device and from the server. This cannot be undone.",
+  "Данные очищены": "Data cleared",
+  "Не удалось очистить данные на сервере": "Could not clear data on the server",
+  "Быстрый доступ с главного экрана": "Quick access from the home screen",
+  "Установить": "Install",
+  "Нажмите ": "Tap ",
+  "⬆️ Поделиться": "⬆️ Share",
+  " → «На экран Домой»": " → Add to Home Screen",
+  "Приложение установлено! 🎉": "App installed!",
+  "Habits добавлен на главный экран! 🌿": "Habits is on your home screen.",
+  "🌿 Habits — бесплатный трекер привычек с календарём и стриками": "🌿 Habits — a free habit tracker with a calendar and streaks"
+};
+function t(s){if(lang==='ru'||s==null)return s;const v=EN[s];return v==null?s:v;}
+function tf(ru,vars){let s=t(ru);if(vars){for(const k in vars)s=s.split('{'+k+'}').join(String(vars[k]));}return s;}
+function applyStaticI18n(){
+  document.documentElement.lang=lang==='ru'?'ru':'en';
+  document.title=t('🌿 Habits — бесплатный трекер привычек с календарём и стриками');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.setAttribute('placeholder',t(el.getAttribute('data-i18n-placeholder')));});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.getAttribute('data-i18n-aria')));});
+  const onbTitle=document.getElementById('onbTitle');
+  if(onbTitle)onbTitle.innerHTML=t('Добро пожаловать<br>в <span>Habits!</span>');
+  const hint=document.getElementById('pwaIosHintText');
+  if(hint)hint.innerHTML=t('Нажмите <strong>Поделиться</strong> (кнопка <strong>⎙</strong> внизу Safari), затем выберите <strong>«На экран «Домой»»</strong>');
+}
+function langSettingsHtml(){
+  return `<div class="settings-section"><div class="settings-section-title">${t('Язык')}</div><div class="lang-row"><button type="button" class="lang-btn ${lang==='en'?'active':''}" data-set-lang="en">English</button><button type="button" class="lang-btn ${lang==='ru'?'active':''}" data-set-lang="ru">Русский</button></div></div>`;
+}
+function bindLangButtons(){
+  document.querySelectorAll('[data-set-lang]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const next=btn.getAttribute('data-set-lang');
+      if(next!=='en'&&next!=='ru')return;
+      if(next===lang)return;
+      try{localStorage.setItem(LANG_KEY,next);}catch(e){}
+      location.reload();
+    });
+  });
+}
+applyStaticI18n();
+/* I18N_DICT_END */
 
 /* ============================================================
    CRASH GUARD
@@ -1167,12 +1497,16 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 /* ============================================================
    LEGAL PAGES
 ============================================================ */
+/* LEGAL_START */
 const PRIVACY_HTML=`<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Политика конфиденциальности — Habits</title><style>:root{--bg:#0f0f13;--bg2:#16161d;--bg3:#1e1e28;--border:#2e2e3e;--text:#e8e8f0;--text2:#b7b7c9;--text3:#8a8aa3;--accent:#7c6af7;--max:860px;--shadow:0 18px 48px rgba(0,0,0,.35)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,system-ui,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,#12121a 100%);color:var(--text);line-height:1.68}.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(15,15,19,.78);border-bottom:1px solid rgba(46,46,62,.7)}.topbar-inner{max-width:var(--max);margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:1rem}.brand span{color:var(--accent)}.back{color:var(--text2);text-decoration:none;font-size:.92rem;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg2)}.wrap{max-width:var(--max);margin:0 auto;padding:28px 18px 80px}.hero{margin-top:20px;padding:28px 24px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(circle at top right,rgba(124,106,247,.14),transparent 35%),var(--bg2);box-shadow:var(--shadow)}h1{margin:0 0 10px;font-size:2rem;line-height:1.15}.lead{margin:0;color:var(--text2);font-size:1rem;max-width:720px}.meta{margin-top:16px;color:var(--text3);font-size:.88rem}.card{margin-top:18px;padding:26px 24px;background:var(--bg2);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)}h2{margin:0 0 12px;font-size:1.18rem}p{margin:0 0 12px}ul{margin:0 0 12px 20px;padding:0}li{margin:0 0 8px}.footer{margin-top:22px;color:var(--text3);font-size:.86rem;text-align:center}a{color:#b3a6ff}@media(max-width:640px){h1{font-size:1.6rem}.hero,.card{padding:20px 16px;border-radius:18px}.topbar-inner{padding:12px 14px}.wrap{padding:18px 14px 60px}}</style></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="javascript:window.close()">🌿 <span>Habits</span></a><a class="back" href="javascript:window.close()">← Назад в приложение</a></div></div><main class="wrap"><section class="hero"><h1>Политика конфиденциальности</h1><p class="lead">Настоящая политика описывает, какие данные собираются в сервисе Habits, как они используются, где хранятся и какие права есть у пользователя.</p><div class="meta">Последнее обновление: 1 апреля 2026</div></section><section class="card"><h2>1. Какие данные мы собираем</h2><ul><li>email, указанный при регистрации или входе;</li><li>данные, которые пользователь создаёт в приложении, включая привычки, отметки выполнения и связанную историю;</li><li>технические данные для аутентификации, поддержания сессии и корректной работы приложения;</li><li>локальные данные, временно сохранённые на устройстве до входа в аккаунт.</li></ul></section><section class="card"><h2>2. Как используются данные</h2><ul><li>создание и поддержка пользовательского аккаунта;</li><li>сохранение истории использования приложения;</li><li>синхронизация данных между устройствами;</li><li>перенос локально сохранённых данных в аккаунт после регистрации или входа;</li><li>обеспечение стабильной и безопасной работы сервиса.</li></ul></section><section class="card"><h2>3. Где хранятся данные</h2><p>Данные аккаунта хранятся в облачной инфраструктуре Supabase. Часть данных до авторизации может храниться локально на устройстве пользователя в localStorage.</p></section><section class="card"><h2>4. Передача данных третьим лицам</h2><p>Мы не продаём персональные данные. Единственный технический подрядчик на текущем этапе — Supabase.</p></section><section class="card"><h2>5. Права пользователя</h2><ul><li>получить доступ к своим данным в рамках функциональности сервиса;</li><li>удалить аккаунт и связанные с ним данные;</li><li>прекратить использование приложения в любой момент.</li></ul></section><section class="card"><h2>6. Удаление данных</h2><p>Пользователь может удалить профиль через интерфейс приложения. После удаления данные удаляются без возможности восстановления.</p></section><section class="card"><h2>7. Изменение политики</h2><p>Настоящая политика может обновляться. Актуальная версия публикуется на этой странице.</p></section><div class="footer">Habits</div></main></body></html>`;
 
 const TERMS_HTML=`<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Условия использования — Habits</title><style>:root{--bg:#0f0f13;--bg2:#16161d;--bg3:#1e1e28;--border:#2e2e3e;--text:#e8e8f0;--text2:#b7b7c9;--text3:#8a8aa3;--accent:#7c6af7;--max:860px;--shadow:0 18px 48px rgba(0,0,0,.35)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,system-ui,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,#12121a 100%);color:var(--text);line-height:1.68}.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(15,15,19,.78);border-bottom:1px solid rgba(46,46,62,.7)}.topbar-inner{max-width:var(--max);margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:1rem}.brand span{color:var(--accent)}.back{color:var(--text2);text-decoration:none;font-size:.92rem;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg2)}.wrap{max-width:var(--max);margin:0 auto;padding:28px 18px 80px}.hero{margin-top:20px;padding:28px 24px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(circle at top right,rgba(124,106,247,.14),transparent 35%),var(--bg2);box-shadow:var(--shadow)}h1{margin:0 0 10px;font-size:2rem;line-height:1.15}.lead{margin:0;color:var(--text2);font-size:1rem;max-width:720px}.meta{margin-top:16px;color:var(--text3);font-size:.88rem}.card{margin-top:18px;padding:26px 24px;background:var(--bg2);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)}h2{margin:0 0 12px;font-size:1.18rem}p{margin:0 0 12px}ul{margin:0 0 12px 20px;padding:0}li{margin:0 0 8px}.footer{margin-top:22px;color:var(--text3);font-size:.86rem;text-align:center}a{color:#b3a6ff}@media(max-width:640px){h1{font-size:1.6rem}.hero,.card{padding:20px 16px;border-radius:18px}.topbar-inner{padding:12px 14px}.wrap{padding:18px 14px 60px}}</style></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="javascript:window.close()">🌿 <span>Habits</span></a><a class="back" href="javascript:window.close()">← Назад в приложение</a></div></div><main class="wrap"><section class="hero"><h1>Условия использования</h1><p class="lead">Настоящие условия регулируют доступ и использование сервиса Habits.</p><div class="meta">Последнее обновление: 1 апреля 2026</div></section><section class="card"><h2>1. Общие положения</h2><p>Habits — сервис для ведения и отслеживания привычек. Используя приложение, вы принимаете настоящие условия.</p></section><section class="card"><h2>2. Функциональность</h2><ul><li>создание и редактирование привычек;</li><li>отметка выполнения привычек;</li><li>хранение истории;</li><li>синхронизация данных между устройствами после входа;</li><li>удаление аккаунта и данных.</li></ul></section><section class="card"><h2>3. Регистрация</h2><p>Для синхронизации пользователь может создать аккаунт, указав email и пароль. Пользователь обязуется хранить данные входа в безопасности.</p></section><section class="card"><h2>4. Гостевой режим</h2><p>До регистрации приложение работает без аккаунта. После входа локальные данные переносятся в аккаунт.</p></section><section class="card"><h2>5. Ограничение ответственности</h2><p>Сервис предоставляется «как есть». Мы прилагаем разумные усилия для стабильной работы, но не гарантируем абсолютное отсутствие ошибок.</p></section><section class="card"><h2>6. Удаление аккаунта</h2><p>Пользователь может удалить аккаунт через интерфейс приложения. Данные удаляются без возможности восстановления.</p></section><section class="card"><h2>7. Изменение условий</h2><p>Условия могут обновляться. Актуальная версия публикуется на этой странице.</p></section><div class="footer">Habits</div></main></body></html>`;
+const PRIVACY_HTML_EN=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Privacy Policy — Habits</title><style>:root{--bg:#0f0f13;--bg2:#16161d;--bg3:#1e1e28;--border:#2e2e3e;--text:#e8e8f0;--text2:#b7b7c9;--text3:#8a8aa3;--accent:#7c6af7;--max:860px;--shadow:0 18px 48px rgba(0,0,0,.35)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,system-ui,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,#12121a 100%);color:var(--text);line-height:1.68}.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(15,15,19,.78);border-bottom:1px solid rgba(46,46,62,.7)}.topbar-inner{max-width:var(--max);margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:1rem}.brand span{color:var(--accent)}.back{color:var(--text2);text-decoration:none;font-size:.92rem;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg2)}.wrap{max-width:var(--max);margin:0 auto;padding:28px 18px 80px}.hero{margin-top:20px;padding:28px 24px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(circle at top right,rgba(124,106,247,.14),transparent 35%),var(--bg2);box-shadow:var(--shadow)}h1{margin:0 0 10px;font-size:2rem;line-height:1.15}.lead{margin:0;color:var(--text2);font-size:1rem;max-width:720px}.meta{margin-top:16px;color:var(--text3);font-size:.88rem}.card{margin-top:18px;padding:26px 24px;background:var(--bg2);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)}h2{margin:0 0 12px;font-size:1.18rem}p{margin:0 0 12px}ul{margin:0 0 12px 20px;padding:0}li{margin:0 0 8px}.footer{margin-top:22px;color:var(--text3);font-size:.86rem;text-align:center}a{color:#b3a6ff}@media(max-width:640px){h1{font-size:1.6rem}.hero,.card{padding:20px 16px;border-radius:18px}.topbar-inner{padding:12px 14px}.wrap{padding:18px 14px 60px}}</style><div class="topbar"><div class="topbar-inner"><a class="brand" href="javascript:window.close()">🌿 <span>Habits</span></a><a class="back" href="javascript:window.close()">← Back to the app</a></div></div><main class="wrap"><section class="hero"><h1>Privacy Policy</h1><p class="lead">This policy describes what Habits collects, how it is used, where it is stored, and what you can do about it.</p><div class="meta">Last updated: April 1, 2026</div></section><section class="card"><h2>1. What we collect</h2><ul><li>the email you use to register or sign in;</li><li>what you create in the app, including habits, checkmarks and history;</li><li>technical data needed to sign you in, keep the session and run the app;</li><li>data stored on the device before you sign in.</li></ul></section><section class="card"><h2>2. How we use it</h2><ul><li>to create and keep your account;</li><li>to save your history;</li><li>to sync between devices;</li><li>to move on-device data into the account after you register or sign in;</li><li>to keep the service working.</li></ul></section><section class="card"><h2>3. Where it is stored</h2><p>Account data is stored in Supabase. Before you sign in, some of it may stay on the device in localStorage.</p></section><section class="card"><h2>4. Sharing</h2><p>We do not sell personal data. The technical provider at this stage is Supabase.</p></section><section class="card"><h2>5. Your rights</h2><ul><li>see your data inside the product;</li><li>delete the account and the data tied to it;</li><li>stop using the app at any time.</li></ul></section><section class="card"><h2>6. Deletion</h2><p>You can delete the profile in the app. After that, the data cannot be restored.</p></section><section class="card"><h2>7. Changes</h2><p>This policy can change. The current version is published on this page.</p></section><div class="footer">Habits</div></main></body></html>`;
+const TERMS_HTML_EN=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Terms of Use — Habits</title><style>:root{--bg:#0f0f13;--bg2:#16161d;--bg3:#1e1e28;--border:#2e2e3e;--text:#e8e8f0;--text2:#b7b7c9;--text3:#8a8aa3;--accent:#7c6af7;--max:860px;--shadow:0 18px 48px rgba(0,0,0,.35)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,system-ui,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,#12121a 100%);color:var(--text);line-height:1.68}.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(15,15,19,.78);border-bottom:1px solid rgba(46,46,62,.7)}.topbar-inner{max-width:var(--max);margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:1rem}.brand span{color:var(--accent)}.back{color:var(--text2);text-decoration:none;font-size:.92rem;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg2)}.wrap{max-width:var(--max);margin:0 auto;padding:28px 18px 80px}.hero{margin-top:20px;padding:28px 24px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(circle at top right,rgba(124,106,247,.14),transparent 35%),var(--bg2);box-shadow:var(--shadow)}h1{margin:0 0 10px;font-size:2rem;line-height:1.15}.lead{margin:0;color:var(--text2);font-size:1rem;max-width:720px}.meta{margin-top:16px;color:var(--text3);font-size:.88rem}.card{margin-top:18px;padding:26px 24px;background:var(--bg2);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)}h2{margin:0 0 12px;font-size:1.18rem}p{margin:0 0 12px}ul{margin:0 0 12px 20px;padding:0}li{margin:0 0 8px}.footer{margin-top:22px;color:var(--text3);font-size:.86rem;text-align:center}a{color:#b3a6ff}@media(max-width:640px){h1{font-size:1.6rem}.hero,.card{padding:20px 16px;border-radius:18px}.topbar-inner{padding:12px 14px}.wrap{padding:18px 14px 60px}}</style><div class="topbar"><div class="topbar-inner"><a class="brand" href="javascript:window.close()">🌿 <span>Habits</span></a><a class="back" href="javascript:window.close()">← Back to the app</a></div></div><main class="wrap"><section class="hero"><h1>Terms of Use</h1><p class="lead">These terms cover access to and use of Habits.</p><div class="meta">Last updated: April 1, 2026</div></section><section class="card"><h2>1. General</h2><p>Habits is a service for keeping and tracking habits. By using the app you accept these terms.</p></section><section class="card"><h2>2. What it does</h2><ul><li>creating and editing habits;</li><li>marking habits done;</li><li>storing history;</li><li>syncing between devices after you sign in;</li><li>deleting the account and its data.</li></ul></section><section class="card"><h2>3. Registration</h2><p>To sync, you can create an account with an email and a password. You are responsible for keeping the sign-in details safe.</p></section><section class="card"><h2>4. Guest mode</h2><p>Before you register, the app works without an account. After you sign in, local data is moved into the account.</p></section><section class="card"><h2>5. Liability</h2><p>The service is provided as is. We work to keep it stable and do not promise that it will be free of errors.</p></section><section class="card"><h2>6. Deleting an account</h2><p>You can delete the account in the app. The data cannot be restored.</p></section><section class="card"><h2>7. Changes</h2><p>These terms can change. The current version is published on this page.</p></section><div class="footer">Habits</div></main></body></html>`;
+/* LEGAL_END */
 
-const _privacyBlob=new Blob([PRIVACY_HTML],{type:'text/html'});
-const _termsBlob=new Blob([TERMS_HTML],{type:'text/html'});
+const _privacyBlob=new Blob([lang==='en'?PRIVACY_HTML_EN:PRIVACY_HTML],{type:'text/html'});
+const _termsBlob=new Blob([lang==='en'?TERMS_HTML_EN:TERMS_HTML],{type:'text/html'});
 const PRIVACY_URL=URL.createObjectURL(_privacyBlob);
 const TERMS_URL=URL.createObjectURL(_termsBlob);
 
@@ -1194,7 +1528,7 @@ const TERMS_URL=URL.createObjectURL(_termsBlob);
   const icon=makeIcon(192);
   document.getElementById('favicon').href=icon;
   document.getElementById('apple-touch-icon').href=icon;
-  const manifest={name:'Календарь Привычек',short_name:'Habits',start_url:window.location.origin+window.location.pathname,scope:window.location.origin+'/',display:'standalone',background_color:'#0f0f13',theme_color:'#7c6af7',lang:'ru',icons:[{src:icon,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:makeIcon(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+  const manifest={name:t("Календарь Привычек"),short_name:'Habits',start_url:window.location.origin+window.location.pathname,scope:window.location.origin+'/',display:'standalone',background_color:'#0f0f13',theme_color:'#7c6af7',lang:lang,icons:[{src:icon,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:makeIcon(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
   const mBlob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
   document.getElementById('pwa-manifest').href=URL.createObjectURL(mBlob);
   if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});}
@@ -1211,11 +1545,11 @@ const TERMS_URL=URL.createObjectURL(_termsBlob);
 const SK='habitcal_v4';
 const EMOJIS=['🏃','🏋️','🧘','🚴','🏊','🧗','⚽','🏀','🎾','🥊','📚','✍️','🎨','🎵','🎮','💻','🗣️','🧠','📝','🔬','🥗','🥤','💊','🌿','🍎','😴','🛁','🧹','💰','🌅','❤️','🤝','📞','🎯','🔥','⭐','💡','🌍','🙏','😊'];
 const COLORS=['#7c6af7','#3ecf8e','#f75f6b','#f7c94f','#4fc3f7','#ff8a65','#ce93d8','#80cbc4','#a5d6a7','#ef9a9a','#90caf9','#ffe082','#4dd0e1','#f48fb1','#bcaaa4'];
-const DOW=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-const MGEN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const GL={week:'в нед.',month:'в мес.',year:'в год'};
-const GL_FULL={week:'за неделю',month:'за месяц',year:'за год'};
+const DOW=[t("Пн"),t("Вт"),t("Ср"),t("Чт"),t("Пт"),t("Сб"),t("Вс")];
+const MONTHS=[t("Январь"),t("Февраль"),t("Март"),t("Апрель"),t("Май"),t("Июнь"),t("Июль"),t("Август"),t("Сентябрь"),t("Октябрь"),t("Ноябрь"),t("Декабрь")];
+const MGEN=[t("января"),t("февраля"),t("марта"),t("апреля"),t("мая"),t("июня"),t("июля"),t("августа"),t("сентября"),t("октября"),t("ноября"),t("декабря")];
+const GL={week:t("в нед."),month:t("в мес."),year:t("в год")};
+const GL_FULL={week:t("за неделю"),month:t("за месяц"),year:t("за год")};
 
 /* ============================================================
    APP STATE
@@ -1368,7 +1702,7 @@ async function loadBackendData(){
     state.completions=_prevCompletions;
     state.celebrations=_prevCelebrations;
     state.plans=_prevPlans;
-    const msg=e.name==='AbortError'?'Превышено время ожидания сервера':'Не удалось загрузить данные с сервера';
+    const msg=e.name==='AbortError'?t("Превышено время ожидания сервера"):t("Не удалось загрузить данные с сервера");
     console.error('[habits] loadBackendData',e);showToast(msg,'error');
   }
   finally{setSyncing(false);_isLoadingBackend=false;}
@@ -1440,7 +1774,7 @@ async function migrateLocalData(){
   const local=loadLocalState();
   if(!local.habits||local.habits.length===0){await sb.from('profiles').update({has_migrated_local_data:true}).eq('id',currentUser.id);return;}
   await sb.from('profiles').update({has_migrated_local_data:true}).eq('id',currentUser.id);
-  setSyncing(true);showToast('Переносим ваши данные в облако...','info');
+  setSyncing(true);showToast(t("Переносим ваши данные в облако..."),'info');
   try{
     const habitsToInsert=local.habits.filter(h=>h&&h.id&&h.name).map((h,i)=>({user_id:currentUser.id,local_id:h.id,name:h.name.slice(0,40),emoji:h.emoji||'🏃',color:h.color||'#7c6af7',goal_type:h.goal?h.goal.type:null,goal_value:h.goal?h.goal.value:null,sort_order:i,is_archived:false}));
     if(habitsToInsert.length>0){
@@ -1457,9 +1791,9 @@ async function migrateLocalData(){
     }
     if(local.celebrations&&Object.keys(local.celebrations).length>0)await _withTimeout(sb.from('profiles').update({celebrations:local.celebrations}).eq('id',currentUser.id),15000);
     ym(108360901,'reachGoal','local_data_migrated',{habits_count:habitsToInsert.length});
-    showToast('Данные успешно перенесены в облако ☁️','success');
+    showToast(t("Данные успешно перенесены в облако ☁️"),'success');
   }catch(e){
-    const msg=e.name==='AbortError'?'Не удалось перенести данные: превышено время ожидания':'Не удалось перенести часть данных. Данные на устройстве сохранены.';
+    const msg=e.name==='AbortError'?t("Не удалось перенести данные: превышено время ожидания"):t("Не удалось перенести часть данных. Данные на устройстве сохранены.");
     console.error('[habits] migrateLocalData',e);showToast(msg,'error');
   }
   finally{setSyncing(false);}
@@ -1483,7 +1817,7 @@ async function initAuth(){
   if(hasError){
     const errDesc=hashParams['error_description']||hashParams['error']||'';
     if(window.history&&window.history.replaceState)window.history.replaceState(null,'',window.location.pathname);
-    const msg=errDesc.toLowerCase().includes('expired')?'Ссылка для сброса пароля устарела. Запросите новую.':'Ссылка недействительна. Запросите новую.';
+    const msg=errDesc.toLowerCase().includes('expired')?t("Ссылка для сброса пароля устарела. Запросите новую."):t("Ссылка недействительна. Запросите новую.");
     const local=loadLocalState();
     state.habits=local.habits||[];state.completions=local.completions||{};state.celebrations=local.celebrations||{};
     renderHeaderAuth();render();hideSkeleton();
@@ -1503,7 +1837,7 @@ async function initAuth(){
   state.habits=local.habits||[];state.completions=local.completions||{};state.celebrations=local.celebrations||{};
   renderHeaderAuth();render();
 
-  if(isRecovery)showToast('Проверяем ссылку...','info');
+  if(isRecovery)showToast(t("Проверяем ссылку..."),'info');
 
   const{data:{user}}=await sb.auth.getUser();
   currentUser=user||null;
@@ -1556,17 +1890,17 @@ async function handleAuthChange(event,session){
 function setSyncing(v){isSyncing=v;renderHeaderAuth();}
 
 function authErrorText(error){
-  if(!error)return'Произошла ошибка. Попробуйте позже.';
+  if(!error)return t("Произошла ошибка. Попробуйте позже.");
   const msg=(error.message||'').toLowerCase();
-  if(msg.includes('invalid login')||msg.includes('invalid credentials'))return'Неверный email или пароль.';
-  if(msg.includes('user already registered')||msg.includes('already been registered'))return'Этот email уже зарегистрирован. Попробуйте войти.';
-  if(msg.includes('user not found'))return'Пользователь не найден.';
-  if(msg.includes('email not confirmed'))return'Email не подтверждён. Проверьте почту.';
-  if(msg.includes('password')&&msg.includes('least'))return'Пароль слишком короткий. Минимум 6 символов.';
-  if(msg.includes('same_password'))return'Новый пароль должен отличаться от текущего.';
-  if(msg.includes('rate limit')||msg.includes('too many'))return'Слишком много попыток. Подождите немного.';
-  if(msg.includes('network')||msg.includes('fetch'))return'Нет соединения с сервером. Проверьте интернет.';
-  return'Не удалось выполнить действие. Попробуйте позже.';
+  if(msg.includes('invalid login')||msg.includes('invalid credentials'))return t("Неверный email или пароль.");
+  if(msg.includes('user already registered')||msg.includes('already been registered'))return t("Этот email уже зарегистрирован. Попробуйте войти.");
+  if(msg.includes('user not found'))return t("Пользователь не найден.");
+  if(msg.includes('email not confirmed'))return t("Email не подтверждён. Проверьте почту.");
+  if(msg.includes('password')&&msg.includes('least'))return t("Пароль слишком короткий. Минимум 6 символов.");
+  if(msg.includes('same_password'))return t("Новый пароль должен отличаться от текущего.");
+  if(msg.includes('rate limit')||msg.includes('too many'))return t("Слишком много попыток. Подождите немного.");
+  if(msg.includes('network')||msg.includes('fetch'))return t("Нет соединения с сервером. Проверьте интернет.");
+  return t("Не удалось выполнить действие. Попробуйте позже.");
 }
 
 /* ============================================================
@@ -1582,24 +1916,26 @@ function renderHeaderAuth(){
       ${isSyncing
   ? `<div class="hdr-sync-badge syncing">
        <span class="sync-icon">⟳</span>
-       <span class="sync-label">Синхронизация...</span>
+       <span class="sync-label">${t("Синхронизация...")}</span>
      </div>`
   : `<div class="hdr-sync-badge">
        <span class="sync-icon">☁️</span>
-       <span class="sync-label">Синхронизировано</span>
+       <span class="sync-label">${t("Синхронизировано")}</span>
      </div>`
 }
 
-      <button class="hdr-settings-btn" id="settingsBtn" title="Настройки">⚙️</button>`;
+      <button class="hdr-settings-btn" id="settingsBtn" title="${t("Настройки")}">⚙️</button>`;
     document.getElementById('settingsBtn').addEventListener('click',openSettingsModal);
   }else{
     el.innerHTML=`
       <div class="header-auth-guest">
-        <button class="hdr-btn" id="hdrLoginBtn">Войти</button>
-        <button class="hdr-btn primary" id="hdrRegBtn">Регистрация</button>
+        <button class="hdr-btn" id="hdrLoginBtn">${t("Войти")}</button>
+        <button class="hdr-btn primary" id="hdrRegBtn">${t("Регистрация")}</button>
+        <button class="hdr-settings-btn" id="settingsBtn" title="${t('Настройки')}">⚙️</button>
       </div>`;
     document.getElementById('hdrLoginBtn').addEventListener('click',()=>openAuthModal('login'));
     document.getElementById('hdrRegBtn').addEventListener('click',()=>openAuthModal('register'));
+    document.getElementById('settingsBtn').addEventListener('click',openSettingsModal);
   }
 }
 
@@ -1610,28 +1946,28 @@ function openAuthModal(initialMode='login'){
   const html=`
     <div class="auth-modal-wrap">
       <div class="auth-tabs" id="authTabs">
-        <button class="auth-tab ${initialMode==='login'?'active':''}" data-mode="login">Войти</button>
-        <button class="auth-tab ${initialMode==='register'?'active':''}" data-mode="register">Регистрация</button>
+        <button class="auth-tab ${initialMode==='login'?'active':''}" data-mode="login">${t("Войти")}</button>
+        <button class="auth-tab ${initialMode==='register'?'active':''}" data-mode="register">${t("Регистрация")}</button>
       </div>
       <div class="auth-value-props" id="authValueProps" style="${initialMode==='register'?'':'display:none'}">
-        <div class="auth-vp-title">Зачем создавать профиль?</div>
+        <div class="auth-vp-title">${t("Зачем создавать профиль?")}</div>
         <div class="auth-vp-list">
-          <div class="auth-vp-item"><span class="auth-vp-icon">☁️</span><span>Сохраняйте и планируйте свои привычки</span></div>
-          <div class="auth-vp-item"><span class="auth-vp-icon">📱</span><span>Возвращайтесь к ним с любого устройства</span></div>
-          <div class="auth-vp-item"><span class="auth-vp-icon">🔄</span><span>Отслеживайте прогресс и результаты</span></div>
+          <div class="auth-vp-item"><span class="auth-vp-icon">☁️</span><span>${t("Сохраняйте и планируйте свои привычки")}</span></div>
+          <div class="auth-vp-item"><span class="auth-vp-icon">📱</span><span>${t("Возвращайтесь к ним с любого устройства")}</span></div>
+          <div class="auth-vp-item"><span class="auth-vp-icon">🔄</span><span>${t("Отслеживайте прогресс и результаты")}</span></div>
         </div>
       </div>
       <div id="forgotBlock" style="display:none">
-        <button class="auth-back-btn" id="forgotBackBtn">‹ Назад</button>
+        <button class="auth-back-btn" id="forgotBackBtn">${t("‹ Назад")}</button>
         <div class="auth-info" id="forgotInfo"></div>
         <div class="auth-error" id="forgotError"></div>
-        <p style="font-size:.82rem;color:var(--text2);margin-bottom:14px;line-height:1.5">Введите email вашего аккаунта — мы отправим ссылку для смены пароля.</p>
+        <p style="font-size:.82rem;color:var(--text2);margin-bottom:14px;line-height:1.5">${t("Введите email вашего аккаунта — мы отправим ссылку для смены пароля.")}</p>
         <div class="form-group">
           <label class="form-label">Email</label>
           <input class="form-input" id="forgotEmail" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com">
         </div>
         <button class="auth-submit-btn" id="forgotSubmitBtn">
-          <span class="auth-btn-text">Отправить ссылку</span>
+          <span class="auth-btn-text">${t("Отправить ссылку")}</span>
           <div class="auth-spinner"></div>
         </button>
       </div>
@@ -1642,25 +1978,25 @@ function openAuthModal(initialMode='login'){
           <input class="form-input" id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com">
         </div>
         <div class="form-group">
-          <label class="form-label">Пароль</label>
+          <label class="form-label">${t("Пароль")}</label>
           <input class="form-input" id="authPassword" type="password"
                  autocomplete="${initialMode==='register'?'new-password':'current-password'}"
-                 placeholder="${initialMode==='register'?'Минимум 6 символов':'Ваш пароль'}">
+                 placeholder="${initialMode==='register'?t("Минимум 6 символов"):t("Ваш пароль")}">
         </div>
-        <button class="auth-forgot" id="forgotBtn" style="${initialMode==='login'?'':'display:none'}">Забыли пароль?</button>
+        <button class="auth-forgot" id="forgotBtn" style="${initialMode==='login'?'':'display:none'}">${t("Забыли пароль?")}</button>
         <button class="auth-submit-btn" id="authSubmitBtn">
-          <span class="auth-btn-text" id="authBtnText">${initialMode==='login'?'Войти':'Создать аккаунт'}</span>
+          <span class="auth-btn-text" id="authBtnText">${initialMode==='login'?t("Войти"):t("Создать аккаунт")}</span>
           <div class="auth-spinner"></div>
         </button>
         <div class="auth-disclaimer" id="authDisclaimer" style="${initialMode==='register'?'':'display:none'}">
-          Нажимая «Создать аккаунт», вы соглашаетесь с
-          <a href="${TERMS_URL}" target="_blank" rel="noopener">условиями использования</a>
-          и <a href="${PRIVACY_URL}" target="_blank" rel="noopener">политикой конфиденциальности</a>.
+          ${t('Нажимая «Создать аккаунт», вы соглашаетесь с')}
+          <a href="${TERMS_URL}" target="_blank" rel="noopener">${t('условиями использования')}</a>
+          ${t('и')} <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t('политикой конфиденциальности')}</a>.
         </div>
       </div>
     </div>`;
 
-  const title = initialMode==='login' ? 'Войти' : 'Регистрация';
+  const title = initialMode==='login' ? t("Войти") : t("Регистрация");
   openModal(html, {formMode: true, title});
 
   let mode=initialMode;
@@ -1676,10 +2012,10 @@ function openAuthModal(initialMode='login'){
     document.getElementById('authDisclaimer').style.display=m==='register'?'block':'none';
     document.getElementById('forgotBtn').style.display=m==='login'?'block':'none';
     const pw=document.getElementById('authPassword');
-    if(pw){pw.placeholder=m==='register'?'Минимум 6 символов':'Ваш пароль';pw.autocomplete=m==='register'?'new-password':'current-password';}
-    document.getElementById('authBtnText').textContent=m==='login'?'Войти':'Создать аккаунт';
+    if(pw){pw.placeholder=m==='register'?t("Минимум 6 символов"):t("Ваш пароль");pw.autocomplete=m==='register'?'new-password':'current-password';}
+    document.getElementById('authBtnText').textContent=m==='login'?t("Войти"):t("Создать аккаунт");
     const fh=document.getElementById('modalFormTitle');
-    if(fh)fh.textContent=m==='login'?'Войти':'Регистрация';
+    if(fh)fh.textContent=m==='login'?t("Войти"):t("Регистрация");
     hideAuthError();
   }
 
@@ -1688,7 +2024,7 @@ function openAuthModal(initialMode='login'){
     document.getElementById('mainAuthBlock').style.display='none';
     document.getElementById('authTabs').style.display='none';
     document.getElementById('authValueProps').style.display='none';
-    const fh=document.getElementById('modalFormTitle');if(fh)fh.textContent='Сброс пароля';
+    const fh=document.getElementById('modalFormTitle');if(fh)fh.textContent=t("Сброс пароля");
   }
   function hideForgotBlock(){
     document.getElementById('forgotBlock').style.display='none';
@@ -1701,9 +2037,9 @@ function openAuthModal(initialMode='login'){
     const email=(document.getElementById('authEmail')?.value||'').trim();
     const password=(document.getElementById('authPassword')?.value||'');
     const emailRx=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if(!emailRx.test(email)){showAuthError('Введите корректный email-адрес.');return false;}
-    if(!password){showAuthError('Введите пароль.');return false;}
-    if(mode==='register'&&password.length<6){showAuthError('Пароль слишком короткий. Минимум 6 символов.');return false;}
+    if(!emailRx.test(email)){showAuthError(t("Введите корректный email-адрес."));return false;}
+    if(!password){showAuthError(t("Введите пароль."));return false;}
+    if(mode==='register'&&password.length<6){showAuthError(t("Пароль слишком короткий. Минимум 6 символов."));return false;}
     return true;
   }
 
@@ -1716,13 +2052,13 @@ function openAuthModal(initialMode='login'){
       if(mode==='login'){
         const{error}=await sb.auth.signInWithPassword({email,password});
         if(error)throw error;
-        closeModal();ym(108360901,'reachGoal','user_logged_in');showToast('Добро пожаловать! 👋','success');
+        closeModal();ym(108360901,'reachGoal','user_logged_in');showToast(t("Добро пожаловать! 👋"),'success');
       }else{
         const{data,error}=await sb.auth.signUp({email,password});
         if(error)throw error;
         closeModal();
-        if(data.session){ym(108360901,'reachGoal','user_registered');showToast('Аккаунт создан! Добро пожаловать 🎉','success');}
-        else showToast('Проверьте почту для подтверждения аккаунта','info');
+        if(data.session){ym(108360901,'reachGoal','user_registered');showToast(t("Аккаунт создан! Добро пожаловать 🎉"),'success');}
+        else showToast(t("Проверьте почту для подтверждения аккаунта"),'info');
       }
     }catch(e){console.error('[habits] auth error',e);ym(108360901,'reachGoal','auth_error',{mode:mode,error:(e.message||'').slice(0,50)});showAuthError(authErrorText(e));}
     finally{setLoading(false);}
@@ -1735,7 +2071,7 @@ function openAuthModal(initialMode='login'){
     const infoEl=document.getElementById('forgotInfo');
     if(errEl){errEl.textContent='';errEl.classList.remove('show');}
     if(infoEl)infoEl.classList.remove('show');
-    if(!emailRx.test(email)){if(errEl){errEl.textContent='Введите корректный email-адрес.';errEl.classList.add('show');}return;}
+    if(!emailRx.test(email)){if(errEl){errEl.textContent=t("Введите корректный email-адрес.");errEl.classList.add('show');}return;}
     const btn=document.getElementById('forgotSubmitBtn');
     if(btn){btn.classList.add('loading');btn.disabled=true;}
     try{
@@ -1744,7 +2080,7 @@ function openAuthModal(initialMode='login'){
 });
 
       if(error)throw error;
-      if(infoEl){infoEl.textContent='Письмо отправлено! Проверьте почту и перейдите по ссылке.';infoEl.classList.add('show');}
+      if(infoEl){infoEl.textContent=t("Письмо отправлено! Проверьте почту и перейдите по ссылке.");infoEl.classList.add('show');}
       if(btn){btn.classList.remove('loading');btn.disabled=true;}
     }catch(e){
       console.error('[habits] resetPassword',e);
@@ -1781,14 +2117,14 @@ function showResetPasswordScreen(){
     hideErr();
     const pw=document.getElementById('resetPwInput')?.value||'';
     const pw2=document.getElementById('resetPwConfirm')?.value||'';
-    if(pw.length<6){showErr('Пароль слишком короткий. Минимум 6 символов.');return;}
-    if(pw!==pw2){showErr('Пароли не совпадают.');return;}
+    if(pw.length<6){showErr(t("Пароль слишком короткий. Минимум 6 символов."));return;}
+    if(pw!==pw2){showErr(t("Пароли не совпадают."));return;}
     setLoad(true);
     try{
       const{error}=await sb.auth.updateUser({password:pw});
       if(error)throw error;
-      showSuc('Пароль успешно изменён! Сейчас выполним вход...');
-      setTimeout(()=>{screen.classList.remove('open');renderHeaderAuth();render();showToast('Пароль изменён. Добро пожаловать! 🔐','success');},1800);
+      showSuc(t("Пароль успешно изменён! Сейчас выполним вход..."));
+      setTimeout(()=>{screen.classList.remove('open');renderHeaderAuth();render();showToast(t("Пароль изменён. Добро пожаловать! 🔐"),'success');},1800);
     }catch(e){console.error('[habits] updateUser',e);showErr(authErrorText(e));setLoad(false);}
   }
   const newBtn=btn.cloneNode(true);btn.parentNode.replaceChild(newBtn,btn);
@@ -1801,44 +2137,51 @@ function showResetPasswordScreen(){
    SETTINGS MODAL
 ============================================================ */
 function openSettingsModal(){
-  if(!currentUser){openAuthModal('login');return;}
+  const langBlock=langSettingsHtml();
+  if(!currentUser){
+    openModal(`<div class="modal-title">${t('⚙️ Настройки')}</div>${langBlock}`,{formMode:true,title:t('Настройки')});
+    bindLangButtons();
+    return;
+  }
   const emailInitial=currentUser.email?currentUser.email[0].toUpperCase():'?';
   openModal(`
-    <div class="modal-title">⚙️ Настройки</div>
+    <div class="modal-title">${t('⚙️ Настройки')}</div>
+    ${langBlock}
     <div class="settings-section">
-      <div class="settings-section-title">Профиль</div>
+      <div class="settings-section-title">${t("Профиль")}</div>
       <div class="settings-user-card">
         <div class="settings-avatar">${emailInitial}</div>
-        <div><div class="settings-email">${esc(currentUser.email||'')}</div><div class="settings-status">✅ Авторизован</div></div>
+        <div><div class="settings-email">${esc(currentUser.email||'')}</div><div class="settings-status">${t("✅ Авторизован")}</div></div>
       </div>
       <div class="settings-sync-info">
         <span class="settings-sync-icon">☁️</span>
-        <span>Ваши привычки автоматически синхронизируются между всеми устройствами, где вы вошли в аккаунт.</span>
+        <span>${t("Ваши привычки автоматически синхронизируются между всеми устройствами, где вы вошли в аккаунт.")}</span>
       </div>
     </div>
     <div class="settings-section">
-      <div class="settings-section-title">Аккаунт</div>
-      <button class="btn btn-secondary btn-full" id="settingsChangePwBtn" style="margin-bottom:8px">🔑 Сменить пароль</button>
-      <button class="btn btn-secondary btn-full" id="settingsLogoutBtn">🚪 Выйти из аккаунта</button>
+      <div class="settings-section-title">${t("Аккаунт")}</div>
+      <button class="btn btn-secondary btn-full" id="settingsChangePwBtn" style="margin-bottom:8px">${t("🔑 Сменить пароль")}</button>
+      <button class="btn btn-secondary btn-full" id="settingsLogoutBtn">${t("🚪 Выйти из аккаунта")}</button>
     </div>
     ${buildPwaSettingsHtml()}
     <div class="settings-section">
       <div class="settings-danger-zone">
-        <div class="settings-danger-title">⚠️ Опасная зона</div>
-        <div class="settings-danger-desc">Удаление профиля необратимо. Все привычки и история будут удалены с сервера.</div>
-        <button class="btn btn-danger btn-full btn-sm" id="settingsDeleteBtn">🗑 Удалить профиль</button>
+        <div class="settings-danger-title">${t("⚠️ Опасная зона")}</div>
+        <div class="settings-danger-desc">${t("Удаление профиля необратимо. Все привычки и история будут удалены с сервера.")}</div>
+        <button class="btn btn-danger btn-full btn-sm" id="settingsDeleteBtn">${t("🗑 Удалить профиль")}</button>
       </div>
     </div>
     <div class="settings-footer">
-      Версия 2.5. <a href="#" id="settingsFeedbackLink">Связаться</a>
+      ${t('Версия 2.5.')} <a href="#" id="settingsFeedbackLink">${t('Связаться')}</a>
     </div>`,
-    {formMode: true, title: '⚙️ Настройки'}
+    {formMode: true, title: t('Настройки')}
   );
 
+  bindLangButtons();
   document.getElementById('pwaInstallSettingsBtn')?.addEventListener('click',function(){triggerPwaInstall(this);});
   document.getElementById('settingsChangePwBtn')?.addEventListener('click',()=>{closeModal();openChangePasswordModal();});
-  document.getElementById('settingsLogoutBtn')?.addEventListener('click',async()=>{closeModal();await sb.auth.signOut();showToast('Вы вышли из аккаунта','info');});
-  document.getElementById('settingsDeleteBtn')?.addEventListener('click',()=>{openConfirm('Удалить профиль?','Все ваши привычки и история выполнения будут безвозвратно удалены. Это действие нельзя отменить.',deleteUserProfile);});
+  document.getElementById('settingsLogoutBtn')?.addEventListener('click',async()=>{closeModal();await sb.auth.signOut();showToast(t("Вы вышли из аккаунта"),'info');});
+  document.getElementById('settingsDeleteBtn')?.addEventListener('click',()=>{openConfirm(t("Удалить профиль?"),t("Все ваши привычки и история выполнения будут безвозвратно удалены. Это действие нельзя отменить."),deleteUserProfile);});
   document.getElementById('settingsFeedbackLink')?.addEventListener('click',(e)=>{e.preventDefault();closeModal();openFeedbackScreen();});
 }
 
@@ -1849,47 +2192,47 @@ function openFeedbackScreen(){
   if(isMobile()){
     document.getElementById('fbMessage').value='';
     document.getElementById('fbSubmitBtn').disabled=false;
-    document.getElementById('fbSubmitBtn').textContent='Отправить';
+    document.getElementById('fbSubmitBtn').textContent=t("Отправить");
     document.getElementById('feedback-screen').classList.add('open');
   }else{
     openModal(`
-      <div class="modal-title">💬 Обратная связь</div>
-      <div class="fb-desc">Расскажите, что можно улучшить, или сообщите об ошибке. Мы читаем каждое сообщение!</div>
-      <textarea class="fb-textarea" id="fbMsgModal" placeholder="Ваше сообщение..." maxlength="2000" style="margin-top:12px"></textarea>
-      <button class="fb-submit" id="fbSubmitModal" style="margin-top:14px">Отправить</button>`);
+      <div class="modal-title">${t("💬 Обратная связь")}</div>
+      <div class="fb-desc" data-i18n="Расскажите, что можно улучшить, или сообщите об ошибке. Мы читаем каждое сообщение!">${t("Расскажите, что можно улучшить, или сообщите об ошибке. Мы читаем каждое сообщение!")}</div>
+      <textarea class="fb-textarea" id="fbMsgModal" placeholder="${t("Ваше сообщение...")}" data-i18n-placeholder="${t("Ваше сообщение...")}" maxlength="2000" style="margin-top:12px"></textarea>
+      <button class="fb-submit" id="fbSubmitModal" style="margin-top:14px">${t("Отправить")}</button>`);
     document.getElementById('fbSubmitModal')?.addEventListener('click',async()=>{
       const msg=document.getElementById('fbMsgModal').value.trim();
-      if(!msg){showToast('Напишите сообщение','error');return;}
+      if(!msg){showToast(t("Напишите сообщение"),'error');return;}
       const btn=document.getElementById('fbSubmitModal');
-      btn.disabled=true;btn.textContent='Отправка...';
+      btn.disabled=true;btn.textContent=t("Отправка...");
       try{
         const{error}=await sb.from('feedback').insert({message:msg,user_email:currentUser?.email||null});
         if(error)throw error;
-        closeModal();showToast('Спасибо за обратную связь! 💜','success');
+        closeModal();showToast(t("Спасибо за обратную связь! 💜"),'success');
       }catch(e){
         console.error('[habits] feedback submit',e);
-        showToast('Не удалось отправить. Попробуйте позже.','error');
+        showToast(t("Не удалось отправить. Попробуйте позже."),'error');
         btn.disabled=false;
-      }finally{btn.textContent='Отправить';}
+      }finally{btn.textContent=t("Отправить");}
     });
   }
 }
 function closeFeedbackScreen(){document.getElementById('feedback-screen').classList.remove('open');}
 async function submitFeedback(){
   const msg=document.getElementById('fbMessage').value.trim();
-  if(!msg){showToast('Напишите сообщение','error');return;}
+  if(!msg){showToast(t("Напишите сообщение"),'error');return;}
   const btn=document.getElementById('fbSubmitBtn');
-  btn.disabled=true;btn.textContent='Отправка...';
+  btn.disabled=true;btn.textContent=t("Отправка...");
   try{
     const{error}=await sb.from('feedback').insert({message:msg,user_email:currentUser?.email||null});
     if(error)throw error;
     closeFeedbackScreen();
-    showToast('Спасибо за обратную связь! 💜','success');
+    showToast(t("Спасибо за обратную связь! 💜"),'success');
   }catch(e){
     console.error('[habits] feedback submit',e);
-    showToast('Не удалось отправить. Попробуйте позже.','error');
+    showToast(t("Не удалось отправить. Попробуйте позже."),'error');
     btn.disabled=false;
-  }finally{btn.textContent='Отправить';}
+  }finally{btn.textContent=t("Отправить");}
 }
 
 /* ============================================================
@@ -1897,25 +2240,25 @@ async function submitFeedback(){
 ============================================================ */
 function openChangePasswordModal(){
   openModal(`
-    <div class="modal-title">🔑 Смена пароля</div>
+    <div class="modal-title">${t("🔑 Смена пароля")}</div>
     <div class="auth-error" id="chpwError"></div>
     <div class="auth-info" id="chpwSuccess"></div>
     <div class="form-group">
-      <label class="form-label">Новый пароль</label>
-      <input class="form-input" id="chpwNew" type="password" autocomplete="new-password" placeholder="Минимум 6 символов">
+      <label class="form-label" data-i18n="Новый пароль">${t("Новый пароль")}</label>
+      <input class="form-input" id="chpwNew" type="password" autocomplete="new-password" placeholder="${t("Минимум 6 символов")}" data-i18n-placeholder="${t("Минимум 6 символов")}">
     </div>
     <div class="form-group">
-      <label class="form-label">Повторите пароль</label>
-      <input class="form-input" id="chpwConfirm" type="password" autocomplete="new-password" placeholder="Повторите новый пароль">
+      <label class="form-label" data-i18n="Повторите пароль">${t("Повторите пароль")}</label>
+      <input class="form-input" id="chpwConfirm" type="password" autocomplete="new-password" placeholder="${t("Повторите новый пароль")}">
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Отмена</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">${t("Отмена")}</button>
       <button class="auth-submit-btn btn-sm" id="chpwSubmitBtn" style="width:auto;padding:8px 18px">
-        <span class="auth-btn-text">Сохранить</span>
+        <span class="auth-btn-text">${t("Сохранить")}</span>
         <div class="auth-spinner"></div>
       </button>
     </div>`,
-    {formMode: true, title: '🔑 Смена пароля'}
+    {formMode: true, title: t("🔑 Смена пароля")}
   );
 
   const errEl=document.getElementById('chpwError');
@@ -1927,13 +2270,13 @@ function openChangePasswordModal(){
     const pw=document.getElementById('chpwNew')?.value||'';
     const pw2=document.getElementById('chpwConfirm')?.value||'';
     if(errEl)errEl.classList.remove('show');
-    if(pw.length<6){showErr('Пароль слишком короткий. Минимум 6 символов.');return;}
-    if(pw!==pw2){showErr('Пароли не совпадают.');return;}
+    if(pw.length<6){showErr(t("Пароль слишком короткий. Минимум 6 символов."));return;}
+    if(pw!==pw2){showErr(t("Пароли не совпадают."));return;}
     setLoad(true);
     try{
       const{error}=await sb.auth.updateUser({password:pw});
       if(error)throw error;
-      showSuc('Пароль успешно изменён!');
+      showSuc(t("Пароль успешно изменён!"));
       setTimeout(()=>closeModal(),1500);
     }catch(e){console.error('[habits] changePassword',e);showErr(authErrorText(e));setLoad(false);}
   }
@@ -1948,8 +2291,8 @@ async function deleteUserProfile(){
   try{
     const{error:dataErr}=await sb.rpc('delete_user_data');if(dataErr)throw dataErr;
     const{error:authErr}=await sb.rpc('delete_auth_user');if(authErr)throw authErr;
-    await sb.auth.signOut();showToast('Профиль удалён','info');
-  }catch(e){console.error('[habits] deleteUserProfile',e);showToast('Не удалось удалить профиль. Попробуйте позже.','error');}
+    await sb.auth.signOut();showToast(t("Профиль удалён"),'info');
+  }catch(e){console.error('[habits] deleteUserProfile',e);showToast(t("Не удалось удалить профиль. Попробуйте позже."),'error');}
   finally{setSyncing(false);}
 }
 
@@ -1973,7 +2316,7 @@ async function toggleDoneAsync(hid,key){
       console.error('[habits] toggleCompletion failed, reverting',e);
       if(isDoneNow){if(!state.completions[key])state.completions[key]={};delete state.completions[key][hid];if(!Object.keys(state.completions[key]).length)delete state.completions[key];}
       else{if(!state.completions[key])state.completions[key]={};state.completions[key][hid]=true;}
-      renderCalendar();showToast('Не удалось сохранить отметку','error');
+      renderCalendar();showToast(t("Не удалось сохранить отметку"),'error');
     });
   }
   if(isDoneNow){ym(108360901,'reachGoal','habit_checked',{is_today:key===todayKey()?1:0});if(allTimeTotal()===1)ym(108360901,'reachGoal','first_habit_checked_ever');}
@@ -2001,7 +2344,7 @@ async function togglePlanAsync(habitId,dateKey){
       console.error('[habits] togglePlan failed, reverting',e);
       if(isNow){if(!state.plans[dateKey])state.plans[dateKey]={};delete state.plans[dateKey][habitId];if(!Object.keys(state.plans[dateKey]).length)delete state.plans[dateKey];}
       else{if(!state.plans[dateKey])state.plans[dateKey]={};state.plans[dateKey][habitId]=true;}
-      renderCalendar();renderTodayPanel();showToast('Не удалось сохранить план','error');
+      renderCalendar();renderTodayPanel();showToast(t("Не удалось сохранить план"),'error');
     });
   }
   return isNow;
@@ -2025,7 +2368,7 @@ function getPlanAdherence(habitId,periodStart,periodEnd){
   return{planned,doneOnPlan,doneOffPlan,missed};
 }
 
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(new RegExp('"','g'),'&quot;');}
 function weekStart(d){const dt=new Date(d);const dow=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-dow);dt.setHours(0,0,0,0);return dt;}
 function isMobile(){return window.innerWidth<=768;}
 
@@ -2100,7 +2443,7 @@ function flushCelebrations(){
   if(!unique.length)return;
   const h=state.habits.find(x=>x.id===unique[0]);
   if(h&&h.goal)showCelebration(h,h.goal.type,h.goal.value);
-  for(let i=1;i<unique.length;i++){const hb=state.habits.find(x=>x.id===unique[i]);if(hb)showToast(`🎯 Цель «${hb.name}» тоже достигнута!`,'success');}
+  for(let i=1;i<unique.length;i++){const hb=state.habits.find(x=>x.id===unique[i]);if(hb)showToast(tf('🎯 Цель «{name}» тоже достигнута!',{name:hb.name}),'success');}
 }
 
 function showCelebration(habit,goalType,goalValue){
@@ -2109,19 +2452,19 @@ function showCelebration(habit,goalType,goalValue){
   const body=document.getElementById('celBody');
   const particles=document.getElementById('celParticles');
   const periodLabel=GL_FULL[goalType];
-  const msgs=['Вы справились! Продолжайте в том же духе!','Отличная работа! Вы двигаетесь к цели!','Так держать! Последовательность — ключ к успеху!','Вы доказали себе, что это возможно! 💪'];
+  const msgs=[t("Вы справились! Продолжайте в том же духе!"),t("Отличная работа! Вы двигаетесь к цели!"),t("Так держать! Последовательность — ключ к успеху!"),t("Вы доказали себе, что это возможно! 💪")];
   const msg=msgs[Math.floor(Math.random()*msgs.length)];
   const emojis=['🎉','⭐','✨','🌟','💫','🎊','🏆'];
   particles.innerHTML=emojis.map((e,i)=>`<span class="cel-p" style="left:${10+i*12}%;animation-delay:${i*0.18}s;animation-duration:${2+i*0.2}s">${e}</span>`).join('');
   body.innerHTML=`
     <div class="cel-stars">🎉🌟🎉</div>
-    <div class="cel-title">Цель достигнута!</div>
-    <div class="cel-sub">${msg}<br><span style="color:var(--text3);font-size:.8rem">Цель ${periodLabel} выполнена</span></div>
+    <div class="cel-title">${t("Цель достигнута!")}</div>
+    <div class="cel-sub">${msg}<br><span style="color:var(--text3);font-size:.8rem">${tf('Цель {period} выполнена',{period:periodLabel})}</span></div>
     <div class="cel-habit-card">
       <div class="cel-habit-icon" style="background:${habit.color}22">${habit.emoji}</div>
-      <div><div class="cel-habit-name">${esc(habit.name)}</div><div class="cel-habit-goal">✅ ${goalValue} раз ${periodLabel} — выполнено!</div></div>
+      <div><div class="cel-habit-name">${esc(habit.name)}</div><div class="cel-habit-goal">✅ ${tf('{n} раз {period} — выполнено',{n:goalValue,period:periodLabel})}</div></div>
     </div>
-    <button class="cel-btn" id="celDoneBtn">🙌 Я молодец!</button>`;
+    <button class="cel-btn" id="celDoneBtn">${t("🙌 Я молодец!")}</button>`;
   overlay.classList.add('open');
   document.getElementById('celDoneBtn').addEventListener('click',()=>overlay.classList.remove('open'));
   overlay.addEventListener('click',function h(e){if(e.target===overlay){overlay.classList.remove('open');overlay.removeEventListener('click',h);}});
@@ -2132,7 +2475,7 @@ function showCelebration(habit,goalType,goalValue){
 ============================================================ */
 function buildHeatmap(type,ref){
   const total=state.habits.length;
-  if(!total)return`<div style="color:var(--text3);font-size:.75rem">Нет привычек</div>`;
+  if(!total)return`<div style="color:var(--text3);font-size:.75rem">${t("Нет привычек")}</div>`;
   let start,end;const d=new Date(ref);
   if(type==='week'){const dow=(d.getDay()+6)%7;start=new Date(d);start.setDate(d.getDate()-dow);start.setHours(0,0,0,0);end=new Date(start);end.setDate(start.getDate()+6);end.setHours(23,59,59,999);}
   else if(type==='month'){start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0,23,59,59);}
@@ -2149,7 +2492,7 @@ function buildHeatmap(type,ref){
 /* ============================================================
    STATS HTML
 ============================================================ */
-const DOW_FULL=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const DOW_FULL=[t("Понедельник"),t("Вторник"),t("Среда"),t("Четверг"),t("Пятница"),t("Суббота"),t("Воскресенье")];
 
 function bestDayOfWeek(){
   const counts=[0,0,0,0,0,0,0];
@@ -2225,11 +2568,11 @@ function getUserRank(){
     }
   }
   const pct=expected?Math.min(100,Math.round(done/expected*100)):0;
-  if(pct>=80)return{icon:'🏆',name:'Чемпион',desc:'Абсолютный максимум! Вы покоряете свои цели.',pct,next:null};
-  if(pct>=60)return{icon:'⭐',name:'Высшая лига',desc:'Ваша дисциплина — пример для подражания.',pct,next:{target:80,name:'Чемпион'}};
-  if(pct>=40)return{icon:'🎯',name:'Стабильный темп',desc:'Вы нашли свой ритм — привычки работают на вас.',pct,next:{target:60,name:'Высшая лига'}};
-  if(pct>=20)return{icon:'⚡',name:'Разгон',desc:'Набираете обороты — каждый день прибавляет темп!',pct,next:{target:40,name:'Стабильный темп'}};
-  return{icon:'🏃',name:'На старте',desc:'Главное — начать. А вы уже это сделали!',pct,next:{target:20,name:'Разгон'}};
+  if(pct>=80)return{icon:'🏆',name:t("Чемпион"),desc:t("Абсолютный максимум! Вы покоряете свои цели."),pct,next:null};
+  if(pct>=60)return{icon:'⭐',name:t("Высшая лига"),desc:t("Ваша дисциплина — пример для подражания."),pct,next:{target:80,name:t("Чемпион")}};
+  if(pct>=40)return{icon:'🎯',name:t("Стабильный темп"),desc:t("Вы нашли свой ритм — привычки работают на вас."),pct,next:{target:60,name:t("Высшая лига")}};
+  if(pct>=20)return{icon:'⚡',name:t("Разгон"),desc:t("Набираете обороты — каждый день прибавляет темп!"),pct,next:{target:40,name:t("Стабильный темп")}};
+  return{icon:'🏃',name:t("На старте"),desc:t("Главное — начать. А вы уже это сделали!"),pct,next:{target:20,name:t("Разгон")}};
 }
 
 function buildAdherenceStatsHTML(type,ref){
@@ -2249,7 +2592,7 @@ function buildAdherenceStatsHTML(type,ref){
   const rows=habitsWithPlans.map(hb=>({hb,adh:getPlanAdherence(hb.id,start,end)})).filter(x=>x.adh.doneOnPlan>0||x.adh.doneOffPlan>0);
   if(!rows.length)return'';
 
-  let h=`<div class="stat-card"><div class="stat-card-title">📅 Следование плану</div>`;
+  let h=`<div class="stat-card"><div class="stat-card-title">${t("📅 Следование плану")}</div>`;
   rows.forEach(({hb,adh})=>{
     if(adh.planned===0&&adh.doneOffPlan===0)return;
     const pct=adh.planned>0?Math.round(adh.doneOnPlan/adh.planned*100):null;
@@ -2261,9 +2604,9 @@ function buildAdherenceStatsHTML(type,ref){
       </div>
       ${pct!==null?`<div class="pb-wrap"><div class="pb-fill ${fc}" style="width:${pct}%"></div></div>`:''}
       <div style="display:flex;gap:10px;margin-top:4px;font-size:.67rem;color:var(--text3)">
-        ${adh.planned>0?`<span>✅ По плану: ${adh.doneOnPlan}</span>`:''}
-        <span>⚡ Вне плана: ${adh.doneOffPlan}</span>
-        ${adh.planned>0?`<span style="color:var(--red)">❌ Пропущено: ${adh.missed}</span>`:''}
+        ${adh.planned>0?`<span>✅ ${t('По плану')}: ${adh.doneOnPlan}</span>`:''}
+        <span>⚡ ${t('Вне плана')}: ${adh.doneOffPlan}</span>
+        ${adh.planned>0?`<span style="color:var(--red)">❌ ${t('Пропущено')}: ${adh.missed}</span>`:''}
       </div>
     </div>`;
   });
@@ -2272,21 +2615,21 @@ function buildAdherenceStatsHTML(type,ref){
 }
 
 function buildStatsHTML(type,ref,desktopOrder){
-  if(!state.habits.length)return`<div class="empty-state"><div class="empty-state-icon">📊</div><div class="empty-state-title">Нет данных</div><div class="empty-state-desc">Добавьте привычки, чтобы видеть статистику</div><button class="first-habit-btn" onclick="closeStatsScreen();openHabitModal()">🌱 Создать первую привычку</button></div>`;
-  const pLabel=type==='week'?'неделю':type==='month'?'месяц':'год';
+  if(!state.habits.length)return`<div class="empty-state"><div class="empty-state-icon">📊</div><div class="empty-state-title">${t("Нет данных")}</div><div class="empty-state-desc">${t("Добавьте привычки, чтобы видеть статистику")}</div><button class="first-habit-btn" onclick="closeStatsScreen();openHabitModal()">${t("🌱 Создать первую привычку")}</button></div>`;
+  const pLabel=type==='week'?t("неделю"):type==='month'?t("месяц"):t("год");
 
   let periodBlock='';
-  periodBlock+=`<div class="stat-card"><div class="stat-card-title">✅ За ${pLabel}</div>`;
+  periodBlock+=`<div class="stat-card"><div class="stat-card-title">✅ ${pLabel}</div>`;
   state.habits.forEach(hb=>{const done=periodStats(hb.id,type,ref);const goal=goalForPeriod(hb,type);const pct=goal?Math.min(100,Math.round(done/goal*100)):null;const fc=pct!==null?(pct<50?'r':pct<80?'y':'g'):'g';const streak=calcStreak(hb.id);periodBlock+=`<div class="stat-habit-item"><div class="stat-habit-top"><div class="stat-habit-name"><div style="width:22px;height:22px;border-radius:6px;background:${hb.color}33;display:flex;align-items:center;justify-content:center;font-size:.8rem">${hb.emoji}</div>${esc(hb.name)}</div><div style="display:flex;align-items:center;gap:5px">${streak.current>=2?`<span class="streak-badge">🔥${streak.current}</span>`:''}<span class="stat-habit-count">${done}${goal?'/'+goal:''}</span></div></div>${goal?`<div class="pb-wrap"><div class="pb-fill ${fc}" style="width:${pct}%"></div></div><div class="stat-pct">${pct}%</div>`:''}</div>`;});
   periodBlock+=`</div>`;
 
   let streakBlock='';
-  streakBlock+=`<div class="stat-card"><div class="stat-card-title">🔥 Стрики</div>`;
+  streakBlock+=`<div class="stat-card"><div class="stat-card-title">${t("🔥 Стрики")}</div>`;
   state.habits.forEach(hb=>{const s=calcStreak(hb.id);streakBlock+=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px"><div style="display:flex;align-items:center;gap:6px;font-size:.81rem">${hb.emoji} ${esc(hb.name)}</div><div style="display:flex;gap:8px;font-size:.75rem"><span>🔥 ${s.current}</span><span style="color:var(--yellow)">⭐ ${s.max}</span></div></div>`;});
-  streakBlock+=`<div class="streak-legend"><strong>🔥 Текущая серия</strong> — сколько дней подряд вы выполняете привычку прямо сейчас.<br><strong>⭐ Максимальная серия</strong> — самая длинная непрерывная серия за всё время.</div></div>`;
+  streakBlock+=`<div class="streak-legend"><strong>${t("🔥 Текущая серия")}</strong>${t(" — сколько дней подряд вы выполняете привычку прямо сейчас.")}<br><strong>${t("⭐ Максимальная серия")}</strong>${t(" — самая длинная непрерывная серия за всё время.")}</div></div>`;
 
-  const hmLabel=type==='week'?'неделя':type==='month'?'месяц':`${ref.getFullYear()} год`;
-  let heatmapBlock=`<div class="stat-card"><div class="stat-card-title">🗓 Тепловая карта — ${hmLabel}</div><div class="heatmap-wrap">${buildHeatmap(type,ref)}</div><div class="hm-legend">Меньше <div style="display:flex;gap:2px">${['','lv1','lv2','lv3','lv4'].map(l=>`<div class="hm-cell ${l}" style="position:static"></div>`).join('')}</div> Больше</div></div>`;
+  const hmLabel=type==='week'?t('неделя'):type==='month'?t('месяц'):String(ref.getFullYear());
+  let heatmapBlock=`<div class="stat-card"><div class="stat-card-title">🗓 ${t('Тепловая карта')} — ${hmLabel}</div><div class="heatmap-wrap">${buildHeatmap(type,ref)}</div><div class="hm-legend">${t("Меньше ")}<div style="display:flex;gap:2px">${['','lv1','lv2','lv3','lv4'].map(l=>`<div class="hm-cell ${l}" style="position:static"></div>`).join('')}</div>${t(" Больше")}</div></div>`;
 
   let analyticsBlock='';
   const bd=bestDayOfWeek();
@@ -2296,14 +2639,14 @@ function buildStatsHTML(type,ref,desktopOrder){
   const hasEnoughData=allTimeTotal()>=5;
 
   if(!hasEnoughData){
-    analyticsBlock+=`<div class="stat-card"><div class="stat-card-title">📈 Аналитика</div><div class="ana-note">Продолжайте отмечать привычки — мы накапливаем статистику и скоро здесь появится подробная аналитика!</div></div>`;
+    analyticsBlock+=`<div class="stat-card"><div class="stat-card-title">${t("📈 Аналитика")}</div><div class="ana-note">${t("Продолжайте отмечать привычки — мы накапливаем статистику и скоро здесь появится подробная аналитика!")}</div></div>`;
   }else{
-    analyticsBlock+=`<div class="stat-card"><div class="stat-card-title">📈 Аналитика</div><div class="ana-row">`;
-    analyticsBlock+=`<div class="ana-mini"><div class="ana-mini-icon">📅</div><div class="ana-mini-val">${bd?bd.day:'—'}</div><div class="ana-mini-label">Лучший день недели</div></div>`;
-    analyticsBlock+=`<div class="ana-mini"><div class="ana-mini-icon">${ms?ms.habit.emoji:'—'}</div><div class="ana-mini-val">${ms?ms.pct+'%':'—'}</div><div class="ana-mini-label">${ms?'Самая стабильная':'Нет данных'}</div></div>`;
+    analyticsBlock+=`<div class="stat-card"><div class="stat-card-title">${t("📈 Аналитика")}</div><div class="ana-row">`;
+    analyticsBlock+=`<div class="ana-mini"><div class="ana-mini-icon">📅</div><div class="ana-mini-val">${bd?bd.day:'—'}</div><div class="ana-mini-label">${t("Лучший день недели")}</div></div>`;
+    analyticsBlock+=`<div class="ana-mini"><div class="ana-mini-icon">${ms?ms.habit.emoji:'—'}</div><div class="ana-mini-val">${ms?ms.pct+'%':'—'}</div><div class="ana-mini-label">${ms?t("Самая стабильная"):t("Нет данных")}</div></div>`;
     analyticsBlock+=`</div>`;
     const maxPct=Math.max(...wChart.map(w=>w.pct),1);
-    analyticsBlock+=`<div style="margin-bottom:10px"><div style="font-size:.72rem;color:var(--text3);margin-bottom:6px;font-weight:600">ВЫПОЛНЕНИЕ ПО НЕДЕЛЯМ</div><div class="ana-chart">`;
+    analyticsBlock+=`<div style="margin-bottom:10px"><div style="font-size:.72rem;color:var(--text3);margin-bottom:6px;font-weight:600">${t("ВЫПОЛНЕНИЕ ПО НЕДЕЛЯМ")}</div><div class="ana-chart">`;
     wChart.forEach(w=>{
       const barH=Math.max(2,Math.round(w.pct/maxPct*68));
       analyticsBlock+=`<div class="ana-bar-col"><div class="ana-bar-val">${w.pct}%</div><div class="ana-bar" style="height:${barH}px"></div><div class="ana-bar-label">${w.label}</div></div>`;
@@ -2313,7 +2656,7 @@ function buildStatsHTML(type,ref,desktopOrder){
       analyticsBlock+=`<div style="margin-top:4px"><div class="ana-rank-wrap"><div class="ana-rank-icon">${rank.icon}</div><div class="ana-rank-info"><div class="ana-rank-name">${rank.name}</div><div class="ana-rank-desc">${rank.desc}</div></div></div>`;
       if(rank.next){
         const diff=rank.next.target-rank.pct;
-        analyticsBlock+=`<div class="ana-rank-next">Улучшите показатели на <strong>${diff}%</strong>, чтобы получить ранг <strong>${rank.next.name}</strong></div>`;
+        analyticsBlock+=`<div class="ana-rank-next">${t("Улучшите показатели на ")}<strong>${diff}%</strong>${t(", чтобы получить ранг ")}<strong>${rank.next.name}</strong></div>`;
       }
       analyticsBlock+=`</div>`;
     }
@@ -2351,7 +2694,7 @@ function renderTodayPanel(){
     return`<div class="plan-item ${done?'done':''}">
       <div class="plan-item-emoji" style="background:${h.color}22">${h.emoji}</div>
       <div class="plan-item-name">${esc(h.name)}</div>
-      <button class="plan-mark-btn ${done?'done':''}" data-mkid="${h.id}">${done?'✓ Готово':'Отметить'}</button>
+      <button class="plan-mark-btn ${done?'done':''}" data-mkid="${h.id}">${done?t("✓ Готово"):t("Отметить")}</button>
     </div>`;
   }).join('');
   list.querySelectorAll('.plan-mark-btn[data-mkid]').forEach(btn=>{
@@ -2363,7 +2706,7 @@ function renderTodayPanel(){
       renderTodayPanel();renderCalendar();renderInlineStats();renderStatsPanel();renderQS();
       /* если today-модал открыт — обновить его список */
       const dayList=document.getElementById('dayList');
-      if(dayList){const tkKey=tk;const mode=getDayMode(tkKey);if(mode==='today'){const plannedH=state.habits.filter(hb=>getPlanned(hb.id,tkKey));const otherH=state.habits.filter(hb=>!getPlanned(hb.id,tkKey));const mkRow=hb=>{const d=getDone(hb.id,tkKey);const ip=getPlanned(hb.id,tkKey);return`<div class="day-toggle ${d?'checked':''}" data-hid="${hb.id}"><div class="tog-emoji" style="background:${hb.color}22">${hb.emoji}</div><div class="tog-name">${esc(hb.name)}${ip?'<span style="font-size:.65rem;color:var(--accent);margin-left:5px;opacity:.8">план</span>':''}</div><div class="tog-check">${d?'✓':''}</div></div>`;};let html='';if(plannedH.length)html+=`<div class="plan-section-label">📅 Запланировано на сегодня</div>${plannedH.map(mkRow).join('')}`;if(otherH.length)html+=`<div class="plan-section-label" style="margin-top:${plannedH.length?'14px':'0'}">Другие привычки</div>${otherH.map(mkRow).join('')}`;dayList.innerHTML=html||state.habits.map(mkRow).join('');attachDayToggles(tkKey,()=>dayList.innerHTML);updClearBtn(tkKey,()=>dayList.innerHTML);}}
+      if(dayList){const tkKey=tk;const mode=getDayMode(tkKey);if(mode==='today'){const plannedH=state.habits.filter(hb=>getPlanned(hb.id,tkKey));const otherH=state.habits.filter(hb=>!getPlanned(hb.id,tkKey));const mkRow=hb=>{const d=getDone(hb.id,tkKey);const ip=getPlanned(hb.id,tkKey);return`<div class="day-toggle ${d?'checked':''}" data-hid="${hb.id}"><div class="tog-emoji" style="background:${hb.color}22">${hb.emoji}</div><div class="tog-name">${esc(hb.name)}${ip?`<span style="font-size:.65rem;color:var(--accent);margin-left:5px;opacity:.8">${t("план")}</span>`:''}</div><div class="tog-check">${d?'✓':''}</div></div>`;};let html='';if(plannedH.length)html+=`<div class="plan-section-label">${t("📅 Запланировано на сегодня")}</div>${plannedH.map(mkRow).join('')}`;if(otherH.length)html+=`<div class="plan-section-label" style="margin-top:${plannedH.length?'14px':'0'}">${t("Другие привычки")}</div>${otherH.map(mkRow).join('')}`;dayList.innerHTML=html||state.habits.map(mkRow).join('');attachDayToggles(tkKey,()=>dayList.innerHTML);updClearBtn(tkKey,()=>dayList.innerHTML);}}
       setTimeout(flushCelebrations,300);
     });
   });
@@ -2372,21 +2715,21 @@ function renderTodayPanel(){
 function render(){renderQS();renderHabits();renderFilter();renderCalendar();renderWelcomeBanner();renderInlineStats();renderStatsPanel();renderTodayPanel();}
 
 const QS_DATA=[
-  {icon:'🎯',label:'Привычки',tip:'Количество активных привычек, которые вы сейчас отслеживаете.'},
-  {icon:'✅',label:'Выполнений за всё время',tip:'Суммарное количество отметок выполнения по всем привычкам за всё время.'},
-  {icon:'📈',label:'Успех прошлой недели',tip:'Средний процент выполнения целей за прошлую неделю. Учитываются только привычки с заданными целями.'},
+  {icon:'🎯',label:t("Привычки"),tip:t("Количество активных привычек, которые вы сейчас отслеживаете.")},
+  {icon:'✅',label:t("Выполнений за всё время"),tip:t("Суммарное количество отметок выполнения по всем привычкам за всё время.")},
+  {icon:'📈',label:t("Успех прошлой недели"),tip:t("Средний процент выполнения целей за прошлую неделю. Учитываются только привычки с заданными целями.")},
 ];
 function renderQS(){
   const list=document.getElementById('qsList');
   const vals=[state.habits.length,allTimeTotal(),(()=>{const p=lastWeekPct();return p!==null?p+'%':'—';})()];
-  list.innerHTML=QS_DATA.map((d,i)=>`<div class="qs-card" data-qs="${i}"><div class="qs-icon">${d.icon}</div><div class="qs-body"><div class="qs-num">${vals[i]}</div><div class="qs-label">${d.label}</div></div><button class="tip-btn" title="Подробнее">?</button><div class="tip-bubble hidden" id="tip${i}">${d.tip}</div></div>`).join('');
+  list.innerHTML=QS_DATA.map((d,i)=>`<div class="qs-card" data-qs="${i}"><div class="qs-icon">${d.icon}</div><div class="qs-body"><div class="qs-num">${vals[i]}</div><div class="qs-label">${d.label}</div></div><button class="tip-btn" title="${t("Подробнее")}">?</button><div class="tip-bubble hidden" id="tip${i}">${d.tip}</div></div>`).join('');
   list.querySelectorAll('.qs-card').forEach(card=>{card.addEventListener('click',e=>{e.stopPropagation();const id=card.dataset.qs;const b=document.getElementById('tip'+id);const was=b.classList.contains('hidden');list.querySelectorAll('.tip-bubble').forEach(x=>x.classList.add('hidden'));if(was)b.classList.remove('hidden');});});
 }
 document.addEventListener('click',()=>document.querySelectorAll('.tip-bubble').forEach(b=>b.classList.add('hidden')));
 
 function renderHabits(){
   const el=document.getElementById('habitsList');
-  if(!state.habits.length){el.innerHTML=`<div class="empty-state" style="padding:16px 0 4px"><div class="empty-state-icon">🌱</div><div class="empty-state-title">Нет привычек</div><div class="empty-state-desc">Добавьте первую привычку, чтобы начать отслеживать прогресс</div></div>`;return;}
+  if(!state.habits.length){el.innerHTML=`<div class="empty-state" style="padding:16px 0 4px"><div class="empty-state-icon">🌱</div><div class="empty-state-title">${t("Нет привычек")}</div><div class="empty-state-desc">${t("Добавьте первую привычку, чтобы начать отслеживать прогресс")}</div></div>`;return;}
   el.innerHTML=state.habits.map(h=>`<div class="habit-item"><div class="habit-dot" style="background:${h.color}22;border:1px solid ${h.color}44">${h.emoji}</div><div class="habit-info"><div class="habit-name">${esc(h.name)}</div>${h.goal?`<div class="habit-goal-tag">🎯 ${h.goal.value} ${GL[h.goal.type]}</div>`:''}</div><div class="habit-actions"><button class="icon-btn" data-action="edit" data-id="${h.id}">✏️</button><button class="icon-btn danger" data-action="delete" data-id="${h.id}">🗑</button></div></div>`).join('');
 }
 
@@ -2424,7 +2767,7 @@ function renderMonth(ref){
   while(cells.length%7!==0)cells.push({date:new Date(y,m+1,cells.length-last.getDate()-sdow+1),other:true});
   const weeks=[];for(let i=0;i<cells.length;i+=7)weeks.push(cells.slice(i,i+7));
   let h=`<div class="month-grid"><div class="month-dow-row">${DOW.map(d=>`<div class="dow-label">${d}</div>`).join('')}</div><div class="month-weeks">`;
-  for(const wk of weeks){h+=`<div class="month-week">`;for(const c of wk){const key=dkd(c.date);const mode=getDayMode(key);const done=filtDone(key);const planned=getPlannedHabits(key);const plannedNotDone=planned.filter(hb=>!getDone(hb.id,key));const isT=isToday(c.date);const hasAny=done.length||plannedNotDone.length;const cls=['cal-day',c.other?'other-month':'',isT?'today':'',hasAny?'has-habits':''].filter(Boolean).join(' ');const MAX=5;let badges='';if(mode==='future'){const shown=planned.slice(0,MAX);const extra=planned.length-MAX;badges=shown.map(hb=>`<div class="day-habit-badge planned" style="border-color:${hb.color}77" title="${esc(hb.name)} (план)">${hb.emoji}</div>`).join('')+(extra>0?`<div class="day-more">+${extra}</div>`:'');}else if(mode==='today'){const allShown=[...done,...plannedNotDone].slice(0,MAX);const extra=[...done,...plannedNotDone].length-MAX;badges=done.slice(0,MAX).map(hb=>`<div class="day-habit-badge" style="background:${hb.color}33" title="${esc(hb.name)}">${hb.emoji}</div>`).join('')+plannedNotDone.slice(0,Math.max(0,MAX-done.length)).map(hb=>`<div class="day-habit-badge planned" style="border-color:${hb.color}77" title="${esc(hb.name)} (план)">${hb.emoji}</div>`).join('')+(extra>0?`<div class="day-more">+${extra}</div>`:'');}else{const shown=done.slice(0,MAX);const extra=done.length-MAX;badges=shown.map(hb=>`<div class="day-habit-badge" style="background:${hb.color}33" title="${esc(hb.name)}">${hb.emoji}</div>`).join('')+(extra>0?`<div class="day-more">+${extra}</div>`:'');}h+=`<div class="${cls}" data-day="${c.date.getTime()}"><div class="day-num">${c.date.getDate()}</div><div class="day-habits">${badges}</div></div>`;}h+=`</div>`;}
+  for(const wk of weeks){h+=`<div class="month-week">`;for(const c of wk){const key=dkd(c.date);const mode=getDayMode(key);const done=filtDone(key);const planned=getPlannedHabits(key);const plannedNotDone=planned.filter(hb=>!getDone(hb.id,key));const isT=isToday(c.date);const hasAny=done.length||plannedNotDone.length;const cls=['cal-day',c.other?'other-month':'',isT?'today':'',hasAny?'has-habits':''].filter(Boolean).join(' ');const MAX=5;let badges='';if(mode==='future'){const shown=planned.slice(0,MAX);const extra=planned.length-MAX;badges=shown.map(hb=>`<div class="day-habit-badge planned" style="border-color:${hb.color}77" title="${esc(hb.name)} (${t('план')})">${hb.emoji}</div>`).join('')+(extra>0?`<div class="day-more">+${extra}</div>`:'');}else if(mode==='today'){const allShown=[...done,...plannedNotDone].slice(0,MAX);const extra=[...done,...plannedNotDone].length-MAX;badges=done.slice(0,MAX).map(hb=>`<div class="day-habit-badge" style="background:${hb.color}33" title="${esc(hb.name)}">${hb.emoji}</div>`).join('')+plannedNotDone.slice(0,Math.max(0,MAX-done.length)).map(hb=>`<div class="day-habit-badge planned" style="border-color:${hb.color}77" title="${esc(hb.name)} (${t('план')})">${hb.emoji}</div>`).join('')+(extra>0?`<div class="day-more">+${extra}</div>`:'');}else{const shown=done.slice(0,MAX);const extra=done.length-MAX;badges=shown.map(hb=>`<div class="day-habit-badge" style="background:${hb.color}33" title="${esc(hb.name)}">${hb.emoji}</div>`).join('')+(extra>0?`<div class="day-more">+${extra}</div>`:'');}h+=`<div class="${cls}" data-day="${c.date.getTime()}"><div class="day-num">${c.date.getDate()}</div><div class="day-habits">${badges}</div></div>`;}h+=`</div>`;}
   h+=`</div></div>`;return h;
 }
 
@@ -2434,13 +2777,13 @@ function renderWeek(ref){
     const d=new Date(s);d.setDate(s.getDate()+i);const key=dkd(d);const mode=getDayMode(key);const done=filtDone(key);const planned=getPlannedHabits(key);const plannedNotDone=planned.filter(hb=>!getDone(hb.id,key));const isT=isToday(d);
     let chips='';
     if(mode==='future'){
-      chips=planned.length===0?`<span style="color:var(--text3);font-size:.75rem;align-self:center">Нет плана</span>`:planned.map(hb=>`<div class="week-habit-chip" style="background:transparent;color:${hb.color};border:1.5px dashed ${hb.color}66;opacity:.75">${hb.emoji} ${esc(hb.name)}</div>`).join('');
+      chips=planned.length===0?`<span style="color:var(--text3);font-size:.75rem;align-self:center">${t("Нет плана")}</span>`:planned.map(hb=>`<div class="week-habit-chip" style="background:transparent;color:${hb.color};border:1.5px dashed ${hb.color}66;opacity:.75">${hb.emoji} ${esc(hb.name)}</div>`).join('');
     }else if(mode==='today'){
       const doneChips=done.map(hb=>`<div class="week-habit-chip" style="background:${hb.color}20;color:${hb.color};border:1px solid ${hb.color}40">${hb.emoji} ${esc(hb.name)}</div>`).join('');
       const planChips=plannedNotDone.map(hb=>`<div class="week-habit-chip" style="background:transparent;color:${hb.color};border:1.5px dashed ${hb.color}66;opacity:.75">${hb.emoji} ${esc(hb.name)}</div>`).join('');
-      chips=(doneChips+planChips)||`<span style="color:var(--text3);font-size:.75rem;align-self:center">Нет выполненных</span>`;
+      chips=(doneChips+planChips)||`<span style="color:var(--text3);font-size:.75rem;align-self:center">${t("Нет выполненных")}</span>`;
     }else{
-      chips=done.length===0?`<span style="color:var(--text3);font-size:.75rem;align-self:center">Нет выполненных</span>`:done.map(hb=>`<div class="week-habit-chip" style="background:${hb.color}20;color:${hb.color};border:1px solid ${hb.color}40">${hb.emoji} ${esc(hb.name)}</div>`).join('');
+      chips=done.length===0?`<span style="color:var(--text3);font-size:.75rem;align-self:center">${t("Нет выполненных")}</span>`:done.map(hb=>`<div class="week-habit-chip" style="background:${hb.color}20;color:${hb.color};border:1px solid ${hb.color}40">${hb.emoji} ${esc(hb.name)}</div>`).join('');
     }
     h+=`<div class="week-day-row"><div class="week-day-label"><div class="week-day-name">${DOW[i]}</div><div class="week-day-date ${isT?'today-num':''}">${d.getDate()}</div></div><div class="week-day-content ${isT?'today-row':''}" data-day="${d.getTime()}">${chips}</div></div>`;
   }
@@ -2449,7 +2792,7 @@ function renderWeek(ref){
 
 function renderYear(ref){
   const y=ref.getFullYear();let h=`<div class="year-grid">`;
-  for(let m=0;m<12;m++)h+=`<div class="year-month-card"><div class="year-month-title">${MONTHS[m]}</div><div class="mini-month-grid">${DOW.map(d=>`<div class="mini-dow">${d[0]}</div>`).join('')}${renderMiniMonth(y,m)}</div></div>`;
+  for(let m=0;m<12;m++)h+=`<div class="year-month-card"><div class="year-month-title">${MONTHS[m]}</div><div class="mini-month-grid">${DOW.map((d,i)=>`<div class="mini-dow">${lang==='ru'?d[0]:['Mo','Tu','We','Th','Fr','Sa','Su'][i]}</div>`).join('')}${renderMiniMonth(y,m)}</div></div>`;
   h+=`</div>`;return h;
 }
 
@@ -2461,7 +2804,7 @@ function renderMiniMonth(y,m){
     let cls='mini-day';if(isT)cls+=' today-mini';
     let inner=d,title=String(d);
     if(mode==='future'&&planned.length){
-      cls+=' has-habits';title=`${d}: ${planned.map(hb=>hb.emoji+hb.name).join(', ')} (план)`;
+      cls+=' has-habits';title=`${d}: ${planned.map(hb=>hb.emoji+hb.name).join(', ')} (${t('план')})`;
       inner=`<span class="mini-day-num">${d}</span><div class="mini-emojis" style="opacity:.5">${planned.map(hb=>`<span class="mini-emoji">${hb.emoji}</span>`).join('')}</div>`;
     }else if(done.length){
       cls+=' has-habits';title=`${d}: ${done.map(hb=>hb.emoji+hb.name).join(', ')}`;
@@ -2478,14 +2821,14 @@ function buildInlineRankHTML(){
   const rank=getUserRank();
   if(!rank)return'';
   let h=`<div class="stat-card"><div class="ana-rank-wrap"><div class="ana-rank-icon">${rank.icon}</div><div class="ana-rank-info"><div class="ana-rank-name">${rank.name}</div><div class="ana-rank-desc">${rank.desc}</div></div></div>`;
-  if(rank.next){const diff=rank.next.target-rank.pct;h+=`<div class="ana-rank-next">Улучшите показатели на <strong>${diff}%</strong>, чтобы получить ранг <strong>${rank.next.name}</strong></div>`;}
+  if(rank.next){const diff=rank.next.target-rank.pct;h+=`<div class="ana-rank-next">${t("Улучшите показатели на ")}<strong>${diff}%</strong>${t(", чтобы получить ранг ")}<strong>${rank.next.name}</strong></div>`;}
   h+=`</div>`;
   return h;
 }
 function buildPeriodStatsHTML(type,ref){
   if(!state.habits.length)return'';
-  const pLabel=type==='week'?'неделю':type==='month'?'месяц':'год';
-  let h=`<div class="stat-card"><div class="stat-card-title">✅ За ${pLabel}</div>`;
+  const pLabel=type==='week'?t("неделю"):type==='month'?t("месяц"):t("год");
+  let h=`<div class="stat-card"><div class="stat-card-title">✅ ${pLabel}</div>`;
   state.habits.forEach(hb=>{const done=periodStats(hb.id,type,ref);const goal=goalForPeriod(hb,type);const pct=goal?Math.min(100,Math.round(done/goal*100)):null;const fc=pct!==null?(pct<50?'r':pct<80?'y':'g'):'g';const streak=calcStreak(hb.id);h+=`<div class="stat-habit-item"><div class="stat-habit-top"><div class="stat-habit-name"><div style="width:22px;height:22px;border-radius:6px;background:${hb.color}33;display:flex;align-items:center;justify-content:center;font-size:.8rem">${hb.emoji}</div>${esc(hb.name)}</div><div style="display:flex;align-items:center;gap:5px">${streak.current>=2?`<span class="streak-badge">🔥${streak.current}</span>`:''}<span class="stat-habit-count">${done}${goal?'/'+goal:''}</span></div></div>${goal?`<div class="pb-wrap"><div class="pb-fill ${fc}" style="width:${pct}%"></div></div><div class="stat-pct">${pct}%</div>`:''}</div>`;});
   h+=`</div>`;
   return h;
@@ -2494,11 +2837,11 @@ function renderInlineStats(){
   const el=document.getElementById('inline-stats');
   if(!state.habits.length){el.innerHTML='';return;}
   if(isMobile()){
-    const pLabel=currentView==='week'?'неделю':currentView==='month'?'месяц':'год';
-    el.innerHTML=`<div class="inline-stats-title">📊 Статистика — за ${pLabel}</div>${buildPeriodStatsHTML(currentView,currentDate)}${buildInlineRankHTML()}<button class="stats-link-btn inline-stats-detail-btn" onclick="openStatsScreen()">📊 Подробная статистика →</button>`;
+    const pLabel=currentView==='week'?t("неделю"):currentView==='month'?t("месяц"):t("год");
+    el.innerHTML=`<div class="inline-stats-title">📊 ${t('Статистика')} — ${pLabel}</div>${buildPeriodStatsHTML(currentView,currentDate)}${buildInlineRankHTML()}<button class="stats-link-btn inline-stats-detail-btn" onclick="openStatsScreen()">${t("📊 Подробная статистика →")}</button>`;
   }else{
-    const pLabel=currentView==='week'?'неделю':currentView==='month'?'месяц':'год';
-    el.innerHTML=`<div class="inline-stats-title">📊 Статистика — за ${pLabel}</div>${buildStatsHTML(currentView,currentDate)}`;
+    const pLabel=currentView==='week'?t("неделю"):currentView==='month'?t("месяц"):t("год");
+    el.innerHTML=`<div class="inline-stats-title">📊 ${t('Статистика')} — ${pLabel}</div>${buildStatsHTML(currentView,currentDate)}`;
   }
 }
 function renderStatsPanel(){document.getElementById('statsPanelBody').innerHTML=buildStatsHTML(currentView,currentDate,true);}
@@ -2516,14 +2859,14 @@ function openDayModal(date){
   _pendingCelebrationChecks=[];
   const key=dkd(date);
   const mode=getDayMode(key);
-  const dow=['воскресенье','понедельник','вторник','среду','четверг','пятницу','субботу'][date.getDay()];
+  const dow=[t("воскресенье"),t("понедельник"),t("вторник"),t("среду"),t("четверг"),t("пятницу"),t("субботу")][date.getDay()];
   const dateStr=`${date.getDate()} ${MGEN[date.getMonth()]} ${date.getFullYear()}`;
-  const emptyBlock=`<div class="empty-state"><div class="empty-state-icon">🌱</div><div class="empty-state-title">Нет привычек</div><div class="empty-state-desc">Создайте первую привычку — и начните отмечать!</div><button class="first-habit-btn" onclick="closeModal();_pendingDayKey='${key}';openHabitModal()">🌱 Создать первую привычку</button></div>`;
+  const emptyBlock=`<div class="empty-state"><div class="empty-state-icon">🌱</div><div class="empty-state-title">${t("Нет привычек")}</div><div class="empty-state-desc">${t("Создайте первую привычку — и начните отмечать!")}</div><button class="first-habit-btn" onclick="closeModal();_pendingDayKey='${key}';openHabitModal()">${t("🌱 Создать первую привычку")}</button></div>`;
 
   if(mode==='future'){
     /* ---- FUTURE: plan selection ---- */
     const mkPlanList=()=>state.habits.map(hb=>{const planned=getPlanned(hb.id,key);return`<div class="day-toggle ${planned?'checked':''}" data-pid="${hb.id}"><div class="tog-emoji" style="background:${hb.color}22">${hb.emoji}</div><div class="tog-name">${esc(hb.name)}</div><div class="tog-check">${planned?'📅':''}</div></div>`;}).join('');
-    openModal(`<div class="modal-title">📅 ${dateStr} — план</div><div style="font-size:.78rem;color:var(--text3);margin-bottom:12px">Отметьте привычки, которые планируете выполнить в этот день</div>${!state.habits.length?emptyBlock:`<div class="day-habit-list" id="dayList">${mkPlanList()}</div>`}<div class="modal-actions"><button class="btn btn-primary btn-sm" id="dayDoneBtn">Сохранить план</button></div>`);
+    openModal(`<div class="modal-title">${tf('📅 {date} — план',{date:dateStr})}</div><div style="font-size:.78rem;color:var(--text3);margin-bottom:12px">${t("Отметьте привычки, которые планируете выполнить в этот день")}</div>${!state.habits.length?emptyBlock:`<div class="day-habit-list" id="dayList">${mkPlanList()}</div>`}<div class="modal-actions"><button class="btn btn-primary btn-sm" id="dayDoneBtn">${t("Сохранить план")}</button></div>`);
     if(state.habits.length){
       document.querySelectorAll('[data-pid]').forEach(el=>{
         el.addEventListener('click',async function h(){
@@ -2543,13 +2886,13 @@ function openDayModal(date){
     const mkTodayList=()=>{
       const plannedHabits=state.habits.filter(hb=>getPlanned(hb.id,key));
       const otherHabits=state.habits.filter(hb=>!getPlanned(hb.id,key));
-      const mkRow=hb=>{const done=getDone(hb.id,key);const isPlan=getPlanned(hb.id,key);return`<div class="day-toggle ${done?'checked':''}" data-hid="${hb.id}"><div class="tog-emoji" style="background:${hb.color}22">${hb.emoji}</div><div class="tog-name">${esc(hb.name)}${isPlan?'<span style="font-size:.65rem;color:var(--accent);margin-left:5px;opacity:.8">план</span>':''}</div><div class="tog-check">${done?'✓':''}</div></div>`;};
+      const mkRow=hb=>{const done=getDone(hb.id,key);const isPlan=getPlanned(hb.id,key);return`<div class="day-toggle ${done?'checked':''}" data-hid="${hb.id}"><div class="tog-emoji" style="background:${hb.color}22">${hb.emoji}</div><div class="tog-name">${esc(hb.name)}${isPlan?`<span style="font-size:.65rem;color:var(--accent);margin-left:5px;opacity:.8">${t("план")}</span>`:''}</div><div class="tog-check">${done?'✓':''}</div></div>`;};
       let html='';
-      if(plannedHabits.length)html+=`<div class="plan-section-label">📅 Запланировано на сегодня</div>${plannedHabits.map(mkRow).join('')}`;
-      if(otherHabits.length)html+=`<div class="plan-section-label" style="margin-top:${plannedHabits.length?'14px':'0'}">Другие привычки</div>${otherHabits.map(mkRow).join('')}`;
+      if(plannedHabits.length)html+=`<div class="plan-section-label">${t("📅 Запланировано на сегодня")}</div>${plannedHabits.map(mkRow).join('')}`;
+      if(otherHabits.length)html+=`<div class="plan-section-label" style="margin-top:${plannedHabits.length?'14px':'0'}">${t("Другие привычки")}</div>${otherHabits.map(mkRow).join('')}`;
       return html||state.habits.map(mkRow).join('');
     };
-    openModal(`<div class="modal-title">📅 ${dateStr}</div>${!state.habits.length?emptyBlock:`<div class="day-habit-list" id="dayList">${mkTodayList()}</div>`}<div class="modal-actions" id="dayActions">${(state.habits.length&&dayDone(key).length)?`<button class="btn btn-secondary btn-sm" id="clearDayBtn">Очистить день</button>`:''}<button class="btn btn-primary btn-sm" id="dayDoneBtn">Готово</button></div>`);
+    openModal(`<div class="modal-title">📅 ${dateStr}</div>${!state.habits.length?emptyBlock:`<div class="day-habit-list" id="dayList">${mkTodayList()}</div>`}<div class="modal-actions" id="dayActions">${(state.habits.length&&dayDone(key).length)?`<button class="btn btn-secondary btn-sm" id="clearDayBtn">${t("Очистить день")}</button>`:''}<button class="btn btn-primary btn-sm" id="dayDoneBtn">${t("Готово")}</button></div>`);
     if(state.habits.length){attachDayToggles(key,mkTodayList);const cb=document.getElementById('clearDayBtn');if(cb)cb.addEventListener('click',()=>clearDay(key,mkTodayList));}
     document.getElementById('dayDoneBtn').addEventListener('click',()=>{closeModal();setTimeout(flushCelebrations,300);});
 
@@ -2568,13 +2911,13 @@ function openDayModal(date){
       const notPlannedNotDone=state.habits.filter(hb=>!plannedIds.has(hb.id)&&!getDone(hb.id,key));
       const mkRow=hb=>{const done=getDone(hb.id,key);return`<div class="day-toggle ${done?'checked':''}" data-hid="${hb.id}"><div class="tog-emoji" style="background:${hb.color}22">${hb.emoji}</div><div class="tog-name">${esc(hb.name)}</div><div class="tog-check">${done?'✓':''}</div></div>`;};
       let html='';
-      if(doneOnPlan.length)html+=`<div class="plan-section-label"><span class="past-group-badge done-on-plan">✅ Выполнено по плану (${doneOnPlan.length})</span></div>${doneOnPlan.map(mkRow).join('')}`;
-      if(doneOffPlan.length)html+=`<div class="plan-section-label" style="margin-top:10px"><span class="past-group-badge done-off-plan">⚡ Выполнено внепланово (${doneOffPlan.length})</span></div>${doneOffPlan.map(mkRow).join('')}`;
-      if(missed.length)html+=`<div class="plan-section-label" style="margin-top:10px"><span class="past-group-badge missed">❌ Пропущено из плана (${missed.length})</span></div>${missed.map(mkRow).join('')}`;
-      if(notPlannedNotDone.length)html+=`<div class="plan-section-label" style="margin-top:10px"><span class="past-group-badge done-off-plan">➕ Другие привычки (${notPlannedNotDone.length})</span></div>${notPlannedNotDone.map(mkRow).join('')}`;
+      if(doneOnPlan.length)html+=`<div class="plan-section-label"><span class="past-group-badge done-on-plan">${t('Выполнено по плану')} (${doneOnPlan.length})</span></div>${doneOnPlan.map(mkRow).join('')}`;
+      if(doneOffPlan.length)html+=`<div class="plan-section-label" style="margin-top:10px"><span class="past-group-badge done-off-plan">${t('Выполнено внепланово')} (${doneOffPlan.length})</span></div>${doneOffPlan.map(mkRow).join('')}`;
+      if(missed.length)html+=`<div class="plan-section-label" style="margin-top:10px"><span class="past-group-badge missed">${t('Пропущено из плана')} (${missed.length})</span></div>${missed.map(mkRow).join('')}`;
+      if(notPlannedNotDone.length)html+=`<div class="plan-section-label" style="margin-top:10px"><span class="past-group-badge done-off-plan">${t('Другие привычки')} (${notPlannedNotDone.length})</span></div>${notPlannedNotDone.map(mkRow).join('')}`;
       return html;
     };
-    openModal(`<div class="modal-title">📅 ${dateStr}</div>${!state.habits.length?emptyBlock:`<div class="day-habit-list" id="dayList">${mkPastList()}</div>`}<div class="modal-actions" id="dayActions">${(state.habits.length&&dayDone(key).length)?`<button class="btn btn-secondary btn-sm" id="clearDayBtn">Очистить день</button>`:''}<button class="btn btn-primary btn-sm" id="dayDoneBtn">Готово</button></div>`);
+    openModal(`<div class="modal-title">📅 ${dateStr}</div>${!state.habits.length?emptyBlock:`<div class="day-habit-list" id="dayList">${mkPastList()}</div>`}<div class="modal-actions" id="dayActions">${(state.habits.length&&dayDone(key).length)?`<button class="btn btn-secondary btn-sm" id="clearDayBtn">${t("Очистить день")}</button>`:''}<button class="btn btn-primary btn-sm" id="dayDoneBtn">${t("Готово")}</button></div>`);
     if(state.habits.length){attachDayToggles(key,mkPastList);const cb=document.getElementById('clearDayBtn');if(cb)cb.addEventListener('click',()=>clearDay(key,mkPastList));}
     document.getElementById('dayDoneBtn').addEventListener('click',()=>{closeModal();setTimeout(flushCelebrations,300);});
   }
@@ -2602,12 +2945,12 @@ async function clearDay(key,mkList){
   const l=document.getElementById('dayList');if(l)l.innerHTML=mkList();
   attachDayToggles(key,mkList);updClearBtn(key,mkList);
   renderCalendar();renderInlineStats();renderStatsPanel();renderQS();renderTodayPanel();
-  showToast('День очищен','info');
+  showToast(t("День очищен"),'info');
 }
 function updClearBtn(key,mkList){
   const ma=document.getElementById('dayActions');if(!ma)return;
   const ex=document.getElementById('clearDayBtn');const has=dayDone(key).length>0;
-  if(has&&!ex){const b=document.createElement('button');b.className='btn btn-secondary btn-sm';b.id='clearDayBtn';b.textContent='Очистить день';ma.insertBefore(b,ma.firstChild);b.addEventListener('click',()=>clearDay(key,mkList));}
+  if(has&&!ex){const b=document.createElement('button');b.className='btn btn-secondary btn-sm';b.id='clearDayBtn';b.textContent=t("Очистить день");ma.insertBefore(b,ma.firstChild);b.addEventListener('click',()=>clearDay(key,mkList));}
   else if(!has&&ex)ex.remove();
 }
 
@@ -2623,14 +2966,14 @@ function openHabitModal(hid=null){
   const h=hid?state.habits.find(x=>x.id===hid):null;
   selEmoji=h?h.emoji:'🏃';selColor=h?h.color:COLORS[0];
   const gt=h&&h.goal?h.goal.type:'week';const gv=h&&h.goal?h.goal.value:'';
-  const title=h?'Редактировать привычку':'Новая привычка';
+  const title=h?t("Редактировать привычку"):t("Новая привычка");
   openModal(`
-    <div class="modal-title">${h?'✏️ Редактировать':'➕ Новая привычка'}</div>
-    <div class="form-group"><label class="form-label">Эмодзи</label><div class="emoji-picker-row"><div class="emoji-preview" id="ePrev">${selEmoji}</div><div class="emoji-grid">${EMOJIS.map(e=>`<button class="emoji-option ${e===selEmoji?'selected':''}" data-e="${e}" type="button">${e}</button>`).join('')}</div></div></div>
-    <div class="form-group"><label class="form-label">Название</label><input class="form-input habit-name-input" id="hName" placeholder="Например: Бег" maxlength="40" value="${h?esc(h.name):''}" inputmode="text" autocomplete="off" enterkeyhint="done"></div>
-    <div class="form-group"><label class="form-label">Цвет</label><div class="color-row">${COLORS.map(c=>`<div class="color-option ${c===selColor?'selected':''}" data-c="${c}" style="background:${c}"></div>`).join('')}</div></div>
-    <div class="form-group"><label class="form-label">Цель (необязательно)</label><div class="goal-inline"><input class="form-input" id="gVal" type="number" inputmode="numeric" min="1" max="365" placeholder="—" value="${gv}"><span style="color:var(--text2);font-size:.81rem">раз в</span><select class="form-select" id="gType"><option value="week" ${gt==='week'?'selected':''}>Неделю</option><option value="month" ${gt==='month'?'selected':''}>Месяц</option><option value="year" ${gt==='year'?'selected':''}>Год</option></select></div></div>
-    <div class="modal-actions">${h?`<button class="btn btn-danger btn-sm" id="delHabitBtn" type="button">Удалить</button>`:''}<button class="btn btn-ghost btn-sm" onclick="closeModal()" type="button">Отмена</button><button class="btn btn-primary btn-sm" id="saveHabitBtn" type="button">${h?'Сохранить':'Создать'}</button></div>`,
+    <div class="modal-title">${h?t("✏️ Редактировать"):t("➕ Новая привычка")}</div>
+    <div class="form-group"><label class="form-label">${t("Эмодзи")}</label><div class="emoji-picker-row"><div class="emoji-preview" id="ePrev">${selEmoji}</div><div class="emoji-grid">${EMOJIS.map(e=>`<button class="emoji-option ${e===selEmoji?'selected':''}" data-e="${e}" type="button">${e}</button>`).join('')}</div></div></div>
+    <div class="form-group"><label class="form-label">${t("Название")}</label><input class="form-input habit-name-input" id="hName" placeholder="${t("Например: Бег")}" maxlength="40" value="${h?esc(h.name):''}" inputmode="text" autocomplete="off" enterkeyhint="done"></div>
+    <div class="form-group"><label class="form-label">${t("Цвет")}</label><div class="color-row">${COLORS.map(c=>`<div class="color-option ${c===selColor?'selected':''}" data-c="${c}" style="background:${c}"></div>`).join('')}</div></div>
+    <div class="form-group"><label class="form-label">${t("Цель (необязательно)")}</label><div class="goal-inline"><input class="form-input" id="gVal" type="number" inputmode="numeric" min="1" max="365" placeholder="—" value="${gv}"><span style="color:var(--text2);font-size:.81rem">${t("раз в")}</span><select class="form-select" id="gType"><option value="week" ${gt==='week'?'selected':''}>${t("Неделю")}</option><option value="month" ${gt==='month'?'selected':''}>${t("Месяц")}</option><option value="year" ${gt==='year'?'selected':''}>${t("Год")}</option></select></div></div>
+    <div class="modal-actions">${h?`<button class="btn btn-danger btn-sm" id="delHabitBtn" type="button">${t("Удалить")}</button>`:''}<button class="btn btn-ghost btn-sm" onclick="closeModal()" type="button">${t("Отмена")}</button><button class="btn btn-primary btn-sm" id="saveHabitBtn" type="button">${h?t("Сохранить"):t("Создать")}</button></div>`,
     {formMode:true,title}
   );
   document.querySelectorAll('.emoji-option').forEach(b=>{b.addEventListener('click',()=>{selEmoji=b.dataset.e;document.getElementById('ePrev').textContent=selEmoji;document.querySelectorAll('.emoji-option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');});});
@@ -2639,17 +2982,17 @@ function openHabitModal(hid=null){
   const nameInput=document.getElementById('hName');
   nameInput.addEventListener('focus',()=>{if(isMobile())setTimeout(()=>nameInput.scrollIntoView({behavior:'smooth',block:'nearest'}),300);});
   nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nameInput.blur();}});
-  if(h)document.getElementById('delHabitBtn').addEventListener('click',()=>openConfirm('Удалить привычку?',`Привычка «${esc(h.name)}» и вся история будут удалены.`,()=>deleteHabit(h.id)));
+  if(h)document.getElementById('delHabitBtn').addEventListener('click',()=>openConfirm(t('Удалить привычку?'),tf('Привычка «{name}» и вся история будут удалены.',{name:esc(h.name)}),()=>deleteHabit(h.id)));
 }
 
 async function saveHabit(){
   const name=document.getElementById('hName').value.trim();
-  if(!name){showToast('Введите название','error');return;}
+  if(!name){showToast(t("Введите название"),'error');return;}
   const gv=parseInt(document.getElementById('gVal').value);
   const gt=document.getElementById('gType').value;
   const goal=gv>0?{type:gt,value:gv}:null;
-  if(editId){const h=state.habits.find(x=>x.id===editId);if(h)Object.assign(h,{name,emoji:selEmoji,color:selColor,goal});if(currentUser)await upsertHabitBackend(h).catch(e=>console.error(e));showToast('Привычка обновлена','success');}
-  else{const nh={id:'h_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name,emoji:selEmoji,color:selColor,goal,createdAt:Date.now()};state.habits.push(nh);if(currentUser)await upsertHabitBackend(nh).catch(e=>console.error(e));if(_pendingDayKey){if(!state.completions[_pendingDayKey])state.completions[_pendingDayKey]={};state.completions[_pendingDayKey][nh.id]=true;if(currentUser)toggleCompletionBackend(nh.id,_pendingDayKey,true).catch(()=>{});_pendingDayKey=null;}try{ym(108360901,'reachGoal','habit_created',{has_goal:goal?1:0,habits_total:state.habits.length});}catch(e){}showToast('Привычка добавлена 🎉','success');}
+  if(editId){const h=state.habits.find(x=>x.id===editId);if(h)Object.assign(h,{name,emoji:selEmoji,color:selColor,goal});if(currentUser)await upsertHabitBackend(h).catch(e=>console.error(e));showToast(t("Привычка обновлена"),'success');}
+  else{const nh={id:'h_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name,emoji:selEmoji,color:selColor,goal,createdAt:Date.now()};state.habits.push(nh);if(currentUser)await upsertHabitBackend(nh).catch(e=>console.error(e));if(_pendingDayKey){if(!state.completions[_pendingDayKey])state.completions[_pendingDayKey]={};state.completions[_pendingDayKey][nh.id]=true;if(currentUser)toggleCompletionBackend(nh.id,_pendingDayKey,true).catch(()=>{});_pendingDayKey=null;}try{ym(108360901,'reachGoal','habit_created',{has_goal:goal?1:0,habits_total:state.habits.length});}catch(e){}showToast(t("Привычка добавлена 🎉"),'success');}
   if(!currentUser)saveLocalState();
   closeModal();render();
 }
@@ -2661,11 +3004,11 @@ async function deleteHabit(id){
   if(activeFilters)activeFilters.delete(id);
   if(!currentUser)saveLocalState();
   else await archiveHabitBackend(id).catch(e=>console.error(e));
-  closeModal();render();showToast('Привычка удалена','info');
+  closeModal();render();showToast(t("Привычка удалена"),'info');
 }
 
 function openConfirm(title,text,onOk){
-  openModal(`<div class="modal-title">⚠️ ${title}</div><p class="confirm-text">${text}</p><div class="modal-actions"><button class="btn btn-ghost btn-sm" onclick="closeModal()">Отмена</button><button class="btn btn-danger btn-sm" id="confOk">Подтвердить</button></div>`);
+  openModal(`<div class="modal-title">⚠️ ${title}</div><p class="confirm-text">${text}</p><div class="modal-actions"><button class="btn btn-ghost btn-sm" onclick="closeModal()">${t("Отмена")}</button><button class="btn btn-danger btn-sm" id="confOk">${t("Подтвердить")}</button></div>`);
   document.getElementById('confOk').addEventListener('click',()=>{closeModal();onOk();});
 }
 
@@ -2764,8 +3107,8 @@ function buildPwaSettingsHtml(){
   if(!canShowPwaBlock())return'';
   const isIos=window.isIOS()&&!window._pwaPrompt;
   const content=isIos
-    ?`<div class="pwa-static-info"><div class="pwa-static-title">Установить приложение</div><div class="pwa-static-sub">Нажмите <strong style="color:var(--text2)">⬆️ Поделиться</strong> → «На экран Домой»</div></div>`
-    :`<div class="pwa-static-info"><div class="pwa-static-title">Установить приложение</div><div class="pwa-static-sub">Быстрый доступ с главного экрана</div></div><button class="pwa-static-btn" id="pwaInstallSettingsBtn">Установить</button>`;
+    ?`<div class="pwa-static-info"><div class="pwa-static-title">${t("Установить приложение")}</div><div class="pwa-static-sub">${t("Нажмите ")}<strong style="color:var(--text2)">${t("⬆️ Поделиться")}</strong>${t(" → «На экран Домой»")}</div></div>`
+    :`<div class="pwa-static-info"><div class="pwa-static-title">${t("Установить приложение")}</div><div class="pwa-static-sub">${t("Быстрый доступ с главного экрана")}</div></div><button class="pwa-static-btn" id="pwaInstallSettingsBtn">${t("Установить")}</button>`;
   return`<div class="settings-section"><div class="pwa-static-block"><span class="pwa-static-icon">📲</span>${content}</div></div>`;
 }
 
@@ -2781,7 +3124,7 @@ async function triggerPwaInstall(btn){
   window._pwaPrompt.prompt();
   const res=await window._pwaPrompt.userChoice;
   window._pwaPrompt=null;
-  if(res.outcome==='accepted'){showToast('Приложение установлено! 🎉','success');}
+  if(res.outcome==='accepted'){showToast(t("Приложение установлено! 🎉"),'success');}
   else if(btn){btn.disabled=false;}
 }
 
@@ -2801,11 +3144,11 @@ updatePwaSidebarBlock();
   function scheduleBanner(){if(!canShow())return;setTimeout(showBanner,45000);}
   window.addEventListener('pwa-installable',()=>scheduleBanner());
   if(window.isIOS()&&!window.isPWAInstalled())scheduleBanner();
-  document.getElementById('pwaInstallBtn').addEventListener('click',async()=>{if(!window._pwaPrompt)return;hideBanner();window._pwaPrompt.prompt();const res=await window._pwaPrompt.userChoice;window._pwaPrompt=null;if(res.outcome==='accepted')showToast('Приложение установлено! 🎉','success');});
+  document.getElementById('pwaInstallBtn').addEventListener('click',async()=>{if(!window._pwaPrompt)return;hideBanner();window._pwaPrompt.prompt();const res=await window._pwaPrompt.userChoice;window._pwaPrompt=null;if(res.outcome==='accepted')showToast(t("Приложение установлено! 🎉"),'success');});
   function dismiss(){hideBanner();localStorage.setItem('pwa_dismissed',Date.now().toString());}
   document.getElementById('pwaDismissBtn').addEventListener('click',dismiss);
   document.getElementById('pwaBannerClose').addEventListener('click',dismiss);
-  window.addEventListener('pwa-installed',()=>{hideBanner();showToast('Habits добавлен на главный экран! 🌿','success');});
+  window.addEventListener('pwa-installed',()=>{hideBanner();showToast(t("Habits добавлен на главный экран! 🌿"),'success');});
 })();
 
 /* ============================================================
@@ -2851,7 +3194,7 @@ document.getElementById('habitsList').addEventListener('click',e=>{
   const btn=e.target.closest('[data-action]');if(!btn)return;e.stopPropagation();
   const id=btn.dataset.id;const h=state.habits.find(x=>x.id===id);if(!h)return;
   if(btn.dataset.action==='edit')openHabitModal(id);
-  if(btn.dataset.action==='delete')openConfirm('Удалить привычку?',`Привычка «${esc(h.name)}» и вся история будут удалены.`,()=>deleteHabit(id));
+  if(btn.dataset.action==='delete')openConfirm(t("Удалить привычку?"),tf('Привычка «{name}» и вся история будут удалены.',{name:esc(h.name)}),()=>deleteHabit(id));
 });
 
 document.getElementById('filterChips').addEventListener('click',e=>{
@@ -2866,11 +3209,11 @@ document.getElementById('filterAllBtn').addEventListener('click',()=>{if(!active
 
 document.getElementById('clearDataBtn').addEventListener('click',()=>{
   openConfirm(
-    'Очистить все данные?',
-    currentUser?'Все привычки и история будут удалены с устройства И с сервера. Это действие нельзя отменить.':'Все привычки и история будут удалены с вашего устройства. Это действие нельзя отменить.',
+    t("Очистить все данные?"),
+    currentUser?t("Все привычки и история будут удалены с устройства И с сервера. Это действие нельзя отменить."):t("Все привычки и история будут удалены с вашего устройства. Это действие нельзя отменить."),
     async()=>{
-      if(currentUser){setSyncing(true);try{await sb.rpc('delete_user_data');}catch(e){console.error(e);showToast('Не удалось очистить данные на сервере','error');}finally{setSyncing(false);}}
-      localStorage.removeItem(SK);state={habits:[],completions:{},celebrations:{},plans:{}};activeFilters=null;render();showToast('Данные очищены','info');
+      if(currentUser){setSyncing(true);try{await sb.rpc('delete_user_data');}catch(e){console.error(e);showToast(t("Не удалось очистить данные на сервере"),'error');}finally{setSyncing(false);}}
+      localStorage.removeItem(SK);state={habits:[],completions:{},celebrations:{},plans:{}};activeFilters=null;render();showToast(t("Данные очищены"),'info');
     }
   );
 });
