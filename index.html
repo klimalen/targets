@@ -485,7 +485,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 @keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(120px) rotate(360deg);opacity:0}}
 
 /* PWA */
-#pwa-banner{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);z-index:2000;background:var(--bg2);border:1px solid var(--accent);border-radius:var(--r);padding:18px 20px;box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 0 1px var(--glow);display:flex;flex-direction:column;gap:14px;width:min(92vw,400px);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .35s ease;opacity:0;pointer-events:none}
+#pwa-banner{display:none!important}
 #pwa-banner.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:all}
 .pwa-top{display:flex;align-items:center;gap:14px}
 .pwa-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;box-shadow:0 4px 12px var(--glow)}
@@ -935,7 +935,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
     <div class="filter-chips" id="filterChips"></div>
   </div>
   <div class="sb-section" style="margin-top:auto">
-    <div id="pwaSidebarSection" style="display:none;margin-bottom:8px">
+    <div id="pwaSidebarSection" style="display:none!important;margin-bottom:8px">
       <button class="btn btn-secondary btn-full btn-sm" id="pwaInstallSidebarBtn" data-i18n="📲 Установить приложение">📲 Установить приложение</button>
     </div>
     <button class="btn btn-danger btn-full btn-sm" id="clearDataBtn" data-i18n="🗑 Очистить все данные">🗑 Очистить все данные</button>
@@ -1533,8 +1533,7 @@ const TERMS_URL=URL.createObjectURL(_termsBlob);
   document.getElementById('pwa-manifest').href=URL.createObjectURL(mBlob);
   if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});}
   window._pwaPrompt=null;
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._pwaPrompt=e;window.dispatchEvent(new CustomEvent('pwa-installable'));});
-  window.addEventListener('appinstalled',()=>{window._pwaPrompt=null;window.dispatchEvent(new CustomEvent('pwa-installed'));});
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();});
   window.isPWAInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
   window.isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 })();
@@ -3099,17 +3098,11 @@ function showToast(msg,type='info'){
    PWA STATIC INSTALL BLOCK
 ============================================================ */
 function canShowPwaBlock(){
-  if(window.isPWAInstalled())return false;
-  return !!window._pwaPrompt;
+  return false;
 }
 
 function buildPwaSettingsHtml(){
-  if(!canShowPwaBlock())return'';
-  const isIos=window.isIOS()&&!window._pwaPrompt;
-  const content=isIos
-    ?`<div class="pwa-static-info"><div class="pwa-static-title">${t("Установить приложение")}</div><div class="pwa-static-sub">${t("Нажмите ")}<strong style="color:var(--text2)">${t("⬆️ Поделиться")}</strong>${t(" → «На экран Домой»")}</div></div>`
-    :`<div class="pwa-static-info"><div class="pwa-static-title">${t("Установить приложение")}</div><div class="pwa-static-sub">${t("Быстрый доступ с главного экрана")}</div></div><button class="pwa-static-btn" id="pwaInstallSettingsBtn">${t("Установить")}</button>`;
-  return`<div class="settings-section"><div class="pwa-static-block"><span class="pwa-static-icon">📲</span>${content}</div></div>`;
+  return'';
 }
 
 function updatePwaSidebarBlock(){
@@ -3124,8 +3117,7 @@ async function triggerPwaInstall(btn){
   window._pwaPrompt.prompt();
   const res=await window._pwaPrompt.userChoice;
   window._pwaPrompt=null;
-  if(res.outcome==='accepted'){showToast(t("Приложение установлено! 🎉"),'success');}
-  else if(btn){btn.disabled=false;}
+  if(res.outcome!=='accepted'&&btn)btn.disabled=false;
 }
 
 document.getElementById('pwaInstallSidebarBtn').addEventListener('click',function(){triggerPwaInstall(this);});
@@ -3138,17 +3130,16 @@ updatePwaSidebarBlock();
 ============================================================ */
 (function(){
   let shown=false;
-  function canShow(){if(shown)return false;if(window.isPWAInstalled())return false;const d=localStorage.getItem('pwa_dismissed');if(d&&Date.now()-parseInt(d)<24*60*60*1000)return false;return true;}
+  function canShow(){return false;}
   function showBanner(){if(!canShow())return;shown=true;const banner=document.getElementById('pwa-banner');const isIos=window.isIOS()&&!window._pwaPrompt;if(isIos){document.getElementById('pwaIosHint').style.display='flex';document.getElementById('pwaInstallBtn').style.display='none';}banner.classList.add('show');}
   function hideBanner(){document.getElementById('pwa-banner').classList.remove('show');}
   function scheduleBanner(){if(!canShow())return;setTimeout(showBanner,45000);}
-  window.addEventListener('pwa-installable',()=>scheduleBanner());
-  if(window.isIOS()&&!window.isPWAInstalled())scheduleBanner();
-  document.getElementById('pwaInstallBtn').addEventListener('click',async()=>{if(!window._pwaPrompt)return;hideBanner();window._pwaPrompt.prompt();const res=await window._pwaPrompt.userChoice;window._pwaPrompt=null;if(res.outcome==='accepted')showToast(t("Приложение установлено! 🎉"),'success');});
+  window.addEventListener('pwa-installable',()=>{});
+  document.getElementById('pwaInstallBtn').addEventListener('click',async()=>{if(!window._pwaPrompt)return;hideBanner();window._pwaPrompt.prompt();await window._pwaPrompt.userChoice;window._pwaPrompt=null;});
   function dismiss(){hideBanner();localStorage.setItem('pwa_dismissed',Date.now().toString());}
   document.getElementById('pwaDismissBtn').addEventListener('click',dismiss);
   document.getElementById('pwaBannerClose').addEventListener('click',dismiss);
-  window.addEventListener('pwa-installed',()=>{hideBanner();showToast(t("Habits добавлен на главный экран! 🌿"),'success');});
+  window.addEventListener('pwa-installed',()=>{hideBanner();});
 })();
 
 /* ============================================================
