@@ -29,7 +29,10 @@
     },
     "extra": {
       "privacyPolicyUrl": "https://your-habits-calendar.vercel.app/privacy.html",
-      "termsOfUseUrl": "https://your-habits-calendar.vercel.app/terms.html"
+      "termsOfUseUrl": "https://your-habits-calendar.vercel.app/terms.html",
+      "eas": {
+        "projectId": "b1c26f59-ca23-4ddd-94f2-d36d4b24e672"
+      }
     }
   }
 }
