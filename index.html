@@ -2128,11 +2128,16 @@ function showResetPasswordScreen(){
 /* ============================================================
    SETTINGS MODAL
 ============================================================ */
+function bindSettingsFeedbackLink(){
+  document.getElementById('settingsFeedbackLink')?.addEventListener('click',(e)=>{e.preventDefault();closeModal();openFeedbackScreen();});
+}
 function openSettingsModal(){
   const langBlock=langSettingsHtml();
+  const feedbackFooter=`<div class="settings-footer">${t('Версия 2.5.')} <a href="#" id="settingsFeedbackLink">${t('Связаться')}</a></div>`;
   if(!currentUser){
-    openModal(`<div class="modal-title">${t('⚙️ Настройки')}</div>${langBlock}`,{formMode:true,title:t('Настройки')});
+    openModal(`<div class="modal-title">${t('⚙️ Настройки')}</div>${langBlock}${feedbackFooter}`,{formMode:true,title:t('Настройки')});
     bindLangButtons();
+    bindSettingsFeedbackLink();
     return;
   }
   const emailInitial=currentUser.email?currentUser.email[0].toUpperCase():'?';
@@ -2163,9 +2168,7 @@ function openSettingsModal(){
         <button class="btn btn-danger btn-full btn-sm" id="settingsDeleteBtn">${t("🗑 Удалить профиль")}</button>
       </div>
     </div>
-    <div class="settings-footer">
-      ${t('Версия 2.5.')} <a href="#" id="settingsFeedbackLink">${t('Связаться')}</a>
-    </div>`,
+    ${feedbackFooter}`,
     {formMode: true, title: t('Настройки')}
   );
 
@@ -2174,7 +2177,7 @@ function openSettingsModal(){
   document.getElementById('settingsChangePwBtn')?.addEventListener('click',()=>{closeModal();openChangePasswordModal();});
   document.getElementById('settingsLogoutBtn')?.addEventListener('click',async()=>{closeModal();await sb.auth.signOut();showToast(t("Вы вышли из аккаунта"),'info');});
   document.getElementById('settingsDeleteBtn')?.addEventListener('click',()=>{openConfirm(t("Удалить профиль?"),t("Все ваши привычки и история выполнения будут безвозвратно удалены. Это действие нельзя отменить."),deleteUserProfile);});
-  document.getElementById('settingsFeedbackLink')?.addEventListener('click',(e)=>{e.preventDefault();closeModal();openFeedbackScreen();});
+  bindSettingsFeedbackLink();
 }
 
 /* ============================================================
