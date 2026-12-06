@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Habits",
+    "name": "Daily Habit",
     "slug": "habits",
     "owner": "alenaklimovas-team",
     "version": "1.0.0",
@@ -15,13 +15,14 @@
     },
     "ios": {
       "bundleIdentifier": "com.klimalen.habits",
-      "buildNumber": "3",
+      "buildNumber": "4",
       "supportsTablet": false,
       "config": {
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "Daily Habit"
       }
     },
     "android": {
