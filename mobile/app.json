@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Habits",
+    "slug": "habits",
+    "owner": "alenaklimovas-team",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": false,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f0f13"
+    },
+    "ios": {
+      "bundleIdentifier": "com.klimalen.habits",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.klimalen.habits"
+    },
+    "extra": {
+      "privacyPolicyUrl": "https://your-habits-calendar.vercel.app/privacy.html",
+      "termsOfUseUrl": "https://your-habits-calendar.vercel.app/terms.html"
+    }
+  }
+}
