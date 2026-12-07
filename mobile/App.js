@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,24 +22,38 @@ function safeAreaScript(top, bottom) {
 
 export default function App() {
   const insets = useSafeAreaInsets();
-  const ready = insets.top > 0 || insets.bottom > 0;
+  const webRef = useRef(null);
+  const insetsRef = useRef(insets);
+  insetsRef.current = insets;
+  // Freeze the pre-load script. Updating that prop reloads the WebView,
+  // and the first insets are often 0 even when the device has a notch.
+  const initialScript = useRef(safeAreaScript(insets.top, insets.bottom)).current;
+
+  const applyInsets = () => {
+    const { top, bottom } = insetsRef.current;
+    webRef.current?.injectJavaScript(safeAreaScript(top, bottom));
+  };
+
+  useEffect(() => {
+    applyInsets();
+  }, [insets.top, insets.bottom]);
+
   return (
     <View style={styles.root}>
       <StatusBar style="light" translucent />
-      {ready ? (
-        <WebView
-          source={{ uri: APP_URL }}
-          style={styles.web}
-          applicationNameForUserAgent="HabitsApp"
-          allowsBackForwardNavigationGestures
-          setSupportMultipleWindows={false}
-          sharedCookiesEnabled
-          automaticallyAdjustContentInsets={false}
-          contentInsetAdjustmentBehavior="never"
-          injectedJavaScriptBeforeContentLoaded={safeAreaScript(insets.top, insets.bottom)}
-          injectedJavaScript={safeAreaScript(insets.top, insets.bottom)}
-        />
-      ) : null}
+      <WebView
+        ref={webRef}
+        source={{ uri: APP_URL }}
+        style={styles.web}
+        applicationNameForUserAgent="HabitsApp"
+        allowsBackForwardNavigationGestures
+        setSupportMultipleWindows={false}
+        sharedCookiesEnabled
+        automaticallyAdjustContentInsets={false}
+        contentInsetAdjustmentBehavior="never"
+        injectedJavaScriptBeforeContentLoaded={initialScript}
+        onLoadEnd={applyInsets}
+      />
     </View>
   );
 }
