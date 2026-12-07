@@ -1326,11 +1326,6 @@ const EN={
   "Удалить профиль?": "Delete profile?",
   "Все ваши привычки и история выполнения будут безвозвратно удалены. Это действие нельзя отменить.": "All your habits and history will be deleted permanently. This cannot be undone.",
   "🔑 Смена пароля": "🔑 Change password",
-  "Введите текущий пароль, затем задайте новый.": "Enter your current password, then choose a new one.",
-  "Текущий пароль": "Current password",
-  "Текущий пароль неверный.": "Current password is incorrect.",
-  "Введите текущий пароль.": "Enter your current password.",
-  "У аккаунта нет email.": "Your account has no email address.",
   "Повторите новый пароль": "Repeat the new password",
   "Отмена": "Cancel",
   "Сохранить": "Save",
@@ -2254,14 +2249,8 @@ async function submitFeedback(){
 function openChangePasswordModal(){
   openModal(`
     <div class="modal-title">${t("🔑 Смена пароля")}</div>
-    <p style="font-size:.82rem;color:var(--text2);margin:-6px 0 16px;line-height:1.5">${t("Введите текущий пароль, затем задайте новый.")}</p>
     <div class="auth-error" id="chpwError"></div>
     <div class="auth-info" id="chpwSuccess"></div>
-    <div class="form-group">
-      <label class="form-label">${t("Текущий пароль")}</label>
-      <input class="form-input" id="chpwCurrent" type="password" autocomplete="current-password" placeholder="${t("Ваш пароль")}">
-      <div class="auth-error" id="chpwCurrentError"></div>
-    </div>
     <div class="form-group">
       <label class="form-label" data-i18n="Новый пароль">${t("Новый пароль")}</label>
       <input class="form-input" id="chpwNew" type="password" autocomplete="new-password" placeholder="${t("Минимум 6 символов")}" data-i18n-placeholder="${t("Минимум 6 символов")}">
@@ -2281,35 +2270,18 @@ function openChangePasswordModal(){
   );
 
   const errEl=document.getElementById('chpwError');
-  const curErr=document.getElementById('chpwCurrentError');
   const sucEl=document.getElementById('chpwSuccess');
-  const curInput=document.getElementById('chpwCurrent');
   function showErr(msg){if(errEl){errEl.textContent=msg;errEl.classList.add('show');}if(sucEl)sucEl.classList.remove('show');}
-  function showCur(msg){if(curErr){curErr.textContent=msg;curErr.classList.add('show');}if(curInput)curInput.classList.add('error');if(sucEl)sucEl.classList.remove('show');}
-  function clearErrors(){if(errEl)errEl.classList.remove('show');if(curErr)curErr.classList.remove('show');if(curInput)curInput.classList.remove('error');}
-  function showSuc(msg){if(sucEl){sucEl.textContent=msg;sucEl.classList.add('show');}clearErrors();}
+  function showSuc(msg){if(sucEl){sucEl.textContent=msg;sucEl.classList.add('show');}if(errEl)errEl.classList.remove('show');}
   function setLoad(v){const btn=document.getElementById('chpwSubmitBtn');if(btn){btn.classList.toggle('loading',v);btn.disabled=v;}}
   async function submit(){
-    const current=curInput?.value||'';
     const pw=document.getElementById('chpwNew')?.value||'';
     const pw2=document.getElementById('chpwConfirm')?.value||'';
-    clearErrors();
-    if(!current){showCur(t("Введите текущий пароль."));return;}
+    if(errEl)errEl.classList.remove('show');
     if(pw.length<6){showErr(t("Пароль слишком короткий. Минимум 6 символов."));return;}
     if(pw!==pw2){showErr(t("Пароли не совпадают."));return;}
-    if(pw===current){showErr(t("Новый пароль должен отличаться от текущего."));return;}
-    const email=currentUser?.email||'';
-    if(!email){showErr(t("У аккаунта нет email."));return;}
     setLoad(true);
     try{
-      const{error:signInError}=await sb.auth.signInWithPassword({email,password:current});
-      if(signInError){
-        const msg=(signInError.message||'').toLowerCase();
-        if(msg.includes('invalid login')||msg.includes('invalid credentials')||msg.includes('invalid email or password'))showCur(t("Текущий пароль неверный."));
-        else showCur(authErrorText(signInError));
-        setLoad(false);
-        return;
-      }
       const{error}=await sb.auth.updateUser({password:pw});
       if(error)throw error;
       showSuc(t("Пароль успешно изменён!"));
@@ -2317,8 +2289,6 @@ function openChangePasswordModal(){
     }catch(e){console.error('[habits] changePassword',e);showErr(authErrorText(e));setLoad(false);}
   }
   document.getElementById('chpwSubmitBtn')?.addEventListener('click',submit);
-  curInput?.addEventListener('input',()=>{if(curErr)curErr.classList.remove('show');curInput.classList.remove('error');});
-  curInput?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('chpwNew')?.focus();}});
   document.getElementById('chpwNew')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('chpwConfirm')?.focus();}});
   document.getElementById('chpwConfirm')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});
 }
