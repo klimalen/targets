@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#7c6af7">
 <meta name="description" content="Бесплатный трекер привычек с планированием, календарём, статистикой и геймификацией. Доступен как в браузере, так и в формате приложения на компьютере и телефоне. Планируйте привычки заранее и отслеживайте прогресс.">
 <meta name="keywords" content="трекер привычек, календарь привычек, отслеживание привычек, стрики, привычки онлайн, habit tracker">
@@ -80,6 +80,8 @@
 :root{
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Home-indicator inset. html.keyboard-open zeros it: the column already ends at the keyboard. */
+  --keyboard-safe-bottom: var(--safe-bottom);
   --bg:#0f0f13;--bg2:#16161d;--bg3:#1e1e28;--bg4:#252532;
   --border:#2e2e3e;--text:#e8e8f0;--text2:#9090a8;--text3:#5a5a72;
   --accent:#7c6af7;--accent2:#5e4fd6;--glow:rgba(124,106,247,.25);
@@ -88,6 +90,7 @@
   --r:14px;--rs:8px;--shadow:0 4px 24px rgba(0,0,0,.5);--tr:.18s ease;
 }
 html{scroll-behavior:smooth}
+html.keyboard-open{--keyboard-safe-bottom:0px}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:var(--bg2)}
@@ -180,7 +183,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .cal-title{font-size:1rem;font-weight:600;min-width:178px;text-align:center}
 .nav-btn{width:30px;height:30px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all var(--tr);font-family:inherit}
 .nav-btn:hover{background:var(--bg4);border-color:var(--accent);color:var(--accent)}
-#cal-scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:var(--safe-bottom)}
+#cal-scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:var(--keyboard-safe-bottom);overscroll-behavior:contain;min-height:0}
 #calendar-body{padding:18px 22px}
 #swipe-area{touch-action:pan-y;user-select:none}
 
@@ -298,12 +301,12 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .stats-body-inner{padding:13px 15px;display:flex;flex-direction:column;gap:0}
 
 /* Feedback screen */
-#feedback-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;flex-direction:column;overflow:hidden;padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);box-sizing:border-box}
+#feedback-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;flex-direction:column;overflow:hidden;padding-top:var(--safe-top);padding-bottom:var(--keyboard-safe-bottom);box-sizing:border-box}
 #feedback-screen.open{display:flex}
 .fb-header{display:flex;align-items:center;padding:0 18px;height:54px;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0}
 .fb-back{display:flex;align-items:center;gap:5px;background:none;border:none;color:var(--accent);font-size:.9rem;font-weight:600;cursor:pointer;padding:4px 0;margin-right:12px;font-family:inherit}
 .fb-title{font-size:1rem;font-weight:700;flex:1}
-.fb-body{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+.fb-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 18px;display:flex;flex-direction:column;gap:16px}
 .fb-desc{font-size:.85rem;color:var(--text2);line-height:1.55}
 .fb-textarea{width:100%;min-height:140px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);color:var(--text);font-size:.9rem;font-family:inherit;resize:vertical;line-height:1.5;transition:border-color var(--tr)}
 .fb-textarea:focus{outline:none;border-color:var(--accent)}
@@ -313,7 +316,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .fb-submit:disabled{opacity:.5;cursor:not-allowed}
 
 /* Stats screen mobile */
-#stats-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;flex-direction:column;overflow:hidden;padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);box-sizing:border-box}
+#stats-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;flex-direction:column;overflow:hidden;padding-top:var(--safe-top);padding-bottom:var(--keyboard-safe-bottom);box-sizing:border-box}
 #stats-screen.open{display:flex}
 .ss-header{display:flex;align-items:center;padding:0 18px;height:54px;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0}
 .ss-back{display:flex;align-items:center;gap:5px;background:none;border:none;color:var(--accent);font-size:.9rem;font-weight:600;cursor:pointer;padding:4px 0;margin-right:12px;font-family:inherit}
@@ -324,7 +327,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .ss-toolbar .tab-btn{flex:1;text-align:center}
 .ss-nav{display:flex;align-items:center;gap:7px;flex:1}
 .ss-cal-title{font-size:.92rem;font-weight:600;flex:1;text-align:center}
-.ss-body{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:0}
+.ss-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;display:flex;flex-direction:column;gap:0}
 
 /* ============================================================
    MODAL — два режима:
@@ -348,7 +351,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 }
 .modal-overlay.open .modal{transform:translateY(0)}
 .modal-handle{width:36px;height:4px;border-radius:2px;background:var(--border);margin:10px auto 0;flex-shrink:0}
-.modal-body{overflow-y:auto;padding:16px 20px calc(24px + var(--safe-bottom));flex:1;-webkit-overflow-scrolling:touch}
+.modal-body{overflow-y:auto;overscroll-behavior:contain;padding:16px 20px calc(24px + var(--keyboard-safe-bottom));flex:1;min-height:0;-webkit-overflow-scrolling:touch}
 .modal-title{font-size:1rem;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 
@@ -372,7 +375,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
     background:var(--bg2);
     border-bottom:1px solid var(--border);
     flex-shrink:0;
-    position:sticky;top:0;z-index:2;
+    position:relative;top:auto;z-index:2;
   }
   .modal-form-title{font-size:1rem;font-weight:700}
   .modal-form-close{
@@ -407,6 +410,12 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .form-input.habit-name-input{font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--border);background:var(--bg4)}
 .form-input.habit-name-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
 @supports (-webkit-touch-callout:none){.form-input,.form-select,.fb-textarea{font-size:1rem}}
+/* 16px beats .form-input (.87rem) so iOS does not zoom a focused field. No maximum-scale. */
+@media(max-width:768px){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="file"]):not([type="hidden"]):not([type="image"]),
+  textarea:not([hidden]),
+  select:not([hidden]){font-size:16px}
+}
 .form-select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:9px 12px;color:var(--text);font-size:.87rem;outline:none;cursor:pointer;font-family:inherit;transition:border-color var(--tr)}
 .form-select:focus{border-color:var(--accent)}
 .auth-error{background:rgba(247,95,107,.08);border:1px solid rgba(247,95,107,.25);border-radius:var(--rs);padding:9px 12px;font-size:.8rem;color:var(--red);margin-bottom:14px;line-height:1.45;display:none}
@@ -458,7 +467,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .settings-footer a:hover{color:var(--accent)}
 
 /* RESET PASSWORD FULLSCREEN */
-#reset-pw-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:5000;align-items:center;justify-content:center;padding:20px}
+#reset-pw-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:5000;align-items:center;justify-content:center;padding:20px;padding-bottom:max(20px,var(--keyboard-safe-bottom));overflow-y:auto;overscroll-behavior:contain}
 #reset-pw-screen.open{display:flex}
 .reset-pw-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;width:100%;max-width:400px;box-shadow:var(--shadow)}
 .reset-pw-logo{text-align:center;font-size:2rem;margin-bottom:6px}
@@ -468,7 +477,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 /* CELEBRATION */
 #cel-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);z-index:3000;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease}
 #cel-overlay.open{opacity:1;pointer-events:all}
-.cel-sheet{background:var(--bg2);border:1px solid var(--border);border-radius:24px 24px 0 0;width:100%;max-width:520px;padding-bottom:calc(40px + var(--safe-bottom));transform:translateY(100%);transition:transform .4s cubic-bezier(.34,1.2,.64,1);overflow:hidden;position:relative}
+.cel-sheet{background:var(--bg2);border:1px solid var(--border);border-radius:24px 24px 0 0;width:100%;max-width:520px;padding-bottom:calc(40px + var(--keyboard-safe-bottom));transform:translateY(100%);transition:transform .4s cubic-bezier(.34,1.2,.64,1);overflow:hidden;position:relative}
 #cel-overlay.open .cel-sheet{transform:translateY(0)}
 .cel-handle{width:36px;height:4px;border-radius:2px;background:var(--border);margin:14px auto 0;display:block}
 .cel-body{padding:20px 28px 0;text-align:center}
@@ -767,7 +776,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
     margin:10px auto 0;
   }
   .onb-body{
-    padding:20px 20px calc(36px + var(--safe-bottom));
+    padding:20px 20px calc(36px + var(--keyboard-safe-bottom));
   }
   .onb-emoji{font-size:2.6rem}
   .onb-title{font-size:1.25rem}
@@ -786,6 +795,10 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
   .modal-overlay.form-mode.open .modal{transform:translateY(0)}
 }
 @media(max-width:768px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  #app{height:100dvh;max-height:100dvh;min-height:0;overflow:hidden}
+  header{position:relative;top:auto}
+  .main-content,#main{min-height:0}
   #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:200;transform:translateX(-100%)}
   #sidebar.open{transform:translateX(0);box-shadow:var(--shadow)}
   .menu-toggle{display:flex!important}
@@ -1313,6 +1326,11 @@ const EN={
   "Удалить профиль?": "Delete profile?",
   "Все ваши привычки и история выполнения будут безвозвратно удалены. Это действие нельзя отменить.": "All your habits and history will be deleted permanently. This cannot be undone.",
   "🔑 Смена пароля": "🔑 Change password",
+  "Введите текущий пароль, затем задайте новый.": "Enter your current password, then choose a new one.",
+  "Текущий пароль": "Current password",
+  "Текущий пароль неверный.": "Current password is incorrect.",
+  "Введите текущий пароль.": "Enter your current password.",
+  "У аккаунта нет email.": "Your account has no email address.",
   "Повторите новый пароль": "Repeat the new password",
   "Отмена": "Cancel",
   "Сохранить": "Save",
@@ -2236,8 +2254,14 @@ async function submitFeedback(){
 function openChangePasswordModal(){
   openModal(`
     <div class="modal-title">${t("🔑 Смена пароля")}</div>
+    <p style="font-size:.82rem;color:var(--text2);margin:-6px 0 16px;line-height:1.5">${t("Введите текущий пароль, затем задайте новый.")}</p>
     <div class="auth-error" id="chpwError"></div>
     <div class="auth-info" id="chpwSuccess"></div>
+    <div class="form-group">
+      <label class="form-label">${t("Текущий пароль")}</label>
+      <input class="form-input" id="chpwCurrent" type="password" autocomplete="current-password" placeholder="${t("Ваш пароль")}">
+      <div class="auth-error" id="chpwCurrentError"></div>
+    </div>
     <div class="form-group">
       <label class="form-label" data-i18n="Новый пароль">${t("Новый пароль")}</label>
       <input class="form-input" id="chpwNew" type="password" autocomplete="new-password" placeholder="${t("Минимум 6 символов")}" data-i18n-placeholder="${t("Минимум 6 символов")}">
@@ -2257,18 +2281,35 @@ function openChangePasswordModal(){
   );
 
   const errEl=document.getElementById('chpwError');
+  const curErr=document.getElementById('chpwCurrentError');
   const sucEl=document.getElementById('chpwSuccess');
+  const curInput=document.getElementById('chpwCurrent');
   function showErr(msg){if(errEl){errEl.textContent=msg;errEl.classList.add('show');}if(sucEl)sucEl.classList.remove('show');}
-  function showSuc(msg){if(sucEl){sucEl.textContent=msg;sucEl.classList.add('show');}if(errEl)errEl.classList.remove('show');}
+  function showCur(msg){if(curErr){curErr.textContent=msg;curErr.classList.add('show');}if(curInput)curInput.classList.add('error');if(sucEl)sucEl.classList.remove('show');}
+  function clearErrors(){if(errEl)errEl.classList.remove('show');if(curErr)curErr.classList.remove('show');if(curInput)curInput.classList.remove('error');}
+  function showSuc(msg){if(sucEl){sucEl.textContent=msg;sucEl.classList.add('show');}clearErrors();}
   function setLoad(v){const btn=document.getElementById('chpwSubmitBtn');if(btn){btn.classList.toggle('loading',v);btn.disabled=v;}}
   async function submit(){
+    const current=curInput?.value||'';
     const pw=document.getElementById('chpwNew')?.value||'';
     const pw2=document.getElementById('chpwConfirm')?.value||'';
-    if(errEl)errEl.classList.remove('show');
+    clearErrors();
+    if(!current){showCur(t("Введите текущий пароль."));return;}
     if(pw.length<6){showErr(t("Пароль слишком короткий. Минимум 6 символов."));return;}
     if(pw!==pw2){showErr(t("Пароли не совпадают."));return;}
+    if(pw===current){showErr(t("Новый пароль должен отличаться от текущего."));return;}
+    const email=currentUser?.email||'';
+    if(!email){showErr(t("У аккаунта нет email."));return;}
     setLoad(true);
     try{
+      const{error:signInError}=await sb.auth.signInWithPassword({email,password:current});
+      if(signInError){
+        const msg=(signInError.message||'').toLowerCase();
+        if(msg.includes('invalid login')||msg.includes('invalid credentials')||msg.includes('invalid email or password'))showCur(t("Текущий пароль неверный."));
+        else showCur(authErrorText(signInError));
+        setLoad(false);
+        return;
+      }
       const{error}=await sb.auth.updateUser({password:pw});
       if(error)throw error;
       showSuc(t("Пароль успешно изменён!"));
@@ -2276,6 +2317,8 @@ function openChangePasswordModal(){
     }catch(e){console.error('[habits] changePassword',e);showErr(authErrorText(e));setLoad(false);}
   }
   document.getElementById('chpwSubmitBtn')?.addEventListener('click',submit);
+  curInput?.addEventListener('input',()=>{if(curErr)curErr.classList.remove('show');curInput.classList.remove('error');});
+  curInput?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('chpwNew')?.focus();}});
   document.getElementById('chpwNew')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('chpwConfirm')?.focus();}});
   document.getElementById('chpwConfirm')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});
 }
@@ -3214,6 +3257,82 @@ const sbBackdrop=document.getElementById('sbBackdrop');
 document.getElementById('menuToggle').addEventListener('click',()=>{sidebar.classList.toggle('open');sbBackdrop.style.display=sidebar.classList.contains('open')?'block':'none';});
 sbBackdrop.addEventListener('click',()=>{sidebar.classList.remove('open');sbBackdrop.style.display='none';});
 window.addEventListener('resize',()=>renderWelcomeBanner());
+
+/* Phone column stays on the visible screen. iOS pans the layout viewport
+   when a field is focused; pinning to visualViewport keeps each screen's
+   header in place while only that screen's body scrolls. */
+(function pinFramesToVisualViewport(){
+  const query=window.matchMedia('(max-width: 768px)');
+  const KEYBOARD_OPEN_PX=120;
+  const SKIP=new Set(['button','checkbox','radio','file','hidden','submit','reset','image','range','color']);
+  const frames=['app','stats-screen','feedback-screen','reset-pw-screen','modalOverlay','onboarding-overlay','cel-overlay']
+    .map(id=>document.getElementById(id)).filter(Boolean);
+  const sidebar=document.getElementById('sidebar');
+  let raf=0,followTimers=[],baselineInner=window.innerHeight;
+  function isTypingField(el){
+    if(!(el instanceof HTMLElement))return false;
+    if(el.isContentEditable)return true;
+    if(el instanceof HTMLTextAreaElement||el instanceof HTMLSelectElement)return true;
+    if(!(el instanceof HTMLInputElement))return false;
+    return !SKIP.has((el.type||'').toLowerCase());
+  }
+  function clearInline(el){
+    el.style.position='';el.style.top='';el.style.left='';el.style.right='';
+    el.style.width='';el.style.height='';el.style.maxHeight='';el.style.bottom='';
+  }
+  function syncKeyboard(){
+    const root=document.documentElement;
+    const viewport=window.visualViewport;
+    if(!query.matches||!viewport||!isTypingField(document.activeElement)){
+      root.classList.remove('keyboard-open');
+      baselineInner=window.innerHeight;
+      return;
+    }
+    const covered=window.innerHeight-viewport.height-viewport.offsetTop;
+    const shrunk=baselineInner-window.innerHeight;
+    root.classList.toggle('keyboard-open',Math.max(covered,shrunk)>KEYBOARD_OPEN_PX);
+  }
+  function apply(){
+    const viewport=window.visualViewport;
+    syncKeyboard();
+    if(!query.matches||!viewport){
+      frames.forEach(clearInline);
+      if(sidebar){sidebar.style.top='';sidebar.style.height='';sidebar.style.bottom='';sidebar.style.maxHeight='';}
+      return;
+    }
+    frames.forEach(el=>{
+      el.style.position='fixed';
+      el.style.left='0';el.style.right='0';el.style.width='100%';
+      el.style.top=viewport.offsetTop+'px';
+      el.style.height=viewport.height+'px';
+      el.style.maxHeight='none';
+      el.style.bottom='auto';
+    });
+    if(sidebar){
+      sidebar.style.top=viewport.offsetTop+'px';
+      sidebar.style.height=viewport.height+'px';
+      sidebar.style.bottom='auto';
+      sidebar.style.maxHeight='none';
+    }
+    const root=document.scrollingElement;
+    if(root&&root.scrollTop!==0)root.scrollTop=0;
+  }
+  function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(apply);}
+  function followFocus(){
+    followTimers.forEach(id=>clearTimeout(id));
+    followTimers=[];
+    apply();schedule();
+    [80,320].forEach(delay=>followTimers.push(setTimeout(schedule,delay)));
+  }
+  apply();
+  window.visualViewport?.addEventListener('resize',schedule);
+  window.visualViewport?.addEventListener('scroll',schedule);
+  window.addEventListener('scroll',schedule,{passive:true});
+  query.addEventListener('change',schedule);
+  document.addEventListener('focusin',followFocus);
+  document.addEventListener('focusout',()=>{followTimers.forEach(id=>clearTimeout(id));followTimers=[setTimeout(schedule,0)];});
+})();
+
 /* ============================================================
    BOOT
 ============================================================ */
