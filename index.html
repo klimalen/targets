@@ -930,6 +930,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 </header>
 
 <div class="main-content">
+<div id="sbBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199"></div>
 <aside id="sidebar">
   <div class="sb-section">
     <div class="sb-title" data-i18n="Быстрая статистика">Быстрая статистика</div>
@@ -1157,7 +1158,6 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 </div>
 
 <div id="toast-wrap"></div>
-<div id="sbBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199"></div>
 
 <script>
 'use strict';
@@ -2954,7 +2954,7 @@ function renderInlineStats(){
 }
 function renderStatsPanel(){document.getElementById('statsPanelBody').innerHTML=buildStatsHTML(currentView,currentDate,true);}
 
-function openStatsScreen(){ym(108360901,'reachGoal','stats_opened');ssDate=new Date();syncSsToolbar();renderSsBody();document.getElementById('stats-screen').classList.add('open');}
+function openStatsScreen(){ym(108360901,'reachGoal','stats_opened');ssDate=new Date();syncSsToolbar();renderSsBody();document.getElementById('stats-screen').classList.add('open');const sbEl=document.getElementById('sidebar');const bdEl=document.getElementById('sbBackdrop');if(sbEl)sbEl.classList.remove('open');if(bdEl)bdEl.style.display='none';}
 function closeStatsScreen(){document.getElementById('stats-screen').classList.remove('open');}
 function syncSsToolbar(){document.getElementById('ssCalTitle').textContent=calTitleStr(ssView,ssDate);document.querySelectorAll('#vswStats .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===ssView));}
 function renderSsBody(){document.getElementById('ssBody').innerHTML=buildStatsHTML(ssView,ssDate);}
