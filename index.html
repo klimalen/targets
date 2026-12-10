@@ -1162,7 +1162,8 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 
 <div id="toast-wrap"></div>
 
-<script src="js/push-reminders.js?v=4"></script>
+<script src="/js/auth-link.js?v=1"></script>
+<script src="/js/push-reminders.js?v=4"></script>
 <script>
 'use strict';
 
@@ -1544,7 +1545,7 @@ const TERMS_URL=URL.createObjectURL(_termsBlob);
   const manifest={name:'Mark the Day: Habit Tracker',short_name:'Mark the Day',start_url:window.location.origin+window.location.pathname,scope:window.location.origin+'/',display:'standalone',background_color:'#0f0f13',theme_color:'#7c6af7',lang:lang,icons:[{src:icon192,sizes:'192x192',type:'image/png',purpose:'any'},{src:icon512,sizes:'512x512',type:'image/png',purpose:'any'}]};
   const mBlob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
   document.getElementById('pwa-manifest').href=URL.createObjectURL(mBlob);
-  if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});}
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});}
   window._pwaPrompt=null;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();});
   window.isPWAInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
@@ -1570,6 +1571,7 @@ const GL_FULL={week:t("за неделю"),month:t("за месяц"),year:t("з
 ============================================================ */
 let state={habits:[],completions:{},celebrations:{},plans:{}};
 let currentUser=null;
+let openingRecoveryLink=false;
 let currentView=(function(){try{const v=localStorage.getItem('habitcal_view');return(v==='week'||v==='year')?v:'month';}catch(e){return'month';}})();
 let currentDate=new Date();
 let activeFilters=null;
@@ -1823,7 +1825,64 @@ function parseHashParams(){
   return params;
 }
 
+function showExpiredAuthLink(message){
+  hideSkeleton();
+  _onbAuthResolved=true;
+  scheduleOnboardingIfNeeded();
+  setTimeout(()=>{
+    showToast(message,'error');
+    openAuthModal('login');
+    setTimeout(()=>document.getElementById('forgotBtn')?.click(),100);
+  },500);
+}
+
+async function consumeEmailLink(link){
+  openingRecoveryLink=link.type==='recovery';
+  if(window.history&&window.history.replaceState)window.history.replaceState(null,'','/');
+  sb.auth.onAuthStateChange(handleAuthChange);
+  const local=loadLocalState();
+  state.habits=local.habits||[];state.completions=local.completions||{};state.celebrations=local.celebrations||{};
+  renderHeaderAuth();render();
+  if(link.type==='recovery')showToast(t("Проверяем ссылку..."),'info');
+  let error=null;
+  try{
+    const res=await sb.auth.verifyOtp({token_hash:link.tokenHash,type:link.type});
+    error=res.error;
+  }catch(e){error=e;}
+  if(error){
+    openingRecoveryLink=false;
+    const raw=(error.message||'').toLowerCase();
+    const expired=raw.includes('expired')||raw.includes('invalid')||raw.includes('otp');
+    const msg=link.type==='recovery'
+      ?(expired?t("Ссылка для сброса пароля устарела. Запросите новую."):t("Ссылка недействительна. Запросите новую."))
+      :t("Ссылка недействительна. Запросите новую.");
+    console.error('[habits] email link', error && error.message ? error.message : 'failed');
+    showExpiredAuthLink(msg);
+    return;
+  }
+  if(link.type==='recovery'){
+    showResetPasswordScreen();
+    hideSkeleton();
+    _onbAuthResolved=true;
+    return;
+  }
+  const{data:{user}}=await sb.auth.getUser();
+  currentUser=user||currentUser;
+  _onbAuthResolved=true;
+  if(currentUser){
+    cancelOnbAutoTimer();
+    await ensureProfile();
+    await migrateLocalData();
+    await loadBackendData();
+  }else scheduleOnboardingIfNeeded();
+  hideSkeleton();
+  renderHeaderAuth();render();
+  if(window.HabitsPush)HabitsPush.onSession(currentUser);
+}
+
 async function initAuth(){
+  const emailLink=window.HabitsAuthLink?HabitsAuthLink.parseAuthConfirm(window.location.href):null;
+  if(emailLink){await consumeEmailLink(emailLink);return;}
   const hashParams=parseHashParams();
   const isRecovery=hashParams['type']==='recovery';
   const hasError=hashParams['error'];
@@ -1877,6 +1936,11 @@ async function initAuth(){
 async function handleAuthChange(event,session){
   const prevUser=currentUser;
   currentUser=session?.user||null;
+
+  if(openingRecoveryLink&&(event==='PASSWORD_RECOVERY'||event==='SIGNED_IN')){
+    showResetPasswordScreen();
+    return;
+  }
 
   if(event==='PASSWORD_RECOVERY'){
     if(window.history&&window.history.replaceState)window.history.replaceState(null,'',window.location.pathname);
@@ -2140,7 +2204,7 @@ function showResetPasswordScreen(){
       const{error}=await sb.auth.updateUser({password:pw});
       if(error)throw error;
       showSuc(t("Пароль успешно изменён! Сейчас выполним вход..."));
-      setTimeout(()=>{screen.classList.remove('open');renderHeaderAuth();render();showToast(t("Пароль изменён. Добро пожаловать! 🔐"),'success');},1800);
+      setTimeout(()=>{openingRecoveryLink=false;screen.classList.remove('open');renderHeaderAuth();render();showToast(t("Пароль изменён. Добро пожаловать! 🔐"),'success');},1800);
     }catch(e){console.error('[habits] updateUser',e);showErr(authErrorText(e));setLoad(false);}
   }
   const newBtn=btn.cloneNode(true);btn.parentNode.replaceChild(newBtn,btn);
