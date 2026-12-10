@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { AppState, Linking, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
+import { getPushStatus, requestPushPermission, syncReminders } from './lib/reminders';
 
 const APP_URL = 'https://your-habits-calendar.vercel.app/';
 
@@ -19,6 +20,16 @@ function safeAreaScript(top, bottom) {
   })();
   true;`;
 }
+
+function replyToWeb(id, result) {
+  const payload = JSON.stringify(result);
+  const call = id
+    ? `if (typeof window.__habitsBridgeReply === 'function') window.__habitsBridgeReply(${JSON.stringify(id)}, ${payload});`
+    : '';
+  return `(function(){ try { ${call} } catch (e) {} })(); true;`;
+}
+
+const APP_ACTIVE = `(function(){ try { window.dispatchEvent(new Event('habits-app-active')); } catch (e) {} })(); true;`;
 
 export default function App() {
   const insets = useSafeAreaInsets();
@@ -38,6 +49,36 @@ export default function App() {
     applyInsets();
   }, [insets.top, insets.bottom]);
 
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') webRef.current?.injectJavaScript(APP_ACTIVE);
+    });
+    return () => sub.remove();
+  }, []);
+
+  async function onMessage(event) {
+    let message;
+    try {
+      message = JSON.parse(event.nativeEvent.data);
+    } catch (e) {
+      return;
+    }
+    if (!message || typeof message !== 'object') return;
+    const id = typeof message.id === 'string' ? message.id : undefined;
+    let result = null;
+    if (message.type === 'push-status') result = await getPushStatus();
+    else if (message.type === 'request-push') result = await requestPushPermission();
+    else if (message.type === 'open-settings') {
+      await Linking.openSettings();
+      result = { ok: true };
+    } else if (message.type === 'schedule-reminders') {
+      result = await syncReminders(message.reminders);
+    } else {
+      return;
+    }
+    if (id) webRef.current?.injectJavaScript(replyToWeb(id, result));
+  }
+
   return (
     <View style={styles.root}>
       <StatusBar style="light" translucent />
@@ -53,6 +94,9 @@ export default function App() {
         contentInsetAdjustmentBehavior="never"
         injectedJavaScriptBeforeContentLoaded={initialScript}
         onLoadEnd={applyInsets}
+        onMessage={(event) => {
+          void onMessage(event);
+        }}
       />
     </View>
   );
