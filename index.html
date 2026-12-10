@@ -80,7 +80,8 @@
 :root{
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  /* Home-indicator inset. html.keyboard-open zeros it: the column already ends at the keyboard. */
+  /* Home-indicator inset. html.keyboard-open zeros it while typing: the keyboard covers it.
+     The screen itself stays full height; only the open form pads and scrolls. */
   --keyboard-safe-bottom: var(--safe-bottom);
   --bg:#0f0f13;--bg2:#16161d;--bg3:#1e1e28;--bg4:#252532;
   --border:#2e2e3e;--text:#e8e8f0;--text2:#9090a8;--text3:#5a5a72;
@@ -797,6 +798,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
   .modal-overlay.form-mode.open .modal{transform:translateY(0)}
 }
 @media(max-width:768px){
+  html{scroll-behavior:auto}
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   #app{height:100dvh;max-height:100dvh;min-height:0;overflow:hidden}
   header{position:relative;top:auto}
@@ -3088,7 +3090,6 @@ function openHabitModal(hid=null){
   document.querySelectorAll('.color-option').forEach(el=>{el.addEventListener('click',()=>{selColor=el.dataset.c;document.querySelectorAll('.color-option').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');});});
   document.getElementById('saveHabitBtn').addEventListener('click',saveHabit);
   const nameInput=document.getElementById('hName');
-  nameInput.addEventListener('focus',()=>{if(isMobile())setTimeout(()=>nameInput.scrollIntoView({behavior:'smooth',block:'nearest'}),300);});
   nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nameInput.blur();}});
   if(h)document.getElementById('delHabitBtn').addEventListener('click',()=>openConfirm(t('Удалить привычку?'),tf('Привычка «{name}» и вся история будут удалены.',{name:esc(h.name)}),()=>deleteHabit(h.id)));
 }
@@ -3161,6 +3162,7 @@ function closeModal(){
   overlay.classList.remove('open');
   overlay.classList.remove('form-mode');
   document.getElementById('modalFormHeader').style.display='none';
+  document.getElementById('modalBox').style.maxHeight='';
   if(window.visualViewport&&window._modalVPListener){window.visualViewport.removeEventListener('resize',window._modalVPListener);window._modalVPListener=null;}
 }
 
@@ -3328,17 +3330,19 @@ document.getElementById('menuToggle').addEventListener('click',()=>{sidebar.clas
 sbBackdrop.addEventListener('click',()=>{sidebar.classList.remove('open');sbBackdrop.style.display='none';});
 window.addEventListener('resize',()=>renderWelcomeBanner());
 
-/* Phone column stays on the visible screen. iOS pans the layout viewport
-   when a field is focused; pinning to visualViewport keeps each screen's
-   header in place while only that screen's body scrolls. */
-(function pinFramesToVisualViewport(){
+/* One keyboard path for every text field (habit name, goal amount, auth,
+   password reset/change, feedback). iOS WKWebView pans visualViewport while
+   typing. Following that pan by pinning each screen's height made the page
+   jitter and, after the keyboard closed, left the modal stuck short so the
+   goal field and the buttons were clipped. Frames keep their CSS height.
+   While a field is focused, only its own scroller gains bottom padding and
+   scrolls so the field and the buttons under it sit above the keyboard. */
+(function keepFieldsAboveKeyboard(){
   const query=window.matchMedia('(max-width: 768px)');
-  const KEYBOARD_OPEN_PX=120;
+  const OPEN_PX=80;
   const SKIP=new Set(['button','checkbox','radio','file','hidden','submit','reset','image','range','color']);
-  const frames=['app','stats-screen','feedback-screen','reset-pw-screen','modalOverlay','onboarding-overlay','cel-overlay']
-    .map(id=>document.getElementById(id)).filter(Boolean);
-  const sidebar=document.getElementById('sidebar');
-  let raf=0,followTimers=[],baselineInner=window.innerHeight;
+  const root=document.documentElement;
+  let locked=0,paddedEl=null,paddedExtra=-1,blurTimer=0,focusTimers=[];
   function isTypingField(el){
     if(!(el instanceof HTMLElement))return false;
     if(el.isContentEditable)return true;
@@ -3346,61 +3350,113 @@ window.addEventListener('resize',()=>renderWelcomeBanner());
     if(!(el instanceof HTMLInputElement))return false;
     return !SKIP.has((el.type||'').toLowerCase());
   }
-  function clearInline(el){
-    el.style.position='';el.style.top='';el.style.left='';el.style.right='';
-    el.style.width='';el.style.height='';el.style.maxHeight='';el.style.bottom='';
-  }
-  function syncKeyboard(){
-    const root=document.documentElement;
-    const viewport=window.visualViewport;
-    if(!query.matches||!viewport||!isTypingField(document.activeElement)){
-      root.classList.remove('keyboard-open');
-      baselineInner=window.innerHeight;
-      return;
+  function readMetrics(){
+    const hook=window.__habitsKb;
+    if(hook&&typeof hook.overlap==='number'){
+      const overlap=Math.max(0,Math.round(hook.overlap));
+      const visibleBottom=typeof hook.visibleBottom==='number'?hook.visibleBottom:Math.max(0,window.innerHeight-overlap);
+      return {overlap,visibleBottom};
     }
-    const covered=window.innerHeight-viewport.height-viewport.offsetTop;
-    const shrunk=baselineInner-window.innerHeight;
-    root.classList.toggle('keyboard-open',Math.max(covered,shrunk)>KEYBOARD_OPEN_PX);
+    const vv=window.visualViewport;
+    if(!query.matches||!vv)return {overlap:0,visibleBottom:window.innerHeight};
+    const overlap=Math.max(0,Math.round(window.innerHeight-vv.height-Math.max(0,vv.offsetTop)));
+    return {overlap,visibleBottom:vv.height};
   }
-  function apply(){
-    const viewport=window.visualViewport;
-    syncKeyboard();
-    if(!query.matches||!viewport){
-      frames.forEach(clearInline);
-      if(sidebar){sidebar.style.top='';sidebar.style.height='';sidebar.style.bottom='';sidebar.style.maxHeight='';}
-      return;
-    }
-    frames.forEach(el=>{
-      el.style.position='fixed';
-      el.style.left='0';el.style.right='0';el.style.width='100%';
-      el.style.top=viewport.offsetTop+'px';
-      el.style.height=viewport.height+'px';
-      el.style.maxHeight='none';
-      el.style.bottom='auto';
+  function scrollerOf(el){
+    return el.closest('.modal-body, .fb-body, #reset-pw-screen, .onb-body');
+  }
+  function shown(el){
+    if(!el)return false;
+    const s=getComputedStyle(el);
+    if(s.display==='none'||s.visibility==='hidden')return false;
+    const r=el.getBoundingClientRect();
+    return r.width>0&&r.height>0;
+  }
+  function buddyBelow(el){
+    const scope=el.closest('.modal-body, .fb-body, .reset-pw-card')||el.parentElement;
+    if(!scope)return null;
+    const er=el.getBoundingClientRect();
+    let best=null,bestGap=Infinity;
+    scope.querySelectorAll('.modal-actions, .fb-submit, .auth-submit-btn').forEach(node=>{
+      if(!shown(node)||node.contains(el))return;
+      const gap=node.getBoundingClientRect().top-er.bottom;
+      if(gap>=-8&&gap<96&&gap<bestGap){best=node;bestGap=gap;}
     });
-    if(sidebar){
-      sidebar.style.top=viewport.offsetTop+'px';
-      sidebar.style.height=viewport.height+'px';
-      sidebar.style.bottom='auto';
-      sidebar.style.maxHeight='none';
+    return best;
+  }
+  function clearPad(){
+    if(paddedEl)paddedEl.style.paddingBottom='';
+    paddedEl=null;paddedExtra=-1;locked=0;
+  }
+  function setPad(scroller,extra){
+    if(!scroller)return false;
+    if(paddedEl===scroller&&paddedExtra===extra)return false;
+    if(paddedEl&&paddedEl!==scroller)paddedEl.style.paddingBottom='';
+    paddedEl=scroller;paddedExtra=extra;
+    scroller.style.paddingBottom='';
+    if(extra>0){
+      const base=parseFloat(getComputedStyle(scroller).paddingBottom)||0;
+      scroller.style.paddingBottom=Math.round(base+extra+16)+'px';
     }
-    const root=document.scrollingElement;
-    if(root&&root.scrollTop!==0)root.scrollTop=0;
+    return true;
   }
-  function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(apply);}
-  function followFocus(){
-    followTimers.forEach(id=>clearTimeout(id));
-    followTimers=[];
-    apply();schedule();
-    [80,320].forEach(delay=>followTimers.push(setTimeout(schedule,delay)));
+  function place(el){
+    const scroller=scrollerOf(el);
+    if(!scroller)return;
+    const limit=readMetrics().visibleBottom-12;
+    const topLimit=Math.max(scroller.getBoundingClientRect().top,0)+8;
+    const room=limit-topLimit;
+    let target=el;
+    const buddy=buddyBelow(el);
+    if(buddy){
+      const span=buddy.getBoundingClientRect().bottom-el.getBoundingClientRect().top;
+      if(span>0&&span<=room)target=buddy;
+    }
+    const rect=target.getBoundingClientRect();
+    let delta=0;
+    if(rect.height>room&&target===el)delta=rect.top-topLimit;
+    else{
+      if(rect.bottom>limit)delta=rect.bottom-limit;
+      if(rect.top-delta<topLimit)delta=rect.top-topLimit;
+    }
+    if(Math.abs(delta)>6)scroller.scrollTop+=delta;
   }
-  apply();
-  window.visualViewport?.addEventListener('resize',schedule);
-  window.visualViewport?.addEventListener('scroll',schedule);
-  window.addEventListener('scroll',schedule,{passive:true});
-  query.addEventListener('change',schedule);
-  document.addEventListener('focusin',followFocus);
-  document.addEventListener('focusout',()=>{followTimers.forEach(id=>clearTimeout(id));followTimers=[setTimeout(schedule,0)];});
+  function release(){
+    root.classList.remove('keyboard-open');
+    clearPad();
+    const scrolling=document.scrollingElement;
+    if(scrolling&&scrolling.scrollTop>0)scrolling.scrollTop=0;
+  }
+  function apply(force){
+    if(!query.matches){release();return;}
+    const el=document.activeElement;
+    if(!isTypingField(el)){release();return;}
+    const overlap=readMetrics().overlap;
+    if(overlap>OPEN_PX&&overlap>locked+12)locked=overlap;
+    const stable=locked;
+    root.classList.toggle('keyboard-open',stable>OPEN_PX);
+    const scroller=scrollerOf(el);
+    const changed=scroller?setPad(scroller,stable):false;
+    if(force||changed)requestAnimationFrame(()=>{if(document.activeElement===el)place(el);});
+  }
+  function clearFocusTimers(){focusTimers.forEach(id=>clearTimeout(id));focusTimers=[];}
+  document.addEventListener('focusin',e=>{
+    if(!isTypingField(e.target))return;
+    clearTimeout(blurTimer);
+    clearFocusTimers();
+    const target=e.target;
+    const run=()=>{if(document.activeElement===target)apply(true);};
+    run();
+    [80,240,480,720].forEach(ms=>focusTimers.push(setTimeout(run,ms)));
+  });
+  document.addEventListener('focusout',()=>{
+    clearFocusTimers();
+    clearTimeout(blurTimer);
+    blurTimer=setTimeout(()=>{if(!isTypingField(document.activeElement))release();},80);
+  });
+  window.visualViewport?.addEventListener('resize',()=>apply(false));
+  window.addEventListener('resize',()=>apply(false));
+  query.addEventListener('change',()=>apply(false));
 })();
 
 /* ============================================================
