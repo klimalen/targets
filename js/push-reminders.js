@@ -308,7 +308,7 @@
   }
 
   function shouldAskPreprompt(ctx) {
-    if (!ctx || !ctx.native || !ctx.loggedIn) return false;
+    if (!ctx || !ctx.native) return false;
     if ((ctx.launchCount || 0) < 2) return false;
     if (ctx.systemAnswered) return false;
     if (ctx.status !== 'undetermined') return false;
@@ -895,6 +895,17 @@
     }
   }
 
+  // install and onSession both enter here. The flag is set before any await,
+  // so a signed-in launch cannot open the sheet from both paths.
+  function startPrompt() {
+    if (promptStarted) return;
+    promptStarted = true;
+    void refreshDevice().then(function () {
+      if (!shouldAskPreprompt(currentCtx())) return;
+      void considerPrompt();
+    });
+  }
+
   function ensureStyle() {
     if (typeof document === 'undefined' || document.getElementById('habits-push-style')) return;
     const style = document.createElement('style');
@@ -971,18 +982,13 @@
       if (document.visibilityState === 'visible') void refreshDevice();
     });
     window.addEventListener('habits-app-active', function () { void refreshDevice(); });
-    void refreshDevice();
+    startPrompt();
   }
 
   function onSession(user) {
     if (!user) return;
     void pullRemote();
-    if (promptStarted) return;
-    promptStarted = true;
-    void refreshDevice().then(function () {
-      if (!shouldAskPreprompt(currentCtx())) return;
-      void considerPrompt();
-    });
+    startPrompt();
   }
 
   function silence() {
