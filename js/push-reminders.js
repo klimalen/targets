@@ -7,13 +7,13 @@
  * 3. Drop HabitsPush.settingsEntryHtml() into settings. It opens the reminders page.
  * 4. Teach the shell the bridge messages push-status, request-push,
  *    open-settings, and schedule-reminders (see mobile/App.js).
- * 5. Ship a new native build. The phone schedules local daily notifications.
- *    A server push is not used, so no APNs key is required for this feature.
+ * 5. Ship a new native build. The phone schedules one local weekly notification
+ *    per selected weekday. A server push is not used, so no APNs key is required.
  *
  * Permission follows GAME. (klimalen/tennis): a soft in-app sheet first, and
  * the iOS system dialog only if the person agrees. GAME. then sends remote
  * pushes for invites and messages. A fixed time of day is more reliable as a
- * local daily trigger, which fires from the phone clock while the app is closed.
+ * local weekly trigger, which fires from the phone clock while the app is closed.
  */
 (function (root, factory) {
   const api = factory();
@@ -30,9 +30,13 @@
   const DELAY_MS = 12000;
   const DISMISS_MS = 24 * 60 * 60 * 1000;
   const BRIDGE_MS = 4000;
+  const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
+  const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
   const SLOTS = [
     { id: 'morning', hour: 8, minute: 0, enabled: true, titleKey: 'morningTitle' },
-    { id: 'day', hour: 14, minute: 0, enabled: false, titleKey: 'dayTitle' },
+    { id: 'midday', hour: 12, minute: 0, enabled: false, titleKey: 'ownTitle' },
+    { id: 'afternoon', hour: 15, minute: 0, enabled: false, titleKey: 'ownTitle' },
+    { id: 'early', hour: 18, minute: 0, enabled: false, titleKey: 'ownTitle' },
     { id: 'evening', hour: 21, minute: 0, enabled: true, titleKey: 'eveningTitle' },
   ];
 
@@ -51,17 +55,28 @@
       timeLabel: 'Time',
       titleLabel: 'Title',
       subtitleLabel: 'Subtitle, optional',
+      daysLabel: 'Days',
       morningTitle: "Hi! Have a good day, you've got this",
-      dayTitle: 'Write your own reminder',
+      ownTitle: 'Write your own reminder',
       eveningTitle: "Don't forget to log what you managed today",
-      grantedNote: 'Each one that is on arrives every day at its time.',
+      everyDay: 'Every day',
+      weekdays: 'Weekdays',
+      mon: 'Mon',
+      tue: 'Tue',
+      wed: 'Wed',
+      thu: 'Thu',
+      fri: 'Fri',
+      sat: 'Sat',
+      sun: 'Sun',
+      needDay: 'Pick at least one day',
+      grantedNote: 'Each one that is on arrives at its time, on the days you picked.',
       deniedNote: 'Notifications are off for Daily Habit. Open Settings, tap Notifications, then Daily Habit, and turn on Allow Notifications.',
       unsupportedNote: 'This installed app cannot schedule reminders yet. A newer build is needed.',
       openSettings: 'Open Settings',
       promptTitle: 'In your own words',
       promptBody: 'You set the time and the text. A note of support, or a reminder to log the day.',
       benefit1: 'Write anything you like',
-      benefit2: 'Up to three times a day',
+      benefit2: 'Up to five times a day',
       benefit3: 'Change them in Settings → Notifications',
       turnOn: 'Turn on notifications',
       notNow: 'Not now',
@@ -78,17 +93,28 @@
       timeLabel: 'Время',
       titleLabel: 'Заголовок',
       subtitleLabel: 'Подзаголовок, можно пустым',
+      daysLabel: 'Дни',
       morningTitle: 'Привет! Хорошего дня, ты справишься',
-      dayTitle: 'Напиши своё напоминание',
+      ownTitle: 'Напиши своё напоминание',
       eveningTitle: 'Не забудь записать, что получилось',
-      grantedNote: 'Включённые приходят каждый день в своё время.',
+      everyDay: 'Каждый день',
+      weekdays: 'По будням',
+      mon: 'Пн',
+      tue: 'Вт',
+      wed: 'Ср',
+      thu: 'Чт',
+      fri: 'Пт',
+      sat: 'Сб',
+      sun: 'Вс',
+      needDay: 'Выберите хотя бы один день',
+      grantedNote: 'Включённые приходят в своё время, в выбранные дни.',
       deniedNote: 'Уведомления для Daily Habit выключены. Откройте Настройки → Уведомления → Daily Habit и включите «Допуск уведомлений».',
       unsupportedNote: 'Эта сборка приложения ещё не умеет ставить напоминания. Нужна новая версия.',
       openSettings: 'Открыть Настройки',
       promptTitle: 'Своими словами',
       promptBody: 'Время и текст задаёте вы. Поддержка себе или напоминание отметить день.',
       benefit1: 'Можно написать что угодно',
-      benefit2: 'До трёх раз в день',
+      benefit2: 'До пяти раз в день',
       benefit3: 'Меняется в Настройках → Уведомления',
       turnOn: 'Включить уведомления',
       notNow: 'Не сейчас',
@@ -137,6 +163,21 @@
   }
   function pad(n) { return String(n).padStart(2, '0'); }
 
+  function normalizeDays(value) {
+    const source = Array.isArray(value) ? value : WEEKDAYS;
+    const seen = {};
+    const days = [];
+    source.forEach(function (day) {
+      const n = Number(day);
+      if (n >= 1 && n <= 7 && !seen[n]) {
+        seen[n] = true;
+        days.push(n);
+      }
+    });
+    days.sort(function (a, b) { return a - b; });
+    return days.length ? days : WEEKDAYS.slice();
+  }
+
   function defaultSlots() {
     return SLOTS.map(function (slot) {
       return {
@@ -144,6 +185,7 @@
         enabled: slot.enabled,
         hour: slot.hour,
         minute: slot.minute,
+        days: WEEKDAYS.slice(),
         title: '',
         subtitle: '',
         titleEdited: false,
@@ -153,8 +195,13 @@
   }
 
   function normalizeSlots(input) {
+    const list = Array.isArray(input) ? input.slice() : [];
+    const hasAfternoon = list.some(function (item) { return item && item.id === 'afternoon'; });
+    if (!hasAfternoon) {
+      const legacy = list.filter(function (item) { return item && item.id === 'day'; })[0];
+      if (legacy) list.push(Object.assign({}, legacy, { id: 'afternoon' }));
+    }
     const byId = {};
-    const list = Array.isArray(input) ? input : [];
     list.forEach(function (item) {
       if (item && SLOTS.some(function (slot) { return slot.id === item.id; })) byId[item.id] = item;
     });
@@ -169,6 +216,7 @@
         enabled: item.enabled === true || item.enabled === false ? item.enabled : slot.enabled,
         hour: hour,
         minute: minute,
+        days: normalizeDays(item.days),
         title: clip(item.title, TITLE_MAX),
         subtitle: clip(item.subtitle, SUBTITLE_MAX),
         titleEdited: item.titleEdited === true,
@@ -177,9 +225,55 @@
     });
   }
 
+  function slotSpec(id) {
+    for (let i = 0; i < SLOTS.length; i++) if (SLOTS[i].id === id) return SLOTS[i];
+    return null;
+  }
+
   function displayTitle(slot, language) {
     if (slot.titleEdited) return clip(slot.title, TITLE_MAX).trim();
-    return copy(language, slot.id === 'morning' ? 'morningTitle' : slot.id === 'day' ? 'dayTitle' : 'eveningTitle');
+    const spec = slotSpec(slot.id);
+    return copy(language, spec ? spec.titleKey : 'ownTitle');
+  }
+
+  function daysLabel(days, language) {
+    const selected = normalizeDays(days);
+    if (selected.length === 7) return copy(language, 'everyDay');
+    if (selected.length === 5 && selected[0] === 1 && selected[4] === 5) return copy(language, 'weekdays');
+    return selected.map(function (day) { return copy(language, DAY_KEYS[day - 1]); }).join(', ');
+  }
+
+  function expoWeekday(isoDay) {
+    return isoDay === 7 ? 1 : isoDay + 1;
+  }
+
+  function expandSchedule(slots, language) {
+    const plan = [];
+    normalizeSlots(slots).forEach(function (slot) {
+      if (slot.enabled !== true) return;
+      const title = displayTitle(slot, language).trim();
+      if (!title) return;
+      normalizeDays(slot.days).forEach(function (isoDay) {
+        plan.push({
+          id: slot.id + '-' + isoDay,
+          slot: slot.id,
+          weekday: expoWeekday(isoDay),
+          hour: slot.hour,
+          minute: slot.minute,
+          title: title,
+          subtitle: displaySubtitle(slot),
+        });
+      });
+    });
+    return plan.slice(0, 60);
+  }
+
+  function dayButtons(days) {
+    const selected = normalizeDays(days);
+    return WEEKDAYS.map(function (day) {
+      const on = selected.indexOf(day) !== -1;
+      return '<button type="button" class="reminder-day" data-push-action="day" data-day="' + day + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(tr(DAY_KEYS[day - 1])) + '</button>';
+    }).join('');
   }
   function displaySubtitle(slot) {
     if (!slot.subtitleEdited) return '';
@@ -210,17 +304,7 @@
   }
 
   function resolvedForNative(slots) {
-    const language = lang();
-    return slots.map(function (slot) {
-      return {
-        id: slot.id,
-        enabled: slot.enabled === true,
-        hour: slot.hour,
-        minute: slot.minute,
-        title: displayTitle(slot, language),
-        subtitle: displaySubtitle(slot),
-      };
-    });
+    return expandSchedule(slots || readStore().slots, lang());
   }
 
   function shouldAskPreprompt(ctx) {
@@ -436,6 +520,7 @@
   }
 
   function settingsEntryHtml() {
+    if (!(host.isNative && host.isNative())) return '';
     return '<div class="settings-section"><button type="button" class="settings-nav-row" id="openRemindersBtn"><span>' + esc(tr('nav')) + '</span><span class="settings-nav-chevron" aria-hidden="true">›</span></button></div>';
   }
 
@@ -446,7 +531,10 @@
         '<div class="reminder-row' + (slot.enabled ? '' : ' is-muted') + '" data-slot="' + slot.id + '">' +
           '<button type="button" class="reminder-open" data-push-action="edit">' +
             '<span class="reminder-when">' + esc(formatClock(slot.hour, slot.minute)) + '</span>' +
-            '<span class="reminder-copy">' + esc(title) + '</span>' +
+            '<span class="reminder-main">' +
+              '<span class="reminder-copy">' + esc(title) + '</span>' +
+              '<span class="reminder-days">' + esc(daysLabel(slot.days, lang())) + '</span>' +
+            '</span>' +
             '<span class="reminder-chevron" aria-hidden="true">›</span>' +
           '</button>' +
           '<button type="button" class="reminder-switch" data-push-action="toggle" role="switch" aria-checked="' + (slot.enabled ? 'true' : 'false') + '" aria-label="' + esc(slot.enabled ? tr('toggleOn') : tr('toggleOff')) + '">' +
@@ -488,6 +576,9 @@
             '<input class="reminder-input" data-field="subtitle" type="text" maxlength="' + SUBTITLE_MAX + '" value="' + esc(subtitle) + '" autocomplete="off">' +
             '<i data-count="subtitle">' + subtitle.length + '/' + SUBTITLE_MAX + '</i>' +
           '</label>' +
+          '<div class="reminder-field"><span>' + esc(tr('daysLabel')) + '</span>' +
+            '<div class="reminder-day-pills">' + dayButtons(slot.days) + '</div>' +
+          '</div>' +
         '</div>' +
       '</div>'
     );
@@ -557,6 +648,28 @@
     if (status === 'granted') void syncNative();
   }
 
+  function toggleDay(button) {
+    const card = button.closest ? button.closest('[data-slot]') : null;
+    if (!card) return;
+    const day = Number(button.getAttribute('data-day'));
+    if (day < 1 || day > 7) return;
+    const id = card.getAttribute('data-slot');
+    const slots = readStore().slots;
+    const slot = slots.filter(function (item) { return item.id === id; })[0];
+    if (!slot) return;
+    const days = normalizeDays(slot.days).slice();
+    const index = days.indexOf(day);
+    if (index === -1) days.push(day);
+    else if (days.length === 1) {
+      try { host.toast(tr('needDay'), 'info'); } catch (e) {}
+      return;
+    } else days.splice(index, 1);
+    days.sort(function (a, b) { return a - b; });
+    slot.days = days;
+    button.setAttribute('aria-pressed', days.indexOf(day) === -1 ? 'false' : 'true');
+    persistEdit(slots);
+  }
+
   function bindPage(scope) {
     if (!scope || scope.dataset.bound === '1') return;
     scope.dataset.bound = '1';
@@ -577,6 +690,10 @@
       if (action === 'edit') {
         const card = button.closest('[data-slot]');
         if (card) showEdit(card.getAttribute('data-slot'));
+        return;
+      }
+      if (action === 'day') {
+        toggleDay(button);
         return;
       }
       if (action !== 'toggle') return;
@@ -604,7 +721,7 @@
     const header = document.getElementById('modalFormHeader');
     const heading = document.getElementById('modalFormTitle');
     if (heading) heading.textContent = title;
-    if (header) header.classList.add('has-back');
+    setSubpageChrome(true);
     let back = document.getElementById('modalFormBackBtn');
     if (!back && header) {
       back = document.createElement('button');
@@ -637,9 +754,26 @@
       return;
     }
     screen = { name: 'closed' };
-    const header = typeof document !== 'undefined' ? document.getElementById('modalFormHeader') : null;
-    if (header) header.classList.remove('has-back');
+    setSubpageChrome(false);
     if (host.reopenSettings) host.reopenSettings();
+  }
+
+  function setSubpageChrome(active) {
+    const header = typeof document !== 'undefined' ? document.getElementById('modalFormHeader') : null;
+    const closeBtn = typeof document !== 'undefined' ? document.getElementById('modalFormCloseBtn') : null;
+    if (header) {
+      header.classList.toggle('has-back', active);
+      header.classList.toggle('no-close', active);
+    }
+    if (closeBtn) {
+      if (active) {
+        closeBtn.setAttribute('aria-hidden', 'true');
+        closeBtn.tabIndex = -1;
+      } else {
+        closeBtn.removeAttribute('aria-hidden');
+        closeBtn.tabIndex = 0;
+      }
+    }
   }
 
   function openReminders() {
@@ -649,8 +783,7 @@
 
   function closePage() {
     screen = { name: 'closed' };
-    const header = typeof document !== 'undefined' ? document.getElementById('modalFormHeader') : null;
-    if (header) header.classList.remove('has-back');
+    setSubpageChrome(false);
   }
 
   function bindSettingsEntry() {
@@ -781,9 +914,14 @@
       '.reminder-row{display:flex;align-items:center;gap:6px;padding:0 10px 0 0;border-bottom:1px solid var(--border,#2e2e3e)}',
       '.reminder-row:last-child{border-bottom:none}',
       '.reminder-row.is-muted .reminder-open{opacity:.45}',
-      '.reminder-open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 2px 11px 14px;border:none;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}',
+      '.reminder-open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:7px 2px 7px 14px;border:none;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}',
       '.reminder-when{flex:none;font-variant-numeric:tabular-nums;font-weight:650;font-size:.88rem;min-width:5.2rem;white-space:nowrap}',
-      '.reminder-copy{flex:1;min-width:0;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2,#b7b7c9)}',
+      '.reminder-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}',
+      '.reminder-copy{min-width:0;font-size:.84rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2,#b7b7c9)}',
+      '.reminder-days{font-size:.68rem;line-height:1.2;color:var(--text3,#8a8aa3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.reminder-day-pills{display:flex;gap:4px;margin-top:4px}',
+      '.reminder-day{flex:1;height:30px;border-radius:8px;border:1px solid var(--border,#2e2e3e);background:transparent;color:var(--text2,#b7b7c9);font-family:inherit;font-size:.68rem;font-weight:650;padding:0;cursor:pointer}',
+      '.reminder-day[aria-pressed="true"]{background:var(--accent,#7c6af7);border-color:transparent;color:#fff}',
       '.reminder-chevron{flex:none;color:var(--text3,#8a8aa3);font-size:1.15rem;line-height:1}',
       '.reminder-switch{position:relative;width:46px;height:28px;border-radius:14px;border:1px solid var(--border,#2e2e3e);background:#2a2a36;padding:0;flex:none;cursor:pointer}',
       '.reminder-switch[aria-checked="true"]{background:var(--accent,#7c6af7);border-color:transparent}',
@@ -801,6 +939,7 @@
       '.modal-form-back{width:32px;height:32px;border:none;background:transparent;color:var(--accent,#7c6af7);font-size:1.6rem;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;flex:none;padding:0 0 2px}',
       '.modal-form-header.has-back .modal-form-back{display:flex}',
       '.modal-form-header.has-back .modal-form-title{flex:1;text-align:center}',
+      '.modal-form-header.no-close .modal-form-close{visibility:hidden;pointer-events:none}',
       '@media(max-width:768px){.modal-overlay.form-mode .reminder-back{display:none}}',
       '.push-preprompt{position:fixed;inset:0;z-index:4200;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}',
       '.push-sheet{width:100%;max-width:480px;background:var(--bg2,#16161d);border:1px solid var(--border,#2e2e3e);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));box-shadow:0 24px 64px rgba(0,0,0,.45)}',
@@ -866,6 +1005,8 @@
     normalizeSlots: normalizeSlots,
     displayTitle: displayTitle,
     displaySubtitle: displaySubtitle,
+    daysLabel: daysLabel,
+    expandSchedule: expandSchedule,
     mergeStores: mergeStores,
     shouldAskPreprompt: shouldAskPreprompt,
     install: install,

@@ -14,15 +14,15 @@ create table public.reminder_prefs (
   updated_at timestamptz not null default now(),
   constraint reminder_prefs_slots_array check (
     jsonb_typeof(slots) = 'array'
-    and jsonb_array_length(slots) <= 3
+    and jsonb_array_length(slots) <= 5
   )
 );
 
 comment on table public.reminder_prefs is
-  'Up to three daily local-reminder slots per account. The phone schedules them; this row is the backup.';
+  'Up to five local reminder slots per account. The phone schedules them; this row is the backup.';
 
 comment on column public.reminder_prefs.slots is
-  'Array of {id, enabled, hour, minute, title, subtitle, titleEdited, subtitleEdited}. id is morning, day, or evening. Null title means the localized default.';
+  'Array of {id, enabled, hour, minute, days, title, subtitle, titleEdited, subtitleEdited}. id is morning, midday, afternoon, early, or evening. days is Monday=1 through Sunday=7, and an empty list is treated as every day. Null title means the localized default.';
 
 alter table public.reminder_prefs enable row level security;
 

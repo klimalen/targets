@@ -2,9 +2,11 @@ import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 
 /**
- * Local daily reminders. Fixed clock times belong on the phone, not on a
- * server cron: iOS fires a daily trigger from the device clock even when the
+ * Local weekly reminders. Fixed clock times belong on the phone, not on a
+ * server cron: iOS fires a weekly trigger from the device clock even when the
  * app is closed, and the time follows the phone's timezone.
+ * Five slots times seven weekdays is 35 pending notifications, under the
+ * iOS limit of 64.
  *
  * The expo-notifications config plugin is intentionally not added. That plugin
  * writes the aps-environment entitlement and would require the Push
@@ -17,8 +19,9 @@ import * as Notifications from 'expo-notifications';
  */
 
 const PREFIX = 'habits-daily-';
-const ALLOWED = new Set(['morning', 'day', 'evening']);
+const LEGACY_IDS = ['morning', 'midday', 'afternoon', 'early', 'evening', 'day'];
 const CHANNEL = 'habits-reminders';
+const MAX_PENDING = 60;
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -77,28 +80,29 @@ export async function requestPushPermission() {
 }
 
 /**
- * Replaces the three daily triggers. Disabled or empty slots are cancelled.
- * Daily triggers do not include a weekday, so they repeat every day.
+ * Replaces every reminder this app scheduled. `reminders` is the expanded
+ * plan from js/push-reminders.js expandSchedule: one item per selected
+ * weekday. Expo weekday is 1 = Sunday through 7 = Saturday.
  */
 export async function syncReminders(reminders) {
   await ensureAndroidChannel();
-  for (const id of ALLOWED) {
-    await Notifications.cancelScheduledNotificationAsync(PREFIX + id).catch(() => {});
-  }
+  await cancelOurs();
   const perm = await Notifications.getPermissionsAsync();
   if (perm.status !== 'granted') {
     return { ok: true, scheduled: 0, status: perm.status === 'denied' ? 'denied' : 'undetermined' };
   }
   let scheduled = 0;
-  const list = Array.isArray(reminders) ? reminders : [];
+  const list = Array.isArray(reminders) ? reminders.slice(0, MAX_PENDING) : [];
   for (const item of list) {
-    if (!item || !item.enabled || !ALLOWED.has(item.id)) continue;
+    if (!item || !/^[a-z]+-[1-7]$/.test(String(item.id || ''))) continue;
     const title = clip(item.title, 42);
     if (!title) continue;
     const hour = Number(item.hour);
     const minute = Number(item.minute);
+    const weekday = Number(item.weekday);
     if (!Number.isInteger(hour) || hour < 0 || hour > 23) continue;
     if (!Number.isInteger(minute) || minute < 0 || minute > 59) continue;
+    if (!Number.isInteger(weekday) || weekday < 1 || weekday > 7) continue;
     const subtitle = clip(item.subtitle, 50);
     await Notifications.scheduleNotificationAsync({
       identifier: PREFIX + item.id,
@@ -106,10 +110,11 @@ export async function syncReminders(reminders) {
         title,
         subtitle: subtitle || undefined,
         sound: true,
-        data: { slot: item.id },
+        data: { slot: item.slot || item.id },
       },
       trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.DAILY,
+        type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
+        weekday,
         hour,
         minute,
         channelId: CHANNEL,
@@ -118,6 +123,25 @@ export async function syncReminders(reminders) {
     scheduled += 1;
   }
   return { ok: true, scheduled, status: 'granted' };
+}
+
+async function cancelOurs() {
+  try {
+    const existing = await Notifications.getAllScheduledNotificationsAsync();
+    for (const item of existing) {
+      if (item && typeof item.identifier === 'string' && item.identifier.startsWith(PREFIX)) {
+        await Notifications.cancelScheduledNotificationAsync(item.identifier).catch(() => {});
+      }
+    }
+  } catch (error) {
+    /* The explicit ids below still clear a previous schedule. */
+  }
+  for (const id of LEGACY_IDS) {
+    await Notifications.cancelScheduledNotificationAsync(PREFIX + id).catch(() => {});
+    for (let day = 1; day <= 7; day += 1) {
+      await Notifications.cancelScheduledNotificationAsync(PREFIX + id + '-' + day).catch(() => {});
+    }
+  }
 }
 
 function clip(value, max) {
