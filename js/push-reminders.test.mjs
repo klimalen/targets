@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import HabitsPush from './push-reminders.js';
 
@@ -98,15 +98,102 @@ test('remote settings win only when they are newer', () => {
   assert.equal(mergeStores(local, { updatedAt: '2026-12-10T11:00:00.000Z', slots: [] }).source, 'local');
 });
 
-test('pre-prompt waits until a later signed-in launch and stops after the system answer', () => {
+test('pre-prompt waits until a later launch and stops after the system answer', () => {
   const base = { native: true, loggedIn: true, launchCount: 2, systemAnswered: false, status: 'undetermined', dismissedUntil: 0, now: 100 };
   assert.equal(shouldAskPreprompt(base), true);
   assert.equal(shouldAskPreprompt({ ...base, launchCount: 1 }), false);
-  assert.equal(shouldAskPreprompt({ ...base, loggedIn: false }), false);
+  assert.equal(shouldAskPreprompt({ ...base, loggedIn: false }), true);
   assert.equal(shouldAskPreprompt({ ...base, native: false }), false);
   assert.equal(shouldAskPreprompt({ ...base, systemAnswered: true }), false);
   assert.equal(shouldAskPreprompt({ ...base, status: 'denied' }), false);
   assert.equal(shouldAskPreprompt({ ...base, status: 'granted' }), false);
   assert.equal(shouldAskPreprompt({ ...base, dismissedUntil: 200, now: 150 }), false);
   assert.equal(shouldAskPreprompt({ ...base, dismissedUntil: 200, now: 200 }), true);
+});
+
+test('a guest on the second native launch can see the pre-prompt', () => {
+  const guest = { native: true, loggedIn: false, launchCount: 2, systemAnswered: false, status: 'undetermined', dismissedUntil: 0, now: 100 };
+  assert.equal(shouldAskPreprompt(guest), true);
+  assert.equal(shouldAskPreprompt({ ...guest, loggedIn: undefined }), true);
+  assert.equal(shouldAskPreprompt({ ...guest, launchCount: 1 }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, launchCount: 0 }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, native: false }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, status: 'unavailable' }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, status: 'unsupported' }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, status: 'granted' }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, status: 'denied' }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, systemAnswered: true }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, dismissedUntil: guest.now + 24 * 60 * 60 * 1000, now: guest.now }), false);
+  assert.equal(shouldAskPreprompt({ ...guest, dismissedUntil: guest.now, now: guest.now }), true);
+});
+
+test('guest install opens the sheet once and a later sign-in does not open another', async () => {
+  const store = new Map([['habitcal_launches', '1']]);
+  const previous = {
+    localStorage: globalThis.localStorage,
+    document: globalThis.document,
+    window: globalThis.window,
+  };
+  let opens = 0;
+  const calls = [];
+  globalThis.localStorage = {
+    getItem: (key) => (store.has(key) ? store.get(key) : null),
+    setItem: (key, value) => store.set(key, String(value)),
+  };
+  globalThis.document = {
+    getElementById() { return null; },
+    createElement() {
+      return {
+        id: '', textContent: '', innerHTML: '', dataset: {}, style: {},
+        setAttribute() {}, appendChild() {}, remove() {},
+        querySelector() { return null; }, addEventListener() {},
+      };
+    },
+    head: { appendChild() {} },
+    body: { appendChild() { opens += 1; } },
+    addEventListener() {},
+    visibilityState: 'visible',
+  };
+  globalThis.window = {
+    addEventListener() {},
+    ReactNativeWebView: {
+      postMessage(raw) {
+        const msg = JSON.parse(raw);
+        calls.push(msg.type);
+        if (msg.type === 'push-status' && globalThis.window.__habitsBridgeReply) {
+          globalThis.window.__habitsBridgeReply(msg.id, { status: 'undetermined', canAskAgain: true });
+        }
+      },
+    },
+  };
+
+  mock.timers.enable({ apis: ['setTimeout'] });
+  try {
+    HabitsPush.install({
+      getLang: () => 'en',
+      getUser: () => null,
+      getSupabase: () => null,
+      isNative: () => true,
+      reachGoal() {},
+      toast() {},
+      onboardingOpen: () => false,
+      modalOpen: () => false,
+    });
+    assert.equal(store.get('habitcal_launches'), '2');
+    assert.deepEqual(calls, ['push-status']);
+    HabitsPush.onSession({ id: 'user-1' });
+    assert.deepEqual(calls, ['push-status']);
+    for (let i = 0; i < 30; i++) await Promise.resolve();
+    mock.timers.tick(12000);
+    for (let i = 0; i < 30; i++) await Promise.resolve();
+    assert.equal(opens, 1);
+    mock.timers.tick(15000);
+    for (let i = 0; i < 30; i++) await Promise.resolve();
+    assert.equal(opens, 1);
+  } finally {
+    mock.timers.reset();
+    globalThis.localStorage = previous.localStorage;
+    globalThis.document = previous.document;
+    globalThis.window = previous.window;
+  }
 });
