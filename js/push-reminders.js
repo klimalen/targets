@@ -4,7 +4,7 @@
  * Copy this file into another app, then:
  * 1. HabitsPush.install(host) once the page can read language, auth, and Supabase.
  * 2. HabitsPush.onSession(user) after a signed-in session is known.
- * 3. Drop HabitsPush.settingsHtml() into settings and call bindSettings().
+ * 3. Drop HabitsPush.settingsEntryHtml() into settings. It opens the reminders page.
  * 4. Teach the shell the bridge messages push-status, request-push,
  *    open-settings, and schedule-reminders (see mobile/App.js).
  * 5. Ship a new native build. The phone schedules local daily notifications.
@@ -44,28 +44,25 @@
    */
   const COPY = {
     en: {
-      section: 'Reminders',
-      hint: 'Up to three a day. Turning one off keeps the text and the time.',
-      limit: 'iPhone shows one line: 42 characters in the title, 50 in the subtitle.',
+      nav: 'Notifications',
+      edit: 'Edit',
+      back: 'Back',
+      backSettings: 'Settings',
+      timeLabel: 'Time',
       titleLabel: 'Title',
       subtitleLabel: 'Subtitle, optional',
-      morning: 'Morning',
-      day: 'Day',
-      evening: 'Evening',
       morningTitle: "Hi! Have a good day, you've got this",
       dayTitle: 'Write your own reminder',
       eveningTitle: "Don't forget to log what you managed today",
-      webNote: 'These reminders are delivered in the iOS app.',
       grantedNote: 'Each one that is on arrives every day at its time.',
-      askNote: 'The iPhone will ask permission the first time you turn one on.',
       deniedNote: 'Notifications are off for Daily Habit. Open Settings, tap Notifications, then Daily Habit, and turn on Allow Notifications.',
       unsupportedNote: 'This installed app cannot schedule reminders yet. A newer build is needed.',
       openSettings: 'Open Settings',
-      promptTitle: "Don't forget to log your day",
-      promptBody: 'A short reminder at a time you choose, so the day does not slip by unmarked.',
-      benefit1: 'Morning and evening are already on, and you can rewrite them',
-      benefit2: 'A third reminder is off, ready for your own words',
-      benefit3: 'They still arrive when the app is closed',
+      promptTitle: 'In your own words',
+      promptBody: 'You set the time and the text. A note of support, or a reminder to log the day.',
+      benefit1: 'Write anything you like',
+      benefit2: 'Up to three times a day',
+      benefit3: 'Change them in Settings → Notifications',
       turnOn: 'Turn on notifications',
       notNow: 'Not now',
       deniedTitle: 'Notifications are off',
@@ -74,28 +71,25 @@
       toggleOff: 'Off',
     },
     ru: {
-      section: 'Напоминания',
-      hint: 'До трёх в день. Выключенное хранит текст и время.',
-      limit: 'На iPhone видна одна строка: 42 знака в заголовке, 50 в подзаголовке.',
+      nav: 'Уведомления',
+      edit: 'Изменить',
+      back: 'Назад',
+      backSettings: 'Настройки',
+      timeLabel: 'Время',
       titleLabel: 'Заголовок',
       subtitleLabel: 'Подзаголовок, можно пустым',
-      morning: 'Утро',
-      day: 'День',
-      evening: 'Вечер',
       morningTitle: 'Привет! Хорошего дня, ты справишься',
       dayTitle: 'Напиши своё напоминание',
       eveningTitle: 'Не забудь записать, что получилось',
-      webNote: 'Эти напоминания приходят в приложении для iPhone.',
       grantedNote: 'Включённые приходят каждый день в своё время.',
-      askNote: 'iPhone спросит разрешение, когда впервые включите напоминание.',
       deniedNote: 'Уведомления для Daily Habit выключены. Откройте Настройки → Уведомления → Daily Habit и включите «Допуск уведомлений».',
       unsupportedNote: 'Эта сборка приложения ещё не умеет ставить напоминания. Нужна новая версия.',
       openSettings: 'Открыть Настройки',
-      promptTitle: 'Не забудь отметить день',
-      promptBody: 'Короткое напоминание в выбранное время, чтобы день не прошёл без отметки.',
-      benefit1: 'Утро и вечер уже включены, текст можно заменить',
-      benefit2: 'Третье выключено: его можно включить и написать своё',
-      benefit3: 'Приходят, даже когда приложение закрыто',
+      promptTitle: 'Своими словами',
+      promptBody: 'Время и текст задаёте вы. Поддержка себе или напоминание отметить день.',
+      benefit1: 'Можно написать что угодно',
+      benefit2: 'До трёх раз в день',
+      benefit3: 'Меняется в Настройках → Уведомления',
       turnOn: 'Включить уведомления',
       notNow: 'Не сейчас',
       deniedTitle: 'Уведомления выключены',
@@ -117,6 +111,7 @@
   };
   let launchCount = 0;
   let device = { status: 'unavailable', canAskAgain: false };
+  let screen = { name: 'closed' };
   let promptStarted = false;
   const bridgePending = new Map();
 
@@ -404,16 +399,28 @@
   }
 
   function permissionHtml() {
-    if (!(host.isNative && host.isNative())) {
-      return '<p class="push-note">' + esc(tr('webNote')) + '</p>';
-    }
     if (device.status === 'denied') {
       return '<div class="push-note push-note-warn"><p>' + esc(tr('deniedNote')) + '</p><button type="button" class="push-settings-btn" data-push-action="open-settings">' + esc(tr('openSettings')) + '</button></div>';
     }
     if (device.status === 'unsupported') return '<p class="push-note">' + esc(tr('unsupportedNote')) + '</p>';
-    if (device.status === 'granted') return '<p class="push-note">' + esc(tr('grantedNote')) + '</p>';
-    if (device.status === 'undetermined') return '<p class="push-note">' + esc(tr('askNote')) + '</p>';
     return '';
+  }
+
+  function formatClock(hour, minute) {
+    const locale = lang() === 'ru' ? 'ru-RU' : 'en-US';
+    try {
+      return new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(new Date(2000, 0, 1, hour, minute));
+    } catch (e) {
+      return pad(hour) + ':' + pad(minute);
+    }
+  }
+
+  function orderedSlots(slots) {
+    return slots.slice().sort(function (a, b) {
+      const delta = (a.hour * 60 + a.minute) - (b.hour * 60 + b.minute);
+      if (delta) return delta;
+      return String(a.id).localeCompare(String(b.id));
+    });
   }
 
   function renderPermissionNote() {
@@ -428,51 +435,67 @@
     return slot.subtitleEdited ? clip(slot.subtitle, SUBTITLE_MAX) : '';
   }
 
-  function settingsHtml() {
-    const slots = readStore().slots;
-    const cards = slots.map(function (slot) {
-      const title = fieldValue(slot, 'title');
-      const subtitle = fieldValue(slot, 'subtitle');
-      const time = pad(slot.hour) + ':' + pad(slot.minute);
+  function settingsEntryHtml() {
+    return '<div class="settings-section"><button type="button" class="settings-nav-row" id="openRemindersBtn"><span>' + esc(tr('nav')) + '</span><span class="settings-nav-chevron" aria-hidden="true">›</span></button></div>';
+  }
+
+  function listHtml() {
+    const rows = orderedSlots(readStore().slots).map(function (slot) {
+      const title = displayTitle(slot, lang());
       return (
-        '<article class="reminder-card' + (slot.enabled ? '' : ' is-muted') + '" data-slot="' + slot.id + '">' +
-          '<div class="reminder-top">' +
-            '<div class="reminder-name">' + esc(tr(slot.id)) + '</div>' +
-            '<input class="reminder-time" data-field="time" type="time" step="60" value="' + time + '" aria-label="' + esc(tr(slot.id)) + '">' +
-            '<button type="button" class="reminder-switch" data-push-action="toggle" role="switch" aria-checked="' + (slot.enabled ? 'true' : 'false') + '" aria-label="' + esc(tr(slot.id) + ', ' + (slot.enabled ? tr('toggleOn') : tr('toggleOff'))) + '">' +
-              '<span class="reminder-switch-knob"></span>' +
-            '</button>' +
-          '</div>' +
+        '<div class="reminder-row' + (slot.enabled ? '' : ' is-muted') + '" data-slot="' + slot.id + '">' +
+          '<button type="button" class="reminder-open" data-push-action="edit">' +
+            '<span class="reminder-when">' + esc(formatClock(slot.hour, slot.minute)) + '</span>' +
+            '<span class="reminder-copy">' + esc(title) + '</span>' +
+            '<span class="reminder-chevron" aria-hidden="true">›</span>' +
+          '</button>' +
+          '<button type="button" class="reminder-switch" data-push-action="toggle" role="switch" aria-checked="' + (slot.enabled ? 'true' : 'false') + '" aria-label="' + esc(slot.enabled ? tr('toggleOn') : tr('toggleOff')) + '">' +
+            '<span class="reminder-switch-knob"></span>' +
+          '</button>' +
+        '</div>'
+      );
+    }).join('');
+    const note = permissionHtml();
+    return (
+      '<div id="push-reminders" class="reminder-page">' +
+        '<button type="button" class="reminder-back" data-push-action="back">‹ ' + esc(tr('backSettings')) + '</button>' +
+        '<div class="modal-title">' + esc(tr('nav')) + '</div>' +
+        (note ? '<div id="push-permission-note">' + note + '</div>' : '') +
+        '<div class="reminder-list">' + rows + '</div>' +
+      '</div>'
+    );
+  }
+
+  function editHtml(id) {
+    const slot = readStore().slots.filter(function (item) { return item.id === id; })[0];
+    if (!slot) return listHtml();
+    const title = fieldValue(slot, 'title');
+    const subtitle = fieldValue(slot, 'subtitle');
+    const time = pad(slot.hour) + ':' + pad(slot.minute);
+    return (
+      '<div id="push-reminders" class="reminder-page" data-editing="' + slot.id + '">' +
+        '<button type="button" class="reminder-back" data-push-action="back">‹ ' + esc(tr('nav')) + '</button>' +
+        '<div class="modal-title">' + esc(tr('edit')) + '</div>' +
+        '<div class="reminder-edit" data-slot="' + slot.id + '">' +
+          '<label class="reminder-field"><span>' + esc(tr('timeLabel')) + '</span>' +
+            '<input class="reminder-input reminder-time" data-field="time" type="time" step="60" value="' + time + '">' +
+          '</label>' +
           '<label class="reminder-field"><span>' + esc(tr('titleLabel')) + '</span>' +
-            '<textarea class="reminder-input" data-field="title" rows="2" maxlength="' + TITLE_MAX + '" autocomplete="off">' + esc(title) + '</textarea>' +
+            '<textarea class="reminder-input" data-field="title" rows="2" maxlength="' + TITLE_MAX + '">' + esc(title) + '</textarea>' +
             '<i data-count="title">' + title.length + '/' + TITLE_MAX + '</i>' +
           '</label>' +
           '<label class="reminder-field"><span>' + esc(tr('subtitleLabel')) + '</span>' +
             '<input class="reminder-input" data-field="subtitle" type="text" maxlength="' + SUBTITLE_MAX + '" value="' + esc(subtitle) + '" autocomplete="off">' +
             '<i data-count="subtitle">' + subtitle.length + '/' + SUBTITLE_MAX + '</i>' +
           '</label>' +
-        '</article>'
-      );
-    }).join('');
-    return (
-      '<section class="settings-section" id="push-reminders">' +
-        '<div class="settings-section-title">' + esc(tr('section')) + '</div>' +
-        '<p class="push-hint">' + esc(tr('hint')) + '</p>' +
-        '<p class="push-limit">' + esc(tr('limit')) + '</p>' +
-        '<div id="push-permission-note">' + permissionHtml() + '</div>' +
-        '<div class="reminder-list">' + cards + '</div>' +
-      '</section>'
+        '</div>' +
+      '</div>'
     );
   }
 
   function renderSettingsIfOpen() {
-    const rootEl = typeof document !== 'undefined' ? document.getElementById('push-reminders') : null;
-    if (!rootEl || !rootEl.parentNode) return;
-    const wrap = document.createElement('div');
-    wrap.innerHTML = settingsHtml();
-    const next = wrap.firstElementChild;
-    rootEl.replaceWith(next);
-    bindSettings(next);
+    if (screen.name === 'edit') showEdit(screen.id);
+    else if (screen.name === 'list') showList();
   }
 
   function updateCardMute(card, slot) {
@@ -480,7 +503,7 @@
     const button = card.querySelector('[data-push-action="toggle"]');
     if (!button) return;
     button.setAttribute('aria-checked', slot.enabled ? 'true' : 'false');
-    button.setAttribute('aria-label', tr(slot.id) + ', ' + (slot.enabled ? tr('toggleOn') : tr('toggleOff')));
+    button.setAttribute('aria-label', slot.enabled ? tr('toggleOn') : tr('toggleOff'));
   }
 
   function slotsFromDom() {
@@ -534,8 +557,7 @@
     if (status === 'granted') void syncNative();
   }
 
-  function bindSettings(rootEl) {
-    const scope = rootEl || (typeof document !== 'undefined' ? document.getElementById('push-reminders') : null);
+  function bindPage(scope) {
     if (!scope || scope.dataset.bound === '1') return;
     scope.dataset.bound = '1';
     scope.addEventListener('input', onSettingsInput);
@@ -546,6 +568,15 @@
       const action = button.getAttribute('data-push-action');
       if (action === 'open-settings') {
         void callNative('open-settings', null, 1000);
+        return;
+      }
+      if (action === 'back') {
+        goBack();
+        return;
+      }
+      if (action === 'edit') {
+        const card = button.closest('[data-slot]');
+        if (card) showEdit(card.getAttribute('data-slot'));
         return;
       }
       if (action !== 'toggle') return;
@@ -563,6 +594,70 @@
       }
       void turnOn(slot, card);
     });
+  }
+
+  function paint(html, title) {
+    const body = typeof document !== 'undefined' ? document.getElementById('modalBody') : null;
+    if (!body) return;
+    body.innerHTML = html;
+    body.scrollTop = 0;
+    const header = document.getElementById('modalFormHeader');
+    const heading = document.getElementById('modalFormTitle');
+    if (heading) heading.textContent = title;
+    if (header) header.classList.add('has-back');
+    let back = document.getElementById('modalFormBackBtn');
+    if (!back && header) {
+      back = document.createElement('button');
+      back.id = 'modalFormBackBtn';
+      back.type = 'button';
+      back.className = 'modal-form-back';
+      header.insertBefore(back, header.firstChild);
+    }
+    if (back) {
+      back.textContent = '‹';
+      back.setAttribute('aria-label', tr('back'));
+      back.onclick = goBack;
+    }
+    bindPage(document.getElementById('push-reminders'));
+  }
+
+  function showList() {
+    screen = { name: 'list' };
+    paint(listHtml(), tr('nav'));
+  }
+
+  function showEdit(id) {
+    screen = { name: 'edit', id: id };
+    paint(editHtml(id), tr('edit'));
+  }
+
+  function goBack() {
+    if (screen.name === 'edit') {
+      showList();
+      return;
+    }
+    screen = { name: 'closed' };
+    const header = typeof document !== 'undefined' ? document.getElementById('modalFormHeader') : null;
+    if (header) header.classList.remove('has-back');
+    if (host.reopenSettings) host.reopenSettings();
+  }
+
+  function openReminders() {
+    ensureStyle();
+    showList();
+  }
+
+  function closePage() {
+    screen = { name: 'closed' };
+    const header = typeof document !== 'undefined' ? document.getElementById('modalFormHeader') : null;
+    if (header) header.classList.remove('has-back');
+  }
+
+  function bindSettingsEntry() {
+    const button = typeof document !== 'undefined' ? document.getElementById('openRemindersBtn') : null;
+    if (!button || button.dataset.bound === '1') return;
+    button.dataset.bound = '1';
+    button.addEventListener('click', openReminders);
   }
 
   function closePreprompt() {
@@ -672,29 +767,41 @@
     const style = document.createElement('style');
     style.id = 'habits-push-style';
     style.textContent = [
-      '.push-hint,.push-limit{font-size:.75rem;line-height:1.4;color:var(--text2,#b7b7c9);margin:0 0 6px}',
-      '.push-limit{color:var(--text3,#8a8aa3);margin-bottom:8px}',
-      '.push-note{font-size:.75rem;line-height:1.45;color:var(--text2,#b7b7c9);margin:0 0 10px}',
-      '.push-note-warn{background:rgba(247,95,107,.08);border:1px solid rgba(247,95,107,.28);border-radius:12px;padding:10px 12px}',
+      '.settings-nav-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;border:1px solid var(--border,#2e2e3e);background:var(--bg3,#1e1e28);color:var(--text,#e8e8f0);font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;text-align:left}',
+      '.settings-nav-row:active{border-color:var(--accent,#7c6af7)}',
+      '.settings-nav-chevron{color:var(--text3,#8a8aa3);font-size:1.25rem;font-weight:400;line-height:1}',
+      '.push-note{font-size:.78rem;line-height:1.4;color:var(--text2,#b7b7c9);margin:0 0 8px}',
+      '.push-note-warn{background:rgba(247,95,107,.08);border:1px solid rgba(247,95,107,.28);border-radius:12px;padding:8px 10px}',
       '.push-note-warn p{margin:0}',
       '.push-settings-btn,.push-primary,.push-secondary{font-family:inherit;cursor:pointer}',
       '.push-settings-btn{margin-top:8px;border:none;background:var(--accent,#7c6af7);color:#fff;border-radius:10px;padding:8px 12px;font-size:.78rem;font-weight:650}',
-      '.reminder-list{display:flex;flex-direction:column;gap:8px}',
-      '.reminder-card{background:var(--bg3,#1e1e28);border:1px solid var(--border,#2e2e3e);border-radius:14px;padding:10px 12px}',
-      '.reminder-card.is-muted .reminder-name,.reminder-card.is-muted .reminder-field{opacity:.45}',
-      '.reminder-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}',
-      '.reminder-name{font-size:.84rem;font-weight:700;flex:1}',
-      '.reminder-time{background:var(--bg,#0f0f13);color:var(--text,#e8e8f0);border:1px solid var(--border,#2e2e3e);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:16px}',
-      '.reminder-switch{position:relative;width:52px;height:32px;border-radius:16px;border:1px solid var(--border,#2e2e3e);background:#2a2a36;padding:0;flex:none}',
+      '.reminder-page{display:flex;flex-direction:column}',
+      '.reminder-back{align-self:flex-start;margin:0 0 8px;padding:0;border:none;background:none;color:var(--accent,#7c6af7);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer}',
+      '.reminder-list{background:var(--bg3,#1e1e28);border:1px solid var(--border,#2e2e3e);border-radius:14px;overflow:hidden}',
+      '.reminder-row{display:flex;align-items:center;gap:6px;padding:0 10px 0 0;border-bottom:1px solid var(--border,#2e2e3e)}',
+      '.reminder-row:last-child{border-bottom:none}',
+      '.reminder-row.is-muted .reminder-open{opacity:.45}',
+      '.reminder-open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 2px 11px 14px;border:none;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}',
+      '.reminder-when{flex:none;font-variant-numeric:tabular-nums;font-weight:650;font-size:.88rem;min-width:5.2rem;white-space:nowrap}',
+      '.reminder-copy{flex:1;min-width:0;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2,#b7b7c9)}',
+      '.reminder-chevron{flex:none;color:var(--text3,#8a8aa3);font-size:1.15rem;line-height:1}',
+      '.reminder-switch{position:relative;width:46px;height:28px;border-radius:14px;border:1px solid var(--border,#2e2e3e);background:#2a2a36;padding:0;flex:none;cursor:pointer}',
       '.reminder-switch[aria-checked="true"]{background:var(--accent,#7c6af7);border-color:transparent}',
-      '.reminder-switch-knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .16s ease}',
-      '.reminder-switch[aria-checked="true"] .reminder-switch-knob{transform:translateX(20px)}',
-      '.reminder-field{display:block;margin-top:6px}',
-      '.reminder-field span,.reminder-field i{display:block;font-style:normal;font-size:.68rem;color:var(--text3,#8a8aa3)}',
-      '.reminder-field i{text-align:right;margin-top:2px}',
-      '.reminder-input{width:100%;margin-top:4px;background:var(--bg,#0f0f13);color:var(--text,#e8e8f0);border:1px solid var(--border,#2e2e3e);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:16px;line-height:1.35}',
-      'textarea.reminder-input{display:block;resize:none;min-height:52px}',
-      '.reminder-input:focus{outline:none;border-color:var(--accent,#7c6af7)}',
+      '.reminder-switch-knob{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .16s ease}',
+      '.reminder-switch[aria-checked="true"] .reminder-switch-knob{transform:translateX(18px)}',
+      '.reminder-edit{background:var(--bg3,#1e1e28);border:1px solid var(--border,#2e2e3e);border-radius:14px;padding:2px 14px 8px}',
+      '.reminder-field{display:block;padding:8px 0;border-bottom:1px solid var(--border,#2e2e3e)}',
+      '.reminder-field:last-of-type{border-bottom:none}',
+      '.reminder-field span{display:block;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text3,#8a8aa3);margin:0 0 2px}',
+      '.reminder-field i{display:block;text-align:right;font-style:normal;font-size:.68rem;color:var(--text3,#8a8aa3);margin-top:2px}',
+      '.reminder-input{width:100%;background:transparent;color:var(--text,#e8e8f0);border:none;padding:2px 0;font-family:inherit;font-size:16px;line-height:1.35}',
+      'textarea.reminder-input{display:block;resize:none;min-height:44px}',
+      '.reminder-input:focus{outline:none}',
+      '.reminder-time{color-scheme:dark}',
+      '.modal-form-back{width:32px;height:32px;border:none;background:transparent;color:var(--accent,#7c6af7);font-size:1.6rem;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;flex:none;padding:0 0 2px}',
+      '.modal-form-header.has-back .modal-form-back{display:flex}',
+      '.modal-form-header.has-back .modal-form-title{flex:1;text-align:center}',
+      '@media(max-width:768px){.modal-overlay.form-mode .reminder-back{display:none}}',
       '.push-preprompt{position:fixed;inset:0;z-index:4200;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}',
       '.push-sheet{width:100%;max-width:480px;background:var(--bg2,#16161d);border:1px solid var(--border,#2e2e3e);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + var(--safe-bottom, env(safe-area-inset-bottom, 0px)));box-shadow:0 24px 64px rgba(0,0,0,.45)}',
       '.push-mark{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(124,106,247,.16);font-size:1.3rem;margin-bottom:12px}',
@@ -763,8 +870,10 @@
     shouldAskPreprompt: shouldAskPreprompt,
     install: install,
     onSession: onSession,
-    settingsHtml: settingsHtml,
-    bindSettings: bindSettings,
+    settingsEntryHtml: settingsEntryHtml,
+    bindSettingsEntry: bindSettingsEntry,
+    openReminders: openReminders,
+    closePage: closePage,
     openPreprompt: openPreprompt,
     closePreprompt: closePreprompt,
     silence: silence,

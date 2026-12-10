@@ -20,6 +20,9 @@ test('default titles fit the iOS one-line caps', () => {
       assert.ok(COPY[lang][key].length <= TITLE_MAX, lang + ' ' + key + ' is ' + COPY[lang][key].length);
     }
   }
+  assert.equal(COPY.en.promptTitle, 'In your own words');
+  assert.equal(COPY.en.promptBody, 'You set the time and the text. A note of support, or a reminder to log the day.');
+  assert.equal(COPY.ru.promptTitle, 'Своими словами');
   assert.equal(COPY.en.eveningTitle, "Don't forget to log what you managed today");
   assert.equal(COPY.en.morningTitle, "Hi! Have a good day, you've got this");
   assert.equal(SUBTITLE_MAX, 50);

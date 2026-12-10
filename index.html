@@ -1162,7 +1162,7 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 
 <div id="toast-wrap"></div>
 
-<script src="js/push-reminders.js?v=1"></script>
+<script src="js/push-reminders.js?v=2"></script>
 <script>
 'use strict';
 
@@ -2254,12 +2254,12 @@ function appStoreBadgeHtml(){
 }
 function openSettingsModal(){
   const langBlock=langSettingsHtml();
-  const remindersBlock=window.HabitsPush?HabitsPush.settingsHtml():'';
+  const remindersBlock=window.HabitsPush?HabitsPush.settingsEntryHtml():'';
   const feedbackFooter=`<div class="settings-footer"><div>${t('Версия 2.5.')} <a href="#" id="settingsFeedbackLink">${t('Связаться')}</a></div>${appStoreBadgeHtml()}</div>`;
   if(!currentUser){
     openModal(`<div class="modal-title">${t('⚙️ Настройки')}</div>${langBlock}${remindersBlock}${feedbackFooter}`,{formMode:true,title:t('Настройки')});
     bindLangButtons();
-    if(window.HabitsPush)HabitsPush.bindSettings();
+    if(window.HabitsPush)HabitsPush.bindSettingsEntry();
     bindSettingsFeedbackLink();
     return;
   }
@@ -2297,7 +2297,7 @@ function openSettingsModal(){
   );
 
   bindLangButtons();
-  if(window.HabitsPush)HabitsPush.bindSettings();
+  if(window.HabitsPush)HabitsPush.bindSettingsEntry();
   document.getElementById('pwaInstallSettingsBtn')?.addEventListener('click',function(){triggerPwaInstall(this);});
   document.getElementById('settingsChangePwBtn')?.addEventListener('click',()=>{closeModal();openChangePasswordModal();});
   document.getElementById('settingsLogoutBtn')?.addEventListener('click',async()=>{closeModal();await sb.auth.signOut();showToast(t("Вы вышли из аккаунта"),'info');});
@@ -3136,6 +3136,7 @@ function openConfirm(title,text,onOk){
    MODAL
 ============================================================ */
 function openModal(html,options={}){
+  if(window.HabitsPush&&HabitsPush.closePage)HabitsPush.closePage();
   const overlay=document.getElementById('modalOverlay');
   const modal=document.getElementById('modalBox');
   const header=document.getElementById('modalFormHeader');
@@ -3169,6 +3170,7 @@ function openModal(html,options={}){
 
 function closeModal(){
   _pendingDayKey=null;
+  if(window.HabitsPush&&HabitsPush.closePage)HabitsPush.closePage();
   const overlay=document.getElementById('modalOverlay');
   overlay.classList.remove('open');
   overlay.classList.remove('form-mode');
@@ -3571,6 +3573,7 @@ if(window.HabitsPush){
     toast:(msg,kind)=>{try{showToast(msg,kind);}catch(e){}},
     onboardingOpen:()=>{const el=document.getElementById('onboarding-overlay');return !!(el&&el.classList.contains('open'));},
     modalOpen:()=>{const el=document.getElementById('modalOverlay');return !!(el&&el.classList.contains('open'));},
+    reopenSettings:()=>openSettingsModal(),
   });
 }
 renderHeaderAuth();
