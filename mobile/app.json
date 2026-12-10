@@ -36,7 +36,8 @@
       }
     },
     "plugins": [
-      "expo-asset"
+      "expo-asset",
+      "./plugins/withoutPushEntitlement"
     ]
   }
 }
