@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /auth/confirm
 
 Sitemap: https://your-habits-calendar.vercel.app/sitemap.xml

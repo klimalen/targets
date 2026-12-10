@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppState, Linking, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
+import authLink from './lib/auth-link';
 import { getPushStatus, requestPushPermission, syncReminders } from './lib/reminders';
 
 const APP_URL = 'https://your-habits-calendar.vercel.app/';
@@ -34,6 +35,9 @@ const APP_ACTIVE = `(function(){ try { window.dispatchEvent(new Event('habits-ap
 export default function App() {
   const insets = useSafeAreaInsets();
   const webRef = useRef(null);
+  // A normal launch stays on the site root. A password-reset or magic link
+  // replaces it once iOS hands over the Universal Link.
+  const [webUri, setWebUri] = useState(APP_URL);
   const insetsRef = useRef(insets);
   insetsRef.current = insets;
   // Freeze the pre-load script. Updating that prop reloads the WebView,
@@ -54,6 +58,20 @@ export default function App() {
       if (state === 'active') webRef.current?.injectJavaScript(APP_ACTIVE);
     });
     return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
+    let live = true;
+    function openAuthLink(url) {
+      if (!live || !authLink.isAuthConfirmUrl(url)) return;
+      setWebUri(url.trim());
+    }
+    Linking.getInitialURL().then(openAuthLink).catch(() => {});
+    const sub = Linking.addEventListener('url', (event) => openAuthLink(event.url));
+    return () => {
+      live = false;
+      sub.remove();
+    };
   }, []);
 
   async function onMessage(event) {
@@ -84,7 +102,7 @@ export default function App() {
       <StatusBar style="light" translucent />
       <WebView
         ref={webRef}
-        source={{ uri: APP_URL }}
+        source={{ uri: webUri }}
         style={styles.web}
         applicationNameForUserAgent="HabitsApp"
         allowsBackForwardNavigationGestures
