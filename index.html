@@ -3429,6 +3429,21 @@ window.addEventListener('resize',()=>renderWelcomeBanner());
     if(!document.getElementById('app'))return;
     var ua=navigator.userAgent||'';
     if(/bot|crawler|spider|preview/i.test(ua))return;
+    /* Count only the production domain or the iOS shell. ?nostats=1 opts this browser out; ?nostats=0 opts back in. */
+    if(navigator.webdriver===true)return;
+    var PRODUCTION_HOSTS=['your-habits-calendar.vercel.app'];
+    var OPT_OUT_KEY='anon_nostats';
+    var inShell=/HabitsApp/.test(ua);
+    var host=String(location.hostname||'').toLowerCase();
+    try{
+      var nostats=new URLSearchParams(location.search||'').get('nostats');
+      if(nostats!==null){
+        if(nostats==='0'||nostats.toLowerCase()==='false')localStorage.removeItem(OPT_OUT_KEY);
+        else localStorage.setItem(OPT_OUT_KEY,'1');
+      }
+    }catch(e){}
+    if(!inShell&&PRODUCTION_HOSTS.indexOf(host)===-1)return;
+    try{if(localStorage.getItem(OPT_OUT_KEY)==='1')return;}catch(e){}
     var id,created=false;
     try{id=localStorage.getItem('anon_device_id');}catch(e){return;}
     if(!id){
