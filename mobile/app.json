@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Daily Habit",
+    "slug": "habits",
+    "owner": "alenaklimovas-team",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": false,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f0f13"
+    },
+    "ios": {
+      "bundleIdentifier": "com.klimalen.habits",
+      "buildNumber": "4",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "Daily Habit"
+      }
+    },
+    "android": {
+      "package": "com.klimalen.habits"
+    },
+    "extra": {
+      "privacyPolicyUrl": "https://your-habits-calendar.vercel.app/privacy.html",
+      "termsOfUseUrl": "https://your-habits-calendar.vercel.app/terms.html",
+      "eas": {
+        "projectId": "b1c26f59-ca23-4ddd-94f2-d36d4b24e672"
+      }
+    },
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}
