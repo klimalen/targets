@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#7c6af7">
-<meta name="description" content="Бесплатный трекер привычек с планированием, календарём, статистикой и геймификацией. Доступен как в браузере, так и в формате приложения на компьютере и телефоне. Планируйте привычки заранее и отслеживайте прогресс.">
-<meta name="keywords" content="трекер привычек, календарь привычек, отслеживание привычек, стрики, привычки онлайн, habit tracker">
+<meta name="description" content="Mark the Day Habit Tracker — a simple free habit calendar for iPhone and the web. Mark days you kept a habit, set weekly or monthly goals, track streaks, stats, heatmap, and levels.">
+<meta name="keywords" content="habit tracker, habit calendar, mark the day, streaks, weekly goals, monthly goals, habit heatmap, iPhone habit tracker">
 <link rel="canonical" href="https://your-habits-calendar.vercel.app/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <title>Mark the Day: Habit Tracker</title>
@@ -13,27 +13,33 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Mark the Day: Habit Tracker",
+  "@type": "MobileApplication",
+  "name": "Mark the Day Habit Tracker",
+  "alternateName": "Mark the Day: Habit Tracker",
   "url": "https://your-habits-calendar.vercel.app/",
-  "description": "Бесплатный трекер привычек с календарём, статистикой и геймификацией. Доступен как в браузере, так и в формате приложения на компьютере и телефоне. Синхронизируется между устройствами.",
+  "description": "A simple habit calendar where you mark the days you kept a habit, set weekly or monthly goals, and see streaks, stats, a heatmap, and levels. Free on iPhone and the web.",
   "applicationCategory": "LifestyleApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "iOS",
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "RUB"
+    "priceCurrency": "USD"
   },
-  "featureList": [
-    "Планирование привычек",
-    "Календарь привычек",
-    "Стрики и серии",
-    "Статистика и аналитика",
-    "PWA-приложение",
-    "Синхронизация между устройствами",
-    "Геймификация"
+  "installUrl": "https://apps.apple.com/app/id6843691592",
+  "sameAs": [
+    "https://apps.apple.com/app/id6843691592"
   ],
-  "inLanguage": "ru"
+  "featureList": [
+    "Mark habit days on a calendar",
+    "Weekly or monthly goals",
+    "Streaks",
+    "Stats and activity heatmap",
+    "Levels",
+    "Plan future days",
+    "Sync across devices",
+    "Offline on-device storage"
+  ],
+  "inLanguage": "en"
 }
 </script>
 
@@ -52,17 +58,17 @@
 <!-- /Yandex.Metrika counter -->
   
 <meta property="og:title" content="Mark the Day: Habit Tracker">
-<meta property="og:description" content="Отслеживайте привычки с календарём, стриками и аналитикой. Доступен как в браузере, так и в формате приложения на компьютере и телефоне.">
+<meta property="og:description" content="A simple free habit calendar for iPhone and the web. Mark days you kept a habit, set weekly or monthly goals, track streaks, stats, heatmap, and levels.">
 <meta property="og:url" content="https://your-habits-calendar.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Mark the Day: Habit Tracker">
 <meta property="og:image" content="https://your-habits-calendar.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mark the Day: Habit Tracker">
-<meta name="twitter:description" content="Отслеживайте привычки с календарём, стриками и аналитикой. Доступен как в браузере, так и в формате приложения на компьютере и телефоне.">
+<meta name="twitter:description" content="A simple free habit calendar for iPhone and the web. Mark days you kept a habit, set weekly or monthly goals, track streaks, stats, heatmap, and levels.">
 <meta name="twitter:image" content="https://your-habits-calendar.vercel.app/og-image.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -93,6 +99,7 @@
 html{scroll-behavior:smooth}
 html.keyboard-open{--keyboard-safe-bottom:0px}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:var(--bg2)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
@@ -875,8 +882,13 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
     <li>Синхронизация между устройствами</li>
   </ul>
   <p style="margin-top:24px;color:#7c6af7">Для использования приложения включите JavaScript в браузере.</p>
+  <p style="margin-top:16px"><a href="/about">About Mark the Day Habit Tracker</a> · <a href="https://apps.apple.com/app/id6843691592" rel="noopener noreferrer">Download on the App Store</a></p>
 </div>
 </noscript>
+<div class="sr-only" aria-hidden="true">
+  <a href="/about">About Mark the Day Habit Tracker</a>
+  <a href="https://apps.apple.com/app/id6843691592" rel="noopener noreferrer">Download Mark the Day Habit Tracker on the App Store</a>
+</div>
 <div id="crash-banner" style="display:none;position:fixed;inset:0;background:#0f0f13;z-index:9999;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:40px 20px;font-family:'Segoe UI',system-ui,sans-serif;color:#e8e8f0"><div style="font-size:3rem;margin-bottom:16px">⚠️</div><h2 style="margin:0 0 12px;font-size:1.15rem;font-weight:700" data-i18n="Не удалось загрузить приложение">Не удалось загрузить приложение</h2><p style="color:#9090a8;margin:0 0 24px;line-height:1.55;max-width:340px" data-i18n="Проверьте интернет-соединение и обновите страницу. Если проблема повторяется — очистите кэш браузера (Ctrl+Shift+R).">Проверьте интернет-соединение и обновите страницу. Если проблема повторяется — очистите кэш браузера (Ctrl+Shift+R).</p><button onclick="location.reload()" style="padding:10px 22px;background:#7c6af7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600" data-i18n="Обновить страницу">Обновить страницу</button></div>
 <div id="app">
 <div id="skeleton" aria-hidden="true">
