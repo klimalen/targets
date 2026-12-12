@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mark the Day Habit Tracker — simple habit calendar for iPhone</title>
+  <meta name="description" content="Mark the Day is a simple habit calendar for iPhone and the web. Mark the days you kept a habit, set weekly or monthly goals, track streaks, stats, a heatmap, and levels. Free." />
+  <link rel="canonical" href="https://your-habits-calendar.vercel.app/about" />
+  <meta property="og:title" content="Mark the Day Habit Tracker — simple habit calendar for iPhone" />
+  <meta property="og:description" content="A simple calendar where you mark days you kept a habit. Weekly or monthly goals, streaks, stats, heatmap, and levels. Free on iPhone and the web." />
+  <meta property="og:url" content="https://your-habits-calendar.vercel.app/about" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Mark the Day Habit Tracker" />
+  <meta property="og:image" content="https://your-habits-calendar.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mark the Day Habit Tracker — simple habit calendar for iPhone" />
+  <meta name="twitter:description" content="A simple calendar where you mark days you kept a habit. Weekly or monthly goals, streaks, stats, heatmap, and levels. Free on iPhone and the web." />
+  <meta name="twitter:image" content="https://your-habits-calendar.vercel.app/og-image.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Mark the Day Habit Tracker",
+    "alternateName": "Mark the Day: Habit Tracker",
+    "url": "https://your-habits-calendar.vercel.app/",
+    "description": "A simple habit calendar where you mark the days you kept a habit, set weekly or monthly goals, and see streaks, stats, a heatmap, and levels.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "iOS",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "installUrl": "https://apps.apple.com/app/id6843691592",
+    "sameAs": [
+      "https://apps.apple.com/app/id6843691592"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Mark the Day Habit Tracker free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Mark the Day is free on the App Store and on the web. There is no paid plan in the app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Habits and checkmarks are saved on your device, and the web app can open from a service-worker cache when you are offline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I sync habits across devices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Sign in with email and your habits, completions, and plans sync through your account across devices."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are there reminders?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes on iPhone. The iOS app lets you set local reminders with your own text and times. Reminder scheduling is available in the iPhone app, not as web browser push notifications."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work on iPhone and on the web?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use Mark the Day in a browser at your-habits-calendar.vercel.app, or install the free iPhone app from the App Store."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I delete my data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the app you can clear all habits and history from the device, and signed-in users can delete their profile to remove account data from the server."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --bg2: #16161d;
+      --bg3: #1e1e28;
+      --border: #2e2e3e;
+      --text: #e8e8f0;
+      --text2: #9090a8;
+      --text3: #5a5a72;
+      --accent: #7c6af7;
+      --max: 720px;
+      --r: 14px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 40px 20px 80px; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg2);
+    }
+    .nav a:hover { border-color: var(--accent); color: var(--text); }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .lead {
+      color: var(--text2);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 640px;
+    }
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: var(--r);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--bg2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+    .features {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .features ul {
+      list-style: none;
+      color: var(--text2);
+    }
+    .features li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .features li:last-child { border-bottom: none; }
+    .features strong { color: var(--text); font-weight: 600; }
+    .faq {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: '+';
+      display: inline-block;
+      width: 1.2em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    details[open] summary::before { content: '−'; }
+    details p {
+      margin-top: 10px;
+      color: var(--text2);
+      padding-left: 1.2em;
+    }
+    .footer {
+      margin-top: 36px;
+      color: var(--text3);
+      font-size: 0.85rem;
+    }
+    .footer a { color: var(--text2); }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.6rem; }
+      .wrap { padding: 28px 16px 64px; }
+      .features, .faq { padding: 18px 16px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav" aria-label="About page">
+      <a href="/">Open web app</a>
+      <a href="https://apps.apple.com/app/id6843691592" rel="noopener noreferrer">App Store</a>
+    </nav>
+
+    <h1>Mark the Day Habit Tracker</h1>
+    <p class="lead">
+      A simple calendar where you mark the days you kept a habit. Write habits in your own words, set weekly or monthly goals, build streaks, and see stats, an activity heatmap, and levels as your progress adds up. Free on iPhone and the web.
+    </p>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6843691592" rel="noopener noreferrer">Download on the App Store</a>
+      <a class="btn btn-secondary" href="/">Open the web app</a>
+    </div>
+
+    <section class="features" aria-labelledby="features-heading">
+      <h2 id="features-heading">What you can do</h2>
+      <ul>
+        <li><strong>Mark days on a calendar</strong> — track what you choose, in your own words.</li>
+        <li><strong>Weekly or monthly goals</strong> — choose how many times you want to do something each week or month.</li>
+        <li><strong>Streaks</strong> — see current and longest series of days you followed through.</li>
+        <li><strong>Stats and heatmap</strong> — look back at marked days, best week, and patterns over time.</li>
+        <li><strong>Levels</strong> — earn levels as you meet the targets you set.</li>
+        <li><strong>Plan ahead</strong> — mark future days you intend to keep.</li>
+        <li><strong>Sync</strong> — sign in to keep habits across devices.</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes. Mark the Day is free on the App Store and on the web. There is no paid plan in the app.</p>
+      </details>
+
+      <details>
+        <summary>Does it work offline?</summary>
+        <p>Yes. Habits and checkmarks are saved on your device, and the web app can open from a local cache when you are offline.</p>
+      </details>
+
+      <details>
+        <summary>Can I sync across devices?</summary>
+        <p>Yes. Sign in with email and your habits, completions, and plans sync through your account.</p>
+      </details>
+
+      <details>
+        <summary>Are there reminders?</summary>
+        <p>Yes on iPhone. The iOS app lets you set local reminders with your own text and times. Reminder scheduling is in the iPhone app, not as browser push notifications on the web.</p>
+      </details>
+
+      <details>
+        <summary>Does it work on iPhone and on the web?</summary>
+        <p>Yes. Use it in a browser, or install the free iPhone app from the <a href="https://apps.apple.com/app/id6843691592" rel="noopener noreferrer">App Store</a>.</p>
+      </details>
+
+      <details>
+        <summary>How do I delete my data?</summary>
+        <p>In the app you can clear all habits and history from the device. Signed-in users can also delete their profile to remove account data from the server.</p>
+      </details>
+    </section>
+
+    <p class="footer">
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/terms.html">Terms</a> ·
+      <a href="/">Mark the Day web app</a>
+    </p>
+  </main>
+</body>
+</html>

@@ -9,6 +9,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/about/", "destination": "/about.html" },
     { "source": "/auth/confirm", "destination": "/index.html" },
     { "source": "/auth/confirm/", "destination": "/index.html" }
   ]
