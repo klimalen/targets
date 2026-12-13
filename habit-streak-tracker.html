@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Streak Tracker — Mark the Day Habit Tracker</title>
+  <meta name="description" content="Track habit streaks with Mark the Day Habit Tracker. See your current streak and longest run on a calendar built for marking days you kept a habit. Free on iPhone and the web." />
+  <meta name="keywords" content="habit streak tracker, streak tracker, habit streaks, mark the day, habit calendar" />
+  <link rel="canonical" href="https://your-habits-calendar.vercel.app/habit-streak-tracker" />
+  <meta property="og:title" content="Habit Streak Tracker — Mark the Day Habit Tracker" />
+  <meta property="og:description" content="See current and longest habit streaks on a simple calendar. Mark the Day Habit Tracker is free on iPhone and the web." />
+  <meta property="og:url" content="https://your-habits-calendar.vercel.app/habit-streak-tracker" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Mark the Day Habit Tracker" />
+  <meta property="og:image" content="https://your-habits-calendar.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Habit Streak Tracker — Mark the Day Habit Tracker" />
+  <meta name="twitter:description" content="See current and longest habit streaks on a simple calendar. Free on iPhone and the web." />
+  <meta name="twitter:image" content="https://your-habits-calendar.vercel.app/og-image.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Mark the Day Habit Tracker",
+    "alternateName": "Mark the Day: Habit Tracker",
+    "url": "https://your-habits-calendar.vercel.app/habit-streak-tracker",
+    "description": "A habit streak tracker on a calendar: mark days you kept a habit and see current and longest streaks, stats, and a heatmap.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "iOS",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "installUrl": "https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592",
+    "sameAs": ["https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592"],
+    "inLanguage": "en"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f0f13; --bg2: #16161d; --border: #2e2e3e;
+      --text: #e8e8f0; --text2: #9090a8; --text3: #5a5a72; --accent: #7c6af7;
+      --max: 720px; --r: 14px; --shadow: 0 4px 24px rgba(0,0,0,.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; }
+    a { color: var(--accent); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 40px 20px 80px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 36px; flex-wrap: wrap; }
+    .nav a { color: var(--text2); text-decoration: none; font-size: 0.92rem; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+    .nav a:hover { border-color: var(--accent); color: var(--text); }
+    h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 14px; font-weight: 700; }
+    .lead { color: var(--text2); font-size: 1.05rem; margin-bottom: 28px; max-width: 640px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: var(--r); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border); }
+    h2 { font-size: 1.25rem; margin: 0 0 14px; font-weight: 700; }
+    .section { background: var(--bg2); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; margin-bottom: 28px; box-shadow: var(--shadow); }
+    .section p { color: var(--text2); margin-bottom: 12px; }
+    .section ul { list-style: none; color: var(--text2); }
+    .section li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .section li:last-child { border-bottom: none; }
+    .section strong { color: var(--text); font-weight: 600; }
+    .footer { margin-top: 36px; color: var(--text3); font-size: 0.85rem; }
+    .footer a { color: var(--text2); }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.6rem; }
+      .wrap { padding: 28px 16px 64px; }
+      .section { padding: 18px 16px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav" aria-label="Habit streak tracker page">
+      <a href="/">Open web app</a>
+      <a href="https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592" rel="noopener noreferrer">App Store</a>
+    </nav>
+
+    <h1>Habit streak tracker</h1>
+    <p class="lead">
+      Mark the Day Habit Tracker turns each marked day into a streak you can trust. See how many days in a row you have kept a habit, and the longest run you have built so far — next to the same calendar you use to mark days.
+    </p>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592" rel="noopener noreferrer">Download on the App Store</a>
+      <a class="btn btn-secondary" href="/">Open the web app</a>
+    </div>
+
+    <section class="section" aria-labelledby="streaks-matter">
+      <h2 id="streaks-matter">Streaks that match the calendar</h2>
+      <p>A streak is only useful if it matches what you actually marked. In Mark the Day Habit Tracker, streaks come from completion days on the habit calendar — not from a separate score that can drift away from the month view.</p>
+      <ul>
+        <li><strong>Current streak</strong> — how many days in a row you have marked this habit.</li>
+        <li><strong>Longest streak</strong> — your best uninterrupted run for that habit.</li>
+        <li><strong>Heatmap and stats</strong> — look back at marked days and patterns over time.</li>
+        <li><strong>Plan ahead</strong> — mark future days you intend to keep so the calendar shows the plan.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="start">
+      <h2 id="start">Start a streak in under a minute</h2>
+      <p>Create a habit, mark today if you already did it, and come back tomorrow. Optional weekly or monthly goals sit beside streaks when you want a count target as well as a series of days. Levels and milestones unlock from the progress you already logged.</p>
+      <p>Mark the Day Habit Tracker is free on <a href="https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592" rel="noopener noreferrer">iPhone</a> and on the web. Sign in to sync streaks across devices.</p>
+    </section>
+
+    <section class="section" aria-labelledby="more">
+      <h2 id="more">Related guides</h2>
+      <ul>
+        <li><a href="/simple-habit-tracker-app">Simple habit tracker app</a> — calendar-first tracking without clutter.</li>
+        <li><a href="/weekly-monthly-goals-tracker">Weekly and monthly goals tracker</a> — how often you want to show up.</li>
+        <li><a href="/about">About Mark the Day Habit Tracker</a></li>
+      </ul>
+    </section>
+
+    <p class="footer">
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/terms.html">Terms</a> ·
+      <a href="/">Mark the Day web app</a>
+    </p>
+  </main>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

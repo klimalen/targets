@@ -9,25 +9,31 @@
 - **Frontend**: чистый Vanilla JS + HTML + CSS (без фреймворков)
 - **Backend/DB**: Supabase (PostgreSQL as a service) — аутентификация, хранилище, real-time синхронизация
 - **Библиотеки**: Supabase JS SDK v2 (через CDN)
-- **Аналитика**: Яндекс.Метрика
+- **Аналитика**: Яндекс.Метрика; Vercel Web Analytics + Speed Insights (скрипты в HTML; в дашборде Vercel нужно Enable)
 - **Хостинг**: Vercel (static)
 
 ## Структура файлов
 
 ```
 targets/
-├── index.html          # Всё приложение — HTML + встроенный CSS + JS (2893 строк)
-├── sw.js               # Service Worker (минифицированный, PWA кэширование)
-├── privacy.html        # Политика конфиденциальности (генерируется из переменной PRIVACY_HTML)
-├── terms.html          # Пользовательское соглашение (генерируется из TERMS_HTML)
-├── og-image.png        # Open Graph превью (1.6 MB)
+├── index.html          # Веб-приложение — HTML + CSS + JS (английский HTML по умолчанию, RU через i18n)
+├── sw.js               # Service Worker (PWA кэширование)
+├── about.html          # Английская about/FAQ страница
+├── simple-habit-tracker-app.html   # SEO landing
+├── habit-streak-tracker.html       # SEO landing
+├── weekly-monthly-goals-tracker.html # SEO landing
+├── privacy.html / privacy-ru.html  # Политика (EN / RU)
+├── terms.html / terms-ru.html      # Условия (EN / RU)
+├── llms.txt            # llmstxt.org описание для агентов
+├── og-image.png        # Open Graph превью
 ├── robots.txt          # SEO
 ├── sitemap.xml         # Sitemap
+├── vercel.json         # Rewrites/redirects + analytics paths
 ├── google80cdc3169e5fd6a2.html  # Верификация Google
 └── yandex_9403e045025f4c4b.html # Верификация Яндекс
 ```
 
-**Важно:** всё приложение живёт в одном файле `index.html` — разметка, стили (минифицированы), логика.
+**Важно:** приложение живёт в `index.html`. Сырой HTML — на английском (для краулеров); `data-i18n` ключи остаются на русском, `applyStaticI18n()` показывает RU при `habitcal_lang=ru` или `navigator.language` с `ru`.
 
 ## Архитектура
 
@@ -94,4 +100,6 @@ initAuth().catch(...);
 
 ## Правовые документы
 
-- Политика конфиденциальности и пользовательское соглашение хранятся как HTML-строки прямо в `index.html` (переменные `PRIVACY_HTML` и `TERMS_HTML`). Дата последнего обновления: 1 апреля 2026.
+- Отдельные страницы: `/privacy.html` (EN), `/privacy-ru.html` (RU), `/terms.html` (EN), `/terms-ru.html` (RU).
+- В приложении ссылки выбираются по `lang` (`PRIVACY_URL` / `TERMS_URL`). App Store по-прежнему указывает на `privacy.html` и `terms.html`.
+- Старые якоря `#en` / `#ru` на legal-страницах редиректят на нужный языковой URL.

@@ -6,11 +6,34 @@
         { "key": "Content-Type", "value": "application/json" },
         { "key": "Cache-Control", "value": "public, max-age=300" }
       ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
     }
+  ],
+  "redirects": [
+    { "source": "/privacy", "destination": "/privacy.html", "permanent": true },
+    { "source": "/privacy/", "destination": "/privacy.html", "permanent": true },
+    { "source": "/terms", "destination": "/terms.html", "permanent": true },
+    { "source": "/terms/", "destination": "/terms.html", "permanent": true },
+    { "source": "/privacy-ru", "destination": "/privacy-ru.html", "permanent": true },
+    { "source": "/privacy-ru/", "destination": "/privacy-ru.html", "permanent": true },
+    { "source": "/terms-ru", "destination": "/terms-ru.html", "permanent": true },
+    { "source": "/terms-ru/", "destination": "/terms-ru.html", "permanent": true }
   ],
   "rewrites": [
     { "source": "/about", "destination": "/about.html" },
     { "source": "/about/", "destination": "/about.html" },
+    { "source": "/simple-habit-tracker-app", "destination": "/simple-habit-tracker-app.html" },
+    { "source": "/simple-habit-tracker-app/", "destination": "/simple-habit-tracker-app.html" },
+    { "source": "/habit-streak-tracker", "destination": "/habit-streak-tracker.html" },
+    { "source": "/habit-streak-tracker/", "destination": "/habit-streak-tracker.html" },
+    { "source": "/weekly-monthly-goals-tracker", "destination": "/weekly-monthly-goals-tracker.html" },
+    { "source": "/weekly-monthly-goals-tracker/", "destination": "/weekly-monthly-goals-tracker.html" },
     { "source": "/auth/confirm", "destination": "/index.html" },
     { "source": "/auth/confirm/", "destination": "/index.html" }
   ]
