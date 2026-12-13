@@ -1,0 +1,30 @@
+# Mark the Day Habit Tracker
+
+> Mark the Day Habit Tracker is a simple free habit calendar for iPhone and the web. Mark the days you kept a habit, set weekly or monthly goals, and see streaks, stats, a heatmap, and levels.
+
+Base URL: https://your-habits-calendar.vercel.app/
+
+The product name in user-facing text is always **Mark the Day Habit Tracker**. The web app is a static PWA; the iOS app is on the App Store. Guests keep data on device; signed-in users sync via Supabase. The UI supports English and Russian (browser or saved language preference).
+
+## App
+
+- [Web app](https://your-habits-calendar.vercel.app/): Interactive habit calendar (week / month / year), planning, streaks, stats
+- [App Store](https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592): iPhone app with local reminders
+- [About](https://your-habits-calendar.vercel.app/about): Product overview and FAQ
+
+## Guides
+
+- [Simple habit tracker app](https://your-habits-calendar.vercel.app/simple-habit-tracker-app): Calendar-first habit tracking without clutter
+- [Habit streak tracker](https://your-habits-calendar.vercel.app/habit-streak-tracker): Current and longest streaks from marked days
+- [Weekly and monthly goals tracker](https://your-habits-calendar.vercel.app/weekly-monthly-goals-tracker): Flexible weekly or monthly habit goals
+
+## Legal
+
+- [Privacy Policy (English)](https://your-habits-calendar.vercel.app/privacy.html)
+- [Privacy Policy (Russian)](https://your-habits-calendar.vercel.app/privacy-ru.html)
+- [Terms of Use (English)](https://your-habits-calendar.vercel.app/terms.html)
+- [Terms of Use (Russian)](https://your-habits-calendar.vercel.app/terms-ru.html)
+
+## Contact
+
+- Email: alenaksenova@gmail.com
