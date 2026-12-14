@@ -1,0 +1,12 @@
+{
+  "name": "habit-tracker-monitoring",
+  "private": true,
+  "description": "Synthetic production checks for Mark the Day Habit Tracker",
+  "scripts": {
+    "test": "playwright test",
+    "redact": "node redact-artifacts.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}
