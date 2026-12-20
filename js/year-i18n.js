@@ -123,12 +123,23 @@
     'Mark the Day': 'Mark the Day',
   };
 
+  function langApi() {
+    const root = typeof window !== 'undefined' ? window : globalThis;
+    if (root && root.HabitsLang) return root.HabitsLang;
+    if (typeof require === 'function') {
+      try { return require('./lang.js'); } catch (e) {}
+    }
+    return null;
+  }
+
   function detectLang() {
+    const api = langApi();
+    if (api && typeof api.detectLang === 'function') return api.detectLang();
     try {
       const saved = localStorage.getItem(LANG_KEY);
       if (saved === 'ru' || saved === 'en') return saved;
     } catch (e) {}
-    const primary = (typeof navigator !== 'undefined' && (navigator.language || (navigator.languages && navigator.languages[0]))) || 'en';
+    const primary = (typeof navigator !== 'undefined' && ((navigator.languages && navigator.languages[0]) || navigator.language)) || 'en';
     return String(primary).toLowerCase().startsWith('ru') ? 'ru' : 'en';
   }
 
@@ -152,7 +163,11 @@
     function setLang(next) {
       if (next !== 'en' && next !== 'ru') return lang;
       lang = next;
-      try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
+      const api = langApi();
+      if (api && typeof api.persistLang === 'function') api.persistLang(next);
+      else {
+        try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
+      }
       return lang;
     }
 

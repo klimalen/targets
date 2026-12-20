@@ -25,7 +25,10 @@
       },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleDisplayName": "Daily Habit"
+        "CFBundleDisplayName": "Daily Habit",
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": ["en", "ru"]
       }
     },
     "android": {

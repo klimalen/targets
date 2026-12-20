@@ -85,10 +85,12 @@ test('removed step subtitles are gone from the dictionary', () => {
 test('detectLang reads Mark the Day habitcal_lang', () => {
   const store = {};
   const previous = globalThis.localStorage;
+  const previousLocation = globalThis.location;
   globalThis.localStorage = {
     getItem(key) { return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null; },
     setItem(key, value) { store[key] = String(value); },
   };
+  globalThis.location = { search: '' };
   try {
     store.habitcal_lang = 'ru';
     assert.equal(YearReviewI18n.detectLang(), 'ru');
@@ -97,9 +99,13 @@ test('detectLang reads Mark the Day habitcal_lang', () => {
     assert.equal(YearReviewI18n.createI18n().lang, 'en');
     store.habitcal_lang = 'ru';
     assert.equal(YearReviewI18n.createI18n().lang, 'ru');
+    globalThis.location = { search: '?lang=EN' };
+    assert.equal(YearReviewI18n.detectLang(), 'en');
   } finally {
     if (previous === undefined) delete globalThis.localStorage;
     else globalThis.localStorage = previous;
+    if (previousLocation === undefined) delete globalThis.location;
+    else globalThis.location = previousLocation;
   }
 });
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AppState, Linking, StyleSheet, View } from 'react-native';
+import { AppState, Linking, NativeModules, Platform, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
@@ -8,8 +8,24 @@ import { getPushStatus, requestPushPermission, syncReminders } from './lib/remin
 
 const APP_URL = 'https://your-habits-calendar.vercel.app/';
 
-function safeAreaScript(top, bottom) {
+function deviceLocale() {
+  try {
+    if (Platform.OS === 'ios') {
+      const settings = NativeModules.SettingsManager && NativeModules.SettingsManager.settings;
+      const languages = settings && settings.AppleLanguages;
+      if (languages && languages[0]) return String(languages[0]);
+      if (settings && settings.AppleLocale) return String(settings.AppleLocale);
+    }
+    const androidLocale = NativeModules.I18nManager && NativeModules.I18nManager.localeIdentifier;
+    if (androidLocale) return String(androidLocale);
+  } catch (e) {}
+  return '';
+}
+
+function safeAreaScript(top, bottom, locale) {
+  const localeLiteral = JSON.stringify(locale || '');
   return `(function(){
+    if (${localeLiteral}) window.__HABITS_NATIVE_LOCALE = ${localeLiteral};
     function apply(){
       var root = document.documentElement;
       if (!root) return;
@@ -53,13 +69,14 @@ export default function App() {
   const [webUri, setWebUri] = useState(APP_URL);
   const insetsRef = useRef(insets);
   insetsRef.current = insets;
+  const localeRef = useRef(deviceLocale());
   // Freeze the pre-load script. Updating that prop reloads the WebView,
   // and the first insets are often 0 even when the device has a notch.
-  const initialScript = useRef(safeAreaScript(insets.top, insets.bottom)).current;
+  const initialScript = useRef(safeAreaScript(insets.top, insets.bottom, localeRef.current)).current;
 
   const applyInsets = () => {
     const { top, bottom } = insetsRef.current;
-    webRef.current?.injectJavaScript(safeAreaScript(top, bottom));
+    webRef.current?.injectJavaScript(safeAreaScript(top, bottom, localeRef.current));
   };
 
   useEffect(() => {

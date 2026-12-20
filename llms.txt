@@ -4,7 +4,7 @@
 
 Base URL: https://your-habits-calendar.vercel.app/
 
-The product name in user-facing text is always **Mark the Day Habit Tracker**. The web app is a static PWA; the iOS app is on the App Store. Guests keep data on device; signed-in users sync via Supabase. The UI supports English and Russian (browser or saved language preference).
+The product name in user-facing text is always **Mark the Day Habit Tracker**. The web app is a static PWA; the iOS app is on the App Store. Guests keep data on device; signed-in users sync via Supabase. The UI supports English and Russian (`?lang=ru` / `?lang=en`, a saved language preference, or the browser/device language).
 
 ## Year Journal
 
