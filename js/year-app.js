@@ -280,7 +280,17 @@
           '</div>' +
         '</article>'
       );
-    }).join('') + '</div>';
+    }).join('') + '</div>' +
+      '<article class="notes-card">' +
+        '<h3>' + esc(t('Что-то еще')) + '</h3>' +
+        '<textarea class="year-textarea" data-highlight-notes maxlength="4000" placeholder="' + esc(t('Мысли, события или заметки без привязки к конкретному месяцу...')) + '">' + esc(review.highlightNotes) + '</textarea>' +
+      '</article>';
+  }
+
+  function growTextarea(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.max(el.scrollHeight, 120) + 'px';
   }
 
   function ratingButtons(areaId, rating) {
@@ -549,6 +559,15 @@
         scheduleSave();
       });
     });
+    const notes = root.querySelector('[data-highlight-notes]');
+    if (notes) {
+      growTextarea(notes);
+      notes.addEventListener('input', () => {
+        review.highlightNotes = notes.value;
+        growTextarea(notes);
+        scheduleSave();
+      });
+    }
     root.querySelectorAll('[data-remove-line]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const month = btn.getAttribute('data-remove-line');

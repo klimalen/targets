@@ -175,10 +175,13 @@ body{
 .moment-hint{margin-top:7px;font-size:.72rem;color:var(--text3)}
 
 .areas-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:22px;align-items:start}
-.area-card,.takeaway-card,.plan-card,.goal-card,.wish-card,.habit-card{
+.area-card,.takeaway-card,.plan-card,.goal-card,.wish-card,.habit-card,.notes-card{
   background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
   padding:16px 16px 14px;
 }
+.notes-card{margin-top:16px}
+.notes-card h3{font-size:.95rem;margin-bottom:10px}
+.notes-card .year-textarea{min-height:120px;resize:none;overflow:hidden}
 .area-card + .area-card,.takeaway-card + .takeaway-card,.plan-card + .plan-card{margin-top:12px}
 .area-head,.plan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
 .area-name{font-size:.95rem;font-weight:650}

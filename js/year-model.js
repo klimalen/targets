@@ -41,6 +41,7 @@
     TAKEAWAY_IDS.forEach((id) => { takeaways[id] = ''; });
     return {
       highlights: highlights,
+      highlightNotes: '',
       areas: areas,
       takeaways: takeaways,
       mainGoal: '',
@@ -128,6 +129,7 @@
     const src = raw && typeof raw === 'object' ? raw : {};
     return {
       highlights: normalizeHighlights(src.highlights),
+      highlightNotes: asNote(src.highlightNotes, 4000),
       areas: normalizeAreas(src.areas),
       takeaways: normalizeTakeaways(src.takeaways),
       mainGoal: asNote(src.mainGoal, 2000),

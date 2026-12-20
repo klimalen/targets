@@ -8,6 +8,7 @@ test('empty review has twelve months, six areas, and three habit slots', () => {
   assert.deepEqual(YearReviewModel.AREA_IDS, ['family', 'career', 'health', 'friends', 'rest', 'mind']);
   assert.equal(review.habits.length, 3);
   assert.equal(review.areas.family.rating, null);
+  assert.equal(review.highlightNotes, '');
 });
 
 test('normalizeReview drops invalid ratings and extra habit rows', () => {
@@ -23,6 +24,7 @@ test('normalizeReview drops invalid ratings and extra habit rows', () => {
       { text: 'Too many' },
     ],
     wish: 'A quiet summer',
+    highlightNotes: 'A year of small ordinary joys.\nAnd one long train ride.',
   });
   assert.deepEqual(review.highlights['1'][0], '11 Jan - Wedding');
   assert.equal(review.highlights['1'][1].length, 180);
@@ -31,6 +33,7 @@ test('normalizeReview drops invalid ratings and extra habit rows', () => {
   assert.equal(review.habits.length, 5);
   assert.equal(review.habits[0].linkedHabitId, 'habit-1');
   assert.equal(review.wish, 'A quiet summer');
+  assert.equal(review.highlightNotes, 'A year of small ordinary joys.\nAnd one long train ride.');
 });
 
 test('habit slots stay between three and five', () => {

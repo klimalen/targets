@@ -39,6 +39,8 @@
     'Добавить событие': 'Add a moment',
     'Например: 11 янв, свадьба': 'For example: 11 Jan, wedding',
     'Нажмите Enter, чтобы добавить следующее': 'Press Enter to add the next one',
+    'Что-то еще': 'Anything else',
+    'Мысли, события или заметки без привязки к конкретному месяцу...': 'Memories, notes, or moments not tied to a specific month...',
     'Удалить': 'Remove',
     'Семья и близкие': 'Family and Relationships',
     'Карьера и проекты': 'Career and Projects',
