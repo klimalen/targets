@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <script>if(/HabitsApp/.test(navigator.userAgent||''))document.documentElement.classList.add('ios-shell');</script>
+<script src="/js/lang.js?v=1"></script>
+<script>try{document.documentElement.lang=HabitsLang.detectLang();}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="EBE8UMvT8bF42wv6FWYxpHyiSBBVz7odiu_i_GQ-d98" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -1304,13 +1306,14 @@ html.ios-shell .sidebar-appstore{display:none!important}
 'use strict';
 
 /* I18N_DICT_START */
-const LANG_KEY='habitcal_lang';
+const LANG_KEY=(window.HabitsLang&&HabitsLang.LANG_KEY)||'habitcal_lang';
 function detectLang(){
+  if(window.HabitsLang&&typeof HabitsLang.detectLang==='function')return HabitsLang.detectLang();
   try{
     const saved=localStorage.getItem(LANG_KEY);
     if(saved==='ru'||saved==='en')return saved;
   }catch(e){}
-  const primary=(navigator.language||(navigator.languages&&navigator.languages[0])||'en').toLowerCase();
+  const primary=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();
   return primary.startsWith('ru')?'ru':'en';
 }
 let lang=detectLang();
@@ -1630,7 +1633,8 @@ function bindLangButtons(){
       const next=btn.getAttribute('data-set-lang');
       if(next!=='en'&&next!=='ru')return;
       if(next===lang)return;
-      try{localStorage.setItem(LANG_KEY,next);}catch(e){}
+      if(window.HabitsLang&&typeof HabitsLang.persistLang==='function')HabitsLang.persistLang(next);
+      else try{localStorage.setItem(LANG_KEY,next);}catch(e){}
       location.reload();
     });
   });
