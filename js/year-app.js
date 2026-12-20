@@ -36,7 +36,7 @@
     health: 'Здоровье и спорт',
     friends: 'Друзья и сообщество',
     rest: 'Отдых и хобби',
-    mind: 'Ум и внутреннее состояние',
+    mind: 'Внутреннее состояние',
   };
 
   const AREA_SHORT = {
@@ -45,7 +45,7 @@
     health: 'Здоровье',
     friends: 'Друзья',
     rest: 'Отдых',
-    mind: 'Ум',
+    mind: 'Баланс',
   };
 
   const TAKEAWAYS = [
@@ -551,7 +551,7 @@
   function renderWish() {
     return (
       '<article class="wish-card">' +
-        '<textarea class="year-textarea" data-wish maxlength="2000" placeholder="' + esc(t('Можно писать свободно, без правильных формулировок')) + '">' + esc(review.wish) + '</textarea>' +
+        '<textarea class="year-textarea" data-wish maxlength="2000">' + esc(review.wish) + '</textarea>' +
       '</article>'
     );
   }
@@ -1268,6 +1268,7 @@
     writeYearToUrl(reviewYear);
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
     keepFieldsAboveKeyboard();
+    document.addEventListener('touchstart', function () {}, { passive: true });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && showSuccess) closeSuccessModal();
     });

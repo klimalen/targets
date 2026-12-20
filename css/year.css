@@ -10,7 +10,15 @@
   --green:#3ecf8e;--red:#f75f6b;--yellow:#f7c94f;
   --r:14px;--rs:8px;--shadow:0 4px 24px rgba(0,0,0,.5);--tr:.18s ease;
 }
-html{scroll-behavior:smooth;height:100%;overflow-x:hidden}
+html{scroll-behavior:smooth;height:100%;overflow-x:hidden;touch-action:manipulation}
+/* manipulation keeps pan + pinch-zoom, drops iOS double-tap zoom and the tap delay. */
+button,a,input,select,textarea,label,summary,
+[role="button"],[tabindex]:not([tabindex="-1"]){
+  touch-action:manipulation;
+}
+button:not(:disabled):active,a:active,[role="button"]:active{
+  filter:brightness(1.14);
+}
 html.keyboard-open{--keyboard-safe-bottom:0px}
 body{
   font-family:'Segoe UI',system-ui,sans-serif;
@@ -196,7 +204,7 @@ body{
 }
 .moment-add-btn:hover{border-color:var(--accent);color:var(--accent)}
 
-.areas-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,280px);gap:22px;align-items:start}
+.areas-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,310px);gap:22px;align-items:start}
 .area-card,.takeaway-card,.plan-card,.goal-card,.wish-card,.habit-card,.notes-card{
   background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
   padding:16px 16px 14px;
@@ -235,29 +243,32 @@ body{
 .wheel-card{
   position:sticky;top:12px;
   background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
-  padding:16px 12px 14px;text-align:center;
+  padding:16px 10px 14px;text-align:center;
   min-width:0;max-width:100%;
+  overflow:visible;
 }
 .wheel-card h3{font-size:.78rem;font-weight:650;margin-bottom:8px}
 .wheel-figure{
   position:relative;
-  width:min(100%, 280px);
+  width:min(100%, 300px);
   aspect-ratio:1;
   margin:2px auto 0;
+  overflow:visible;
 }
-.wheel-svg{width:76%;height:auto;display:block;margin:12% auto 0;max-width:none}
+.wheel-svg{width:90%;height:auto;display:block;margin:5% auto;max-width:none}
 .wheel-label{
   position:absolute;
   font-size:.7rem;font-weight:650;color:var(--text2);
   line-height:1.2;white-space:nowrap;
   pointer-events:none;
 }
-.wheel-label-0{top:1%;left:50%;transform:translateX(-50%)}
-.wheel-label-1{top:27%;right:1%;text-align:right}
-.wheel-label-2{bottom:27%;right:1%;text-align:right}
-.wheel-label-3{bottom:1%;left:50%;transform:translateX(-50%)}
-.wheel-label-4{bottom:27%;left:1%;text-align:left}
-.wheel-label-5{top:27%;left:1%;text-align:left}
+/* Anchored just outside the hexagon vertices. SVG is 90% and centered. */
+.wheel-label-0{left:50%;top:20.55%;transform:translate(-50%,calc(-100% - 5px))}
+.wheel-label-1{left:75.51%;top:35.27%;transform:translate(6px,-50%)}
+.wheel-label-2{left:75.51%;top:64.73%;transform:translate(6px,-50%)}
+.wheel-label-3{left:50%;top:79.45%;transform:translate(-50%,5px)}
+.wheel-label-4{left:24.49%;top:64.73%;transform:translate(calc(-100% - 6px),-50%)}
+.wheel-label-5{left:24.49%;top:35.27%;transform:translate(calc(-100% - 6px),-50%)}
 .wheel-legend{display:flex;flex-direction:column;gap:4px;margin-top:8px;text-align:left}
 .wheel-legend span{font-size:.68rem;color:var(--text3);overflow-wrap:anywhere}
 .wheel-legend span.on{color:var(--text2)}
