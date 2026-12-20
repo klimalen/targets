@@ -1268,6 +1268,7 @@
     writeYearToUrl(reviewYear);
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
     keepFieldsAboveKeyboard();
+    document.addEventListener('touchstart', function () {}, { passive: true });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && showSuccess) closeSuccessModal();
     });

@@ -112,6 +112,9 @@
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { touch-action: manipulation; }
+    a, button { touch-action: manipulation; }
+    a:active, button:active, .btn:active { filter: brightness(1.14); }
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
       background: var(--bg);

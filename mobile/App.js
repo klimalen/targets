@@ -16,8 +16,21 @@ function safeAreaScript(top, bottom) {
       root.style.setProperty('--safe-top','${top}px');
       root.style.setProperty('--safe-bottom','${bottom}px');
     }
+    function preventDoubleTapZoom(){
+      var root = document.documentElement;
+      if (!root || document.querySelector('style[data-habits-touch]')) return;
+      root.style.touchAction = 'manipulation';
+      var style = document.createElement('style');
+      style.setAttribute('data-habits-touch','1');
+      style.textContent = 'html{touch-action:manipulation}button,a,input,select,textarea,label,[role="button"]{touch-action:manipulation}';
+      (document.head || root).appendChild(style);
+    }
     apply();
-    document.addEventListener('DOMContentLoaded', apply);
+    preventDoubleTapZoom();
+    document.addEventListener('DOMContentLoaded', function(){
+      apply();
+      preventDoubleTapZoom();
+    });
   })();
   true;`;
 }

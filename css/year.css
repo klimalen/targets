@@ -10,7 +10,15 @@
   --green:#3ecf8e;--red:#f75f6b;--yellow:#f7c94f;
   --r:14px;--rs:8px;--shadow:0 4px 24px rgba(0,0,0,.5);--tr:.18s ease;
 }
-html{scroll-behavior:smooth;height:100%;overflow-x:hidden}
+html{scroll-behavior:smooth;height:100%;overflow-x:hidden;touch-action:manipulation}
+/* manipulation keeps pan + pinch-zoom, drops iOS double-tap zoom and the tap delay. */
+button,a,input,select,textarea,label,summary,
+[role="button"],[tabindex]:not([tabindex="-1"]){
+  touch-action:manipulation;
+}
+button:not(:disabled):active,a:active,[role="button"]:active{
+  filter:brightness(1.14);
+}
 html.keyboard-open{--keyboard-safe-bottom:0px}
 body{
   font-family:'Segoe UI',system-ui,sans-serif;
