@@ -65,6 +65,7 @@ test('removed step subtitles are gone from the dictionary', () => {
     'Итоги {pastYear} → {nextYear} сохранены',
     'Вы всегда можете вернуться к этому году и дополнить записи.',
     'Остаться здесь',
+    'Можно писать свободно, без правильных формулировок',
   ].forEach((key) => {
     assert.equal(Object.prototype.hasOwnProperty.call(YearReviewI18n.EN, key), false, key);
   });

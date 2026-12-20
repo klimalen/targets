@@ -60,7 +60,6 @@
     'Например: гулять 20 минут после обеда': 'For example: walk 20 minutes after lunch',
     'Добавить привычку': 'Add a habit',
     'Моё желание': 'My wish',
-    'Можно писать свободно, без правильных формулировок': 'Write freely. There is no right wording.',
     'Назад': 'Back',
     '‹ Назад': '‹ Back',
     'Далее': 'Next',

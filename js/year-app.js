@@ -551,7 +551,7 @@
   function renderWish() {
     return (
       '<article class="wish-card">' +
-        '<textarea class="year-textarea" data-wish maxlength="2000" placeholder="' + esc(t('Можно писать свободно, без правильных формулировок')) + '">' + esc(review.wish) + '</textarea>' +
+        '<textarea class="year-textarea" data-wish maxlength="2000">' + esc(review.wish) + '</textarea>' +
       '</article>'
     );
   }
