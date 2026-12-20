@@ -13,6 +13,24 @@
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
+    },
+    {
+      "source": "/year",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/year/",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/year.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ],
   "redirects": [
@@ -35,6 +53,8 @@
     { "source": "/weekly-monthly-goals-tracker", "destination": "/weekly-monthly-goals-tracker.html" },
     { "source": "/weekly-monthly-goals-tracker/", "destination": "/weekly-monthly-goals-tracker.html" },
     { "source": "/auth/confirm", "destination": "/index.html" },
-    { "source": "/auth/confirm/", "destination": "/index.html" }
+    { "source": "/auth/confirm/", "destination": "/index.html" },
+    { "source": "/year", "destination": "/year.html" },
+    { "source": "/year/", "destination": "/year.html" }
   ]
 }
