@@ -21,7 +21,14 @@ test('translator returns English for known keys', () => {
   assert.equal(i18n.t('Итоги года и планы'), 'Year Review & Plans');
   assert.equal(i18n.t('Годовой дневник'), 'Year Journal');
   assert.equal(i18n.t('‹ Назад'), '‹ Back');
-  assert.equal(i18n.t('Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.'), 'Sign in or create an account to create Year Journals.');
+  assert.equal(i18n.t('Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.'), 'Sign in or create an account to start your Year Journal.');
+  assert.equal(i18n.t('Здоровье и спорт'), 'Health and Fitness');
+  assert.equal(i18n.t('Колесо баланса'), 'Wheel of Life');
+  assert.equal(i18n.t('Как прошёл год в этой сфере'), 'How this area went this year');
+  assert.equal(i18n.t('Привычки, истории или груз, который больше не нужен'), 'Habits, patterns, or anything you want to let go of');
+  assert.equal(i18n.t('Что я сделаю в этой сфере'), 'My plan for this area');
+  assert.equal(i18n.t('Например: 11 янв, свадьба'), 'For example: Jan 11, wedding');
+  assert.equal(i18n.t('Регистрация'), 'Sign up');
   assert.equal(i18n.t('Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.'), 'Review the past year\'s key moments and life areas, plan the next year, and keep every annual review saved privately in one place.');
   assert.equal(i18n.tf('Итоги {pastYear} года', { pastYear: 2026 }), '2026 Review');
   assert.equal(i18n.tf('Планы на {nextYear} год', { nextYear: 2027 }), 'Plans for 2027');
@@ -112,6 +119,10 @@ test('translator keeps Russian keys in Russian', () => {
   assert.equal(i18n.t('Тайное желание'), 'Тайное желание');
   assert.equal(i18n.t('Внутреннее состояние'), 'Внутреннее состояние');
   assert.equal(i18n.t('Баланс'), 'Баланс');
+  assert.equal(i18n.t('Здоровье и спорт'), 'Здоровье и спорт');
+  assert.equal(i18n.t('Колесо баланса'), 'Колесо баланса');
+  assert.equal(i18n.t('Регистрация'), 'Регистрация');
+  assert.equal(i18n.t('Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.'), 'Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.');
   assert.equal(i18n.t('Главные сложности и выводы из них'), 'Главные сложности и выводы из них');
   assert.equal(i18n.t('Без оценки'), 'Без оценки');
   assert.equal(i18n.t('Сохранить'), 'Сохранить');
