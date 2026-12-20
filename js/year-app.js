@@ -38,6 +38,15 @@
     mind: 'Ум и внутреннее состояние',
   };
 
+  const AREA_SHORT = {
+    family: 'Семья',
+    career: 'Карьера',
+    health: 'Здоровье',
+    friends: 'Друзья',
+    rest: 'Отдых',
+    mind: 'Ум',
+  };
+
   const TAKEAWAYS = [
     { id: 'proud', title: 'Чем я горжусь', hint: 'Самые важные победы этого года' },
     { id: 'memory', title: 'Самое яркое воспоминание', hint: 'Момент, который хочется сохранить' },
@@ -140,16 +149,6 @@
       month: 'short',
       year: 'numeric',
     });
-  }
-
-  function yearSnippet(data) {
-    const goal = data && data.mainGoal ? String(data.mainGoal).trim() : '';
-    if (goal) return goal;
-    const events = Model.eventCount(data);
-    const sections = Model.filledSectionCount(data);
-    if (events) return tf('{n} событий', { n: events });
-    if (sections) return tf('{n} разделов', { n: sections });
-    return t('Черновик');
   }
 
   function readYearFromUrl() {
@@ -324,17 +323,24 @@
     let svg = '<svg class="wheel-svg" viewBox="0 0 220 220" role="img" aria-label="' + esc(t('Колесо баланса')) + '">';
     rings.forEach((scale) => {
       const pts = angles.map((a) => point(a, scale).join(',')).join(' ');
-      svg += '<polygon points="' + pts + '" fill="none" stroke="#2e2e3e" stroke-width="1"/>';
+      svg += '<polygon points="' + pts + '" fill="none" stroke="#3d3d52" stroke-width="1.15"/>';
     });
     angles.forEach((a) => {
       const [x, y] = point(a, 1);
-      svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="#2e2e3e" stroke-width="1"/>';
+      svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="#3d3d52" stroke-width="1.15"/>';
     });
     (series || []).forEach((item) => {
       svg = appendWheelSeries(svg, wheelPoints(item.ratingFor, angles, point), item.fill, item.stroke);
     });
     svg += '</svg>';
-    return svg;
+    return (
+      '<div class="wheel-figure">' +
+        svg +
+        Model.AREA_IDS.map((id, i) => (
+          '<span class="wheel-label wheel-label-' + i + '">' + esc(t(AREA_SHORT[id])) + '</span>'
+        )).join('') +
+      '</div>'
+    );
   }
 
   function areaRating(id) {
@@ -573,9 +579,8 @@
     const min = years[0];
     const max = years[years.length - 1];
     return (
-      renderTopBar() +
       '<div class="year-switcher">' +
-        '<button type="button" class="year-back-btn" id="yearAllYears">' + esc(t('← Все годы')) + '</button>' +
+        '<button type="button" class="year-back-btn" id="yearAllYears">' + esc(t('← К списку')) + '</button>' +
         '<div class="year-switcher-main">' +
           '<button type="button" id="yearPrev" ' + (reviewYear <= min ? 'disabled' : '') + ' aria-label="' + esc(t('Назад')) + '">‹</button>' +
           '<div class="year-switch-label">' + reviewYear + ' → ' + (reviewYear + 1) +
@@ -594,7 +599,7 @@
         '<div class="year-modal-card">' +
           '<h2>' + esc(tf('Итоги {pastYear} → {nextYear} сохранены', { pastYear: reviewYear, nextYear: reviewYear + 1 })) + '</h2>' +
           '<p>' + esc(t('Вы всегда можете вернуться к этому году и дополнить записи.')) + '</p>' +
-          '<button type="button" class="year-btn-primary" id="successAllYears">' + esc(t('К списку годов')) + '</button>' +
+          '<button type="button" class="year-btn-primary" id="successAllYears">' + esc(t('К списку')) + '</button>' +
           '<button type="button" class="year-btn-ghost" id="successStay">' + esc(t('Остаться здесь')) + '</button>' +
         '</div>' +
       '</div>'
@@ -636,7 +641,6 @@
             '<span class="year-list-badge">' + esc(badge) + '</span>' +
           '</div>' +
           (updated ? '<div class="year-list-meta">' + esc(tf('Обновлено {date}', { date: updated })) + '</div>' : '') +
-          '<div class="year-list-snippet">' + esc(yearSnippet(item.data)) + '</div>' +
         '</button>'
       );
     }).join('');
@@ -645,10 +649,7 @@
       '<div class="year-scroll year-list-scroll" id="yearScroll">' +
         '<div class="year-panel">' +
           '<div class="year-list-head">' +
-            '<div>' +
-              '<h1 class="year-title">' + esc(t('Все годы')) + '</h1>' +
-              '<p class="year-lead">' + esc(t('Ваши сохранённые итоги года')) + '</p>' +
-            '</div>' +
+            '<h1 class="year-title">' + esc(t('Все годы')) + '</h1>' +
             '<button type="button" class="year-btn-primary" id="yearAddYear">' + esc(t('Добавить год')) + '</button>' +
           '</div>' +
           '<div class="year-list">' + cards + '</div>' +
@@ -670,11 +671,12 @@
     const last = idx === SECTIONS.length - 1;
     const sectionTitle = t(section.title);
     root.innerHTML =
-      renderHeader() +
-      renderPills() +
+      renderTopBar() +
       '<div class="year-shell">' +
         renderNav() +
         '<div class="year-main">' +
+          renderHeader() +
+          renderPills() +
           '<div class="year-scroll" id="yearScroll">' +
             '<div class="year-panel">' +
               '<div class="year-kicker">' + esc(groupLabel(section.part)) + '</div>' +
@@ -706,21 +708,28 @@
     if (scroller) scroller.scrollTop = 0;
   }
 
+  async function persistEditor() {
+    if (view !== 'editor') return;
+    await flushSave();
+  }
+
   async function openYear(year) {
     const next = Model.clampYear(year);
     if (!next) return;
-    await flushSave();
+    await persistEditor();
     view = 'editor';
     showSuccess = false;
     showYearPicker = false;
     reviewYear = next;
+    sectionId = 'highlights';
+    writeSection(sectionId);
     writeYearToUrl(next);
     renderLoading();
     await loadReview(next);
   }
 
   async function openList() {
-    await flushSave();
+    await persistEditor();
     await refreshSavedYears();
     view = 'list';
     showSuccess = false;
@@ -920,7 +929,7 @@
   async function changeYear(next) {
     const year = Model.clampYear(next);
     if (!year || !Model.yearChoices().includes(year)) return;
-    await flushSave();
+    await persistEditor();
     reviewYear = year;
     writeYearToUrl(year);
     renderLoading();
