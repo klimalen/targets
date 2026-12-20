@@ -10,8 +10,7 @@
   const AREA_IDS = ['family', 'career', 'health', 'friends', 'rest', 'mind'];
   const TAKEAWAY_IDS = ['proud', 'memory', 'hard', 'leave'];
   const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-  const MIN_HABITS = 3;
-  const MAX_HABITS = 5;
+  const MIN_HABITS = 1;
   const MIN_YEAR = 2000;
   const MAX_YEAR = 2100;
 
@@ -33,9 +32,11 @@
     MONTHS.forEach((m) => { highlights[String(m)] = []; });
     const areas = {};
     const plans = {};
+    const planRatings = {};
     AREA_IDS.forEach((id) => {
       areas[id] = emptyArea();
       plans[id] = '';
+      planRatings[id] = null;
     });
     const takeaways = {};
     TAKEAWAY_IDS.forEach((id) => { takeaways[id] = ''; });
@@ -46,8 +47,10 @@
       takeaways: takeaways,
       mainGoal: '',
       plans: plans,
-      habits: [emptyHabit(), emptyHabit(), emptyHabit()],
+      planRatings: planRatings,
+      habits: [emptyHabit()],
       wish: '',
+      completedAt: null,
     };
   }
 
@@ -69,6 +72,13 @@
     const n = Number(value);
     if (!Number.isInteger(n) || n < 1 || n > 5) return null;
     return n;
+  }
+
+  function asCompletedAt(value) {
+    if (value == null || value === '') return null;
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return null;
+    return date.toISOString();
   }
 
   function normalizeHighlights(raw) {
@@ -93,10 +103,28 @@
     return out;
   }
 
+  function planText(value) {
+    if (value && typeof value === 'object') return asNote(value.text != null ? value.text : value.note, 2000);
+    return asNote(value, 2000);
+  }
+
   function normalizePlans(raw) {
     const out = {};
     AREA_IDS.forEach((id) => {
-      out[id] = asNote(raw && raw[id], 2000);
+      out[id] = planText(raw && raw[id]);
+    });
+    return out;
+  }
+
+  function normalizePlanRatings(raw, plansRaw) {
+    const out = {};
+    AREA_IDS.forEach((id) => {
+      if (raw && typeof raw === 'object' && Object.prototype.hasOwnProperty.call(raw, id)) {
+        out[id] = asRating(raw[id]);
+        return;
+      }
+      const plan = plansRaw && plansRaw[id];
+      out[id] = asRating(plan && typeof plan === 'object' ? plan.rating : null);
     });
     return out;
   }
@@ -111,7 +139,7 @@
 
   function normalizeHabits(raw) {
     const list = Array.isArray(raw) ? raw : [];
-    const habits = list.slice(0, MAX_HABITS).map((item) => {
+    const habits = list.map((item) => {
       const src = item && typeof item === 'object' ? item : { text: item };
       return {
         id: asText(src.id, 80) || uid(),
@@ -134,8 +162,10 @@
       takeaways: normalizeTakeaways(src.takeaways),
       mainGoal: asNote(src.mainGoal, 2000),
       plans: normalizePlans(src.plans),
+      planRatings: normalizePlanRatings(src.planRatings, src.plans),
       habits: normalizeHabits(src.habits),
       wish: asNote(src.wish, 2000),
+      completedAt: asCompletedAt(src.completedAt),
     };
   }
 
@@ -170,9 +200,105 @@
     return AREA_IDS.filter((id) => asRating(review.areas[id] && review.areas[id].rating)).length;
   }
 
+  function planRatedCount(review) {
+    if (!review || !review.planRatings) return 0;
+    return AREA_IDS.filter((id) => asRating(review.planRatings[id])).length;
+  }
+
+  function eventCount(review) {
+    if (!review || !review.highlights) return 0;
+    return MONTHS.reduce((sum, month) => {
+      const lines = review.highlights[String(month)];
+      return sum + (Array.isArray(lines) ? lines.filter(Boolean).length : 0);
+    }, 0);
+  }
+
+  function filledSectionCount(review) {
+    if (!review) return 0;
+    let count = 0;
+    if (eventCount(review) || asNote(review.highlightNotes)) count += 1;
+    if (AREA_IDS.some((id) => {
+      const area = review.areas && review.areas[id];
+      return area && (asNote(area.note) || asRating(area.rating));
+    })) count += 1;
+    if (TAKEAWAY_IDS.some((id) => asNote(review.takeaways && review.takeaways[id]))) count += 1;
+    if (asNote(review.mainGoal)) count += 1;
+    if (AREA_IDS.some((id) => asNote(review.plans && review.plans[id]) || asRating(review.planRatings && review.planRatings[id]))) count += 1;
+    if (Array.isArray(review.habits) && review.habits.some((habit) => asText(habit && habit.text))) count += 1;
+    if (asNote(review.wish)) count += 1;
+    return count;
+  }
+
+  function reviewHasContent(review) {
+    return filledSectionCount(review) > 0;
+  }
+
+  function isListedReview(review) {
+    const data = review && typeof review === 'object' ? review : {};
+    return !!(asCompletedAt(data.completedAt) || reviewHasContent(data));
+  }
+
+  function completeReview(review, now) {
+    const next = normalizeReview(review);
+    next.completedAt = (now instanceof Date ? now : new Date()).toISOString();
+    return next;
+  }
+
+  function landingView(savedCount) {
+    return Number(savedCount) > 0 ? 'list' : 'editor';
+  }
+
+  function sortYearEntries(entries) {
+    return (Array.isArray(entries) ? entries.slice() : []).sort((a, b) => Number(b.year) - Number(a.year));
+  }
+
+  function buildYearList(remoteRows, localEntries) {
+    const byYear = {};
+    (Array.isArray(remoteRows) ? remoteRows : []).forEach((row) => {
+      const year = clampYear(row && (row.review_year != null ? row.review_year : row.year));
+      if (!year) return;
+      const data = normalizeReview(row.data || row);
+      if (!isListedReview(data)) return;
+      byYear[year] = {
+        year: year,
+        data: data,
+        updatedAt: asCompletedAt(row.updated_at) || data.completedAt,
+        source: 'remote',
+      };
+    });
+    (Array.isArray(localEntries) ? localEntries : []).forEach((row) => {
+      const year = clampYear(row && row.year);
+      if (!year) return;
+      const data = normalizeReview(row.data || row);
+      if (!isListedReview(data)) return;
+      if (byYear[year] && byYear[year].source === 'remote') return;
+      byYear[year] = {
+        year: year,
+        data: data,
+        updatedAt: asCompletedAt(row.updatedAt) || data.completedAt,
+        source: 'local',
+      };
+    });
+    return sortYearEntries(Object.keys(byYear).map((year) => byYear[year]));
+  }
+
+  function nextUncreatedYear(savedYears, now) {
+    const taken = {};
+    (Array.isArray(savedYears) ? savedYears : []).forEach((year) => {
+      const n = clampYear(year && year.year != null ? year.year : year);
+      if (n) taken[n] = true;
+    });
+    const current = defaultReviewYear(now);
+    if (!taken[current]) return current;
+    const choices = yearChoices(now).slice().reverse();
+    for (let i = 0; i < choices.length; i++) {
+      if (!taken[choices[i]]) return choices[i];
+    }
+    return clampYear(current + 1) || current;
+  }
+
   function addHabitSlot(review) {
     const next = normalizeReview(review);
-    if (next.habits.length >= MAX_HABITS) return next;
     next.habits.push(emptyHabit());
     return next;
   }
@@ -190,7 +316,6 @@
     TAKEAWAY_IDS: TAKEAWAY_IDS,
     MONTHS: MONTHS,
     MIN_HABITS: MIN_HABITS,
-    MAX_HABITS: MAX_HABITS,
     MIN_YEAR: MIN_YEAR,
     MAX_YEAR: MAX_YEAR,
     emptyReview: emptyReview,
@@ -201,6 +326,16 @@
     yearChoices: yearChoices,
     monthHasLines: monthHasLines,
     ratedCount: ratedCount,
+    planRatedCount: planRatedCount,
+    eventCount: eventCount,
+    filledSectionCount: filledSectionCount,
+    reviewHasContent: reviewHasContent,
+    isListedReview: isListedReview,
+    completeReview: completeReview,
+    landingView: landingView,
+    sortYearEntries: sortYearEntries,
+    buildYearList: buildYearList,
+    nextUncreatedYear: nextUncreatedYear,
     addHabitSlot: addHabitSlot,
     removeHabitSlot: removeHabitSlot,
   };
