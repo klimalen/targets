@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Year Journal: Year in Review and Planning</title>
+  <meta name="description" content="Free 7-step Year Journal for annual reflection and new year planning. Wheel of Life, events calendar, key takeaways, and habits. Web and iOS, no paywall." />
+  <meta name="keywords" content="year journal, year in review, wheel of life, annual reflection, new year planning, free habit tracker, mark the day" />
+  <link rel="canonical" href="https://your-habits-calendar.vercel.app/year-journal" />
+  <link rel="alternate" hreflang="en" href="https://your-habits-calendar.vercel.app/year-journal" />
+  <link rel="alternate" hreflang="ru" href="https://your-habits-calendar.vercel.app/year-journal-ru" />
+  <link rel="alternate" hreflang="x-default" href="https://your-habits-calendar.vercel.app/year-journal" />
+  <meta property="og:title" content="Free Year Journal: Year in Review and Planning" />
+  <meta property="og:description" content="Free 7-step Year Journal for annual reflection and new year planning. Wheel of Life, events calendar, key takeaways, and habits. Web and iOS, no paywall." />
+  <meta property="og:url" content="https://your-habits-calendar.vercel.app/year-journal" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:site_name" content="Mark the Day Habit Tracker" />
+  <meta property="og:image" content="https://your-habits-calendar.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Year Journal: Year in Review and Planning" />
+  <meta name="twitter:description" content="Free 7-step Year Journal for annual reflection and new year planning. Wheel of Life, events calendar, key takeaways, and habits. Web and iOS, no paywall." />
+  <meta name="twitter:image" content="https://your-habits-calendar.vercel.app/og-image.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mark the Day Year Journal",
+    "alternateName": "Mark the Day Habit Tracker",
+    "url": "https://your-habits-calendar.vercel.app/year-journal",
+    "description": "A free 7-step Year Journal for year in review and next-year planning. Compare this year and next year on a Wheel of Life, save key moments, and turn goals into daily habits. Free on the web and iPhone.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "iOS, Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "installUrl": "https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592",
+    "sameAs": ["https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592"],
+    "featureList": [
+      "7-step year in review and next-year planning",
+      "Wheel of Life radar chart for six life areas",
+      "Events Calendar for key moments",
+      "Key Takeaways and Main Focus",
+      "Turn next-year goals into tracked daily habits",
+      "Secret Wish"
+    ],
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Mark the Day Year Journal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Year Journal is a free 7-step year in review and next-year planning journal in Mark the Day. You save key moments, rate six life areas, write key takeaways, choose a main focus, plan habits, and keep a secret wish."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Year Journal free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Year Journal is free on the web and iPhone. There is no paywall and no subscription."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Wheel of Life?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Wheel of Life is a radar chart of six life areas: Family and Relationships, Career and Projects, Health and Fitness, Friends and Community, Rest and Hobbies, and Mental Wellbeing. It compares this year with next year."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Year Journal goals become daily habits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Habits you write for the year ahead can be added to the Mark the Day habit calendar so you can track them day by day."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f0f13; --bg2: #16161d; --border: #2e2e3e;
+      --text: #e8e8f0; --text2: #9090a8; --text3: #5a5a72; --accent: #7c6af7;
+      --max: 720px; --r: 14px; --shadow: 0 4px 24px rgba(0,0,0,.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { touch-action: manipulation; }
+    a, button { touch-action: manipulation; }
+    a:active, button:active, .btn:active { filter: brightness(1.14); }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; }
+    a { color: var(--accent); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 40px 20px 80px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 36px; flex-wrap: wrap; }
+    .nav a { color: var(--text2); text-decoration: none; font-size: 0.92rem; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+    .nav a:hover { border-color: var(--accent); color: var(--text); }
+    h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 14px; font-weight: 700; }
+    .lead { color: var(--text2); font-size: 1.05rem; margin-bottom: 28px; max-width: 640px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: var(--r); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border); }
+    h2 { font-size: 1.25rem; margin: 0 0 14px; font-weight: 700; }
+    .section { background: var(--bg2); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; margin-bottom: 28px; box-shadow: var(--shadow); }
+    .section p { color: var(--text2); margin-bottom: 12px; }
+    .section ul { list-style: none; color: var(--text2); }
+    .section li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .section li:last-child { border-bottom: none; }
+    .section strong { color: var(--text); font-weight: 600; }
+    .faq details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .faq details:last-child { border-bottom: none; }
+    .faq summary { cursor: pointer; font-weight: 600; color: var(--text); list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq details p { margin-top: 10px; }
+    .footer { margin-top: 36px; color: var(--text3); font-size: 0.85rem; }
+    .footer a { color: var(--text2); }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.6rem; }
+      .wrap { padding: 28px 16px 64px; }
+      .section { padding: 18px 16px; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav" aria-label="Year Journal page">
+      <a href="/">Open web app</a>
+      <a href="/year-journal-ru">Русский</a>
+      <a href="https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592" rel="noopener noreferrer">App Store</a>
+    </nav>
+
+    <h1>Free Year Journal for year in review and new year planning</h1>
+    <p class="lead">
+      Mark the Day Year Journal is a free 7-step annual reflection and next-year planning journal. Review the year, compare life areas on a Wheel of Life, and turn next-year goals into tracked daily habits. Free on the web and iPhone, with no paywall or subscription.
+    </p>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="/year">Open Year Journal</a>
+      <a class="btn btn-secondary" href="/">Open the habit tracker</a>
+    </div>
+
+    <section class="section" aria-labelledby="seven-steps">
+      <h2 id="seven-steps">A 7-step year journal</h2>
+      <p>The journal walks through the past year, then the year ahead. Sign in to keep each annual review private in your Mark the Day account.</p>
+      <ul>
+        <li><strong>Events Calendar</strong>: save key moments from each month and notes that are not tied to a date.</li>
+        <li><strong>Life areas this year</strong>: write a short note and an optional 1 to 5 rating for each of the six Wheel of Life areas.</li>
+        <li><strong>Key Takeaways</strong>: record what you are proud of, the most vivid memory, the hard lessons, and what you want to leave behind.</li>
+        <li><strong>Main Focus</strong>: choose one clear line for the year ahead.</li>
+        <li><strong>Life areas next year</strong>: plan each area and rate where you want to be, then compare this year vs next year on the Wheel of Life.</li>
+        <li><strong>Habits for the year</strong>: turn next-year goals into tracked daily habits on the Mark the Day calendar.</li>
+        <li><strong>Secret Wish</strong>: keep one bold wish, just for you.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="wheel">
+      <h2 id="wheel">Wheel of Life radar chart</h2>
+      <p>The Wheel of Life is a visual radar chart for annual reflection. Rate six life areas for this year, then rate the same areas for next year. The chart shows both shapes so you can see where you want the year ahead to grow.</p>
+      <ul>
+        <li><strong>Family and Relationships</strong></li>
+        <li><strong>Career and Projects</strong></li>
+        <li><strong>Health and Fitness</strong></li>
+        <li><strong>Friends and Community</strong></li>
+        <li><strong>Rest and Hobbies</strong></li>
+        <li><strong>Mental Wellbeing</strong></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="habits">
+      <h2 id="habits">From new year planning to daily habits</h2>
+      <p>Year Journal sits next to the free habit tracker. After you write habits for the year ahead, you can add them to the Mark the Day calendar and mark the days you follow through. Weekly or monthly goals, streaks, stats, and a heatmap stay in the same app.</p>
+      <p>Use Year Journal in the browser or in the free iPhone app. There is no paid plan.</p>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Year Journal FAQ</h2>
+      <details>
+        <summary>What is the Mark the Day Year Journal?</summary>
+        <p>Year Journal is a free 7-step year in review and next-year planning journal in Mark the Day. You save key moments, rate six life areas, write key takeaways, choose a main focus, plan habits, and keep a secret wish.</p>
+      </details>
+      <details>
+        <summary>Is the Year Journal free?</summary>
+        <p>Yes. The Year Journal is free on the web and iPhone. There is no paywall and no subscription.</p>
+      </details>
+      <details>
+        <summary>What is the Wheel of Life?</summary>
+        <p>The Wheel of Life is a radar chart of six life areas: Family and Relationships, Career and Projects, Health and Fitness, Friends and Community, Rest and Hobbies, and Mental Wellbeing. It compares this year with next year.</p>
+      </details>
+      <details>
+        <summary>Can Year Journal goals become daily habits?</summary>
+        <p>Yes. Habits you write for the year ahead can be added to the Mark the Day habit calendar so you can track them day by day.</p>
+      </details>
+    </section>
+
+    <section class="section" aria-labelledby="more">
+      <h2 id="more">Related guides</h2>
+      <ul>
+        <li><a href="/about">About Mark the Day Habit Tracker</a></li>
+        <li><a href="/simple-habit-tracker-app">Simple habit tracker app</a></li>
+        <li><a href="/habit-streak-tracker">Habit streak tracker</a></li>
+        <li><a href="/weekly-monthly-goals-tracker">Weekly and monthly goals tracker</a></li>
+        <li><a href="/year-journal-ru">Годовой дневник на русском</a></li>
+      </ul>
+    </section>
+
+    <p class="footer">
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/terms.html">Terms</a> ·
+      <a href="/">Mark the Day web app</a>
+    </p>
+  </main>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

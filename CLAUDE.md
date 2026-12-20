@@ -19,6 +19,8 @@ targets/
 ├── index.html          # Веб-приложение — HTML + CSS + JS (английский HTML по умолчанию, RU через i18n)
 ├── sw.js               # Service Worker (PWA кэширование)
 ├── about.html          # Английская about/FAQ страница
+├── year-journal.html   # SEO landing: Year Journal (EN)
+├── year-journal-ru.html # SEO landing: годовой дневник (RU)
 ├── simple-habit-tracker-app.html   # SEO landing
 ├── habit-streak-tracker.html       # SEO landing
 ├── weekly-monthly-goals-tracker.html # SEO landing
