@@ -34,6 +34,8 @@ test('translator returns English for known keys', () => {
   assert.equal(i18n.t('Фокус на год'), 'Main Focus');
   assert.equal(i18n.t('Привычки года'), 'Habits for the Year');
   assert.equal(i18n.t('Тайное желание'), 'Secret Wish');
+  assert.equal(i18n.t('Внутреннее состояние'), 'Mental Wellbeing');
+  assert.equal(i18n.t('Баланс'), 'Balance');
   assert.equal(i18n.t('Мысли, события или заметки без привязки к конкретному месяцу...'), 'Memories, notes, or moments not tied to a specific month...');
   assert.equal(i18n.t('Главные сложности и выводы из них'), 'The hard moments and the lessons from them');
   assert.equal(i18n.t('Без оценки'), 'No rating');
@@ -66,6 +68,8 @@ test('removed step subtitles are gone from the dictionary', () => {
     'Вы всегда можете вернуться к этому году и дополнить записи.',
     'Остаться здесь',
     'Можно писать свободно, без правильных формулировок',
+    'Ум и внутреннее состояние',
+    'Ум',
   ].forEach((key) => {
     assert.equal(Object.prototype.hasOwnProperty.call(YearReviewI18n.EN, key), false, key);
   });
@@ -106,6 +110,8 @@ test('translator keeps Russian keys in Russian', () => {
   assert.equal(i18n.t('Добавить событие'), 'Добавить событие');
   assert.equal(i18n.t('Другие события'), 'Другие события');
   assert.equal(i18n.t('Тайное желание'), 'Тайное желание');
+  assert.equal(i18n.t('Внутреннее состояние'), 'Внутреннее состояние');
+  assert.equal(i18n.t('Баланс'), 'Баланс');
   assert.equal(i18n.t('Главные сложности и выводы из них'), 'Главные сложности и выводы из них');
   assert.equal(i18n.t('Без оценки'), 'Без оценки');
   assert.equal(i18n.t('Сохранить'), 'Сохранить');
