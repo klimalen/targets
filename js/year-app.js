@@ -609,14 +609,15 @@
     return view === 'editor' && savedYears.length > 0;
   }
 
-  function renderTopBar(options) {
-    const showBack = !!(options && options.showBack);
+  function pageTitle() {
+    return t('Годовой дневник');
+  }
+
+  function renderTopBar() {
     return (
       '<header class="year-header">' +
-        (showBack
-          ? '<button type="button" class="year-back-btn" id="yearAllYears" aria-label="' + esc(t('← К списку')) + '">' + esc(t('← К списку')) + '</button>'
-          : '') +
-        '<a class="year-brand" href="/">🌿 <span>Mark the Day</span></a>' +
+        '<button type="button" class="year-back" id="yearBackBtn">' + esc(t('‹ Назад')) + '</button>' +
+        '<div class="year-header-title">📖 ' + esc(pageTitle()) + '</div>' +
       '</header>'
     );
   }
@@ -627,13 +628,9 @@
     const max = years[years.length - 1];
     return (
       '<div class="year-switcher">' +
-        '<div class="year-switcher-main">' +
-          '<button type="button" id="yearPrev" ' + (reviewYear <= min ? 'disabled' : '') + ' aria-label="' + esc(t('Назад')) + '">‹</button>' +
-          '<div class="year-switch-label">' + reviewYear + ' → ' + (reviewYear + 1) +
-            '<small>' + esc(t('Итоги года и планы')) + '</small>' +
-          '</div>' +
-          '<button type="button" id="yearNext" ' + (reviewYear >= max ? 'disabled' : '') + ' aria-label="' + esc(t('Далее')) + '">›</button>' +
-        '</div>' +
+        '<button type="button" id="yearPrev" ' + (reviewYear <= min ? 'disabled' : '') + ' aria-label="' + esc(t('Назад')) + '">‹</button>' +
+        '<div class="year-switch-label">' + reviewYear + ' → ' + (reviewYear + 1) + '</div>' +
+        '<button type="button" id="yearNext" ' + (reviewYear >= max ? 'disabled' : '') + ' aria-label="' + esc(t('Далее')) + '">›</button>' +
       '</div>'
     );
   }
@@ -676,7 +673,7 @@
 
   function renderList() {
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
-    document.title = t('Итоги года и планы');
+    document.title = pageTitle();
     const cards = savedYears.map((item) => {
       const updated = formatUpdated(item.updatedAt || (item.data && item.data.completedAt));
       const badge = item.data && item.data.completedAt ? t('Сохранено') : t('Черновик');
@@ -711,13 +708,13 @@
       return;
     }
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
-    document.title = t('Итоги года и планы');
+    document.title = pageTitle();
     const section = SECTIONS.find((s) => s.id === sectionId) || SECTIONS[0];
     const idx = sectionIndex();
     const last = idx === SECTIONS.length - 1;
     const sectionTitle = t(section.title);
     root.innerHTML =
-      renderTopBar({ showBack: canReturnToYearList() }) +
+      renderTopBar() +
       '<div class="year-shell">' +
         renderNav() +
         '<div class="year-main">' +
@@ -918,8 +915,12 @@
     document.getElementById('yearComplete')?.addEventListener('click', () => {
       completeAndSave();
     });
-    document.getElementById('yearAllYears')?.addEventListener('click', () => {
-      openList();
+    document.getElementById('yearBackBtn')?.addEventListener('click', () => {
+      if (canReturnToYearList()) {
+        openList();
+        return;
+      }
+      location.href = '/';
     });
     document.getElementById('successAllYears')?.addEventListener('click', () => {
       openList();
@@ -1071,17 +1072,16 @@
 
   function renderAuth() {
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
-    document.title = t('Итоги года и планы');
+    document.title = pageTitle();
     const forgot = showForgot;
     root.innerHTML =
-      '<header class="year-header">' +
-        '<a class="year-brand" href="/">🌿 <span>Mark the Day</span></a>' +
-      '</header>' +
+      renderTopBar() +
       '<div class="year-auth">' +
         '<div class="year-auth-card">' +
-          '<div class="year-auth-logo">🌿</div>' +
-          '<h1>' + esc(t('Войдите, чтобы сохранить итоги года')) + '</h1>' +
-          '<p class="year-lead">' + esc(t('Записи хранятся в вашем аккаунте Mark the Day и доступны только вам.')) + '</p>' +
+          '<div class="year-auth-logo">📖</div>' +
+          '<h1>' + esc(t('Годовой дневник')) + '</h1>' +
+          '<p class="year-lead">' + esc(t('Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.')) + '</p>' +
+          '<p class="year-lead">' + esc(t('Войдите, чтобы сохранять годовой дневник на всех устройствах.')) + '</p>' +
           (forgot
             ? (
               '<button type="button" class="auth-back-btn" id="forgotBackBtn">' + esc(t('Назад')) + '</button>' +
@@ -1119,6 +1119,9 @@
   }
 
   function bindAuth() {
+    document.getElementById('yearBackBtn')?.addEventListener('click', () => {
+      location.href = '/';
+    });
     root.querySelectorAll('[data-set-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
         i18n.setLang(btn.getAttribute('data-set-lang'));
