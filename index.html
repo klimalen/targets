@@ -128,7 +128,12 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .hdr-settings-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--glow)}
 
 /* SIDEBAR */
-#sidebar{width:290px;min-width:270px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0;transition:transform var(--tr);padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);box-sizing:border-box}
+#sidebar{width:290px;min-width:270px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;min-height:0;transition:transform var(--tr);padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);box-sizing:border-box}
+.sidebar-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+.sidebar-appstore{flex-shrink:0;display:flex;justify-content:center;align-items:center;padding:6px 12px 8px;background:var(--bg2);border-top:1px solid var(--border)}
+.sidebar-appstore img{width:80px;height:auto;display:block}
+.sidebar-appstore:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+html.ios-shell .sidebar-appstore{display:none!important}
 .sb-section{padding:16px 15px 14px;border-bottom:1px solid var(--border)}
 .sb-title{font-size:.69rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);margin-bottom:11px}
 .qs-list{display:flex;flex-direction:column;gap:7px}
@@ -309,10 +314,6 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 #stats-panel{width:300px;min-width:278px;background:var(--bg2);border-left:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;flex-shrink:0;min-height:0}
 .stats-hdr{padding:15px 16px 13px;border-bottom:1px solid var(--border);font-size:.9rem;font-weight:600;flex-shrink:0}
 .stats-body-inner{padding:13px 15px;display:flex;flex-direction:column;gap:0;flex:1;min-height:0;overflow-y:auto}
-.stats-appstore{flex-shrink:0;display:flex;justify-content:center;align-items:center;padding:6px 12px 8px}
-.stats-appstore img{width:80px;height:auto;display:block}
-.stats-appstore:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
-html.ios-shell .stats-appstore{display:none!important}
 
 /* Feedback screen */
 #feedback-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;flex-direction:column;overflow:hidden;padding-top:var(--safe-top);padding-bottom:var(--keyboard-safe-bottom);box-sizing:border-box}
@@ -800,7 +801,7 @@ html.ios-shell .stats-appstore{display:none!important}
 }
 
 /* RESPONSIVE */
-@media(max-width:1100px){#stats-panel{display:none!important}.stats-appstore{display:none!important}#inline-stats{display:block}}
+@media(max-width:1100px){#stats-panel{display:none!important}.sidebar-appstore{display:none!important}#inline-stats{display:block}}
 @media(min-width:1101px){
   html,body{height:100%;overflow:hidden}
   #app{height:100dvh;max-height:100dvh;min-height:0;overflow:hidden}
@@ -957,6 +958,7 @@ html.ios-shell .stats-appstore{display:none!important}
 <div class="main-content">
 <div id="sbBackdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199"></div>
 <aside id="sidebar">
+  <div class="sidebar-body">
   <div class="sb-section">
     <div class="sb-title" data-i18n="Быстрая статистика">Quick stats</div>
     <div class="qs-list" id="qsList"></div>
@@ -984,6 +986,10 @@ html.ios-shell .stats-appstore{display:none!important}
     </div>
     <button class="btn btn-danger btn-full btn-sm" id="clearDataBtn" data-i18n="🗑 Очистить все данные">🗑 Clear all data</button>
   </div>
+  </div>
+  <a class="sidebar-appstore" href="https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592" target="_blank" rel="noopener" aria-label="Download on the App Store">
+    <img src="/download-on-the-app-store.svg" alt="" width="80" height="27">
+  </a>
 </aside>
 
 <main id="main">
@@ -1026,9 +1032,6 @@ html.ios-shell .stats-appstore{display:none!important}
 <aside id="stats-panel">
   <div class="stats-hdr" data-i18n="📊 Статистика">📊 Statistics</div>
   <div class="stats-body-inner" id="statsPanelBody"></div>
-  <a class="stats-appstore" href="https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592" target="_blank" rel="noopener" aria-label="Download on the App Store">
-    <img src="/download-on-the-app-store.svg" alt="" width="80" height="27">
-  </a>
 </aside>
 </div>
 </div>
