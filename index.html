@@ -161,8 +161,10 @@ html.ios-shell .sidebar-appstore{display:none!important}
     color:var(--text);font-size:inherit;font-weight:inherit;
     position:relative;
   }
-  .year-journal-qs-card{display:flex;align-items:center;gap:11px;width:100%;min-width:0}
-  .year-journal-qs-title{display:block;font-size:1.02rem;font-weight:700;line-height:1.15;color:var(--text)}
+  .stats-link-btn.year-journal-link{text-align:left}
+  .year-journal-qs-card{display:flex;align-items:center;gap:11px;width:100%;min-width:0;text-align:left}
+  .year-journal-qs-card .qs-body{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+  .year-journal-qs-title{display:block;font-size:1.02rem;font-weight:700;line-height:1.15;color:var(--text);text-align:left}
   .year-journal-qs-arrow{
     margin-left:auto;flex-shrink:0;
     color:var(--text3);font-size:1.05rem;line-height:1;
@@ -433,80 +435,50 @@ html.ios-shell .sidebar-appstore{display:none!important}
 
 /* AUTH MODAL */
 .auth-modal-wrap{max-width:380px;margin:0 auto}
-.auth-modal-wrap.year-journal-auth{max-width:440px}
-.year-journal-hero{
-  position:relative;overflow:hidden;
-  margin:0 0 16px;padding:18px 16px 15px;
-  border-radius:16px;
-  border:1px solid rgba(124,106,247,.32);
-  background:
-    radial-gradient(120% 95% at 50% -18%, rgba(124,106,247,.34), transparent 56%),
-    radial-gradient(80% 70% at 100% 100%, rgba(124,106,247,.12), transparent 52%),
-    linear-gradient(180deg, rgba(37,37,50,.92), rgba(22,22,29,.96));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 12px 28px rgba(0,0,0,.28);
+.auth-modal-wrap.year-journal-auth{max-width:480px}
+.modal-overlay.year-journal-auth-mode .modal{
+  position:relative;
+  max-width:480px;
+  border-radius:20px 20px 0 0;
+  box-shadow:0 24px 64px rgba(0,0,0,.7),0 0 0 1px rgba(124,106,247,.15);
+}
+.modal-overlay.year-journal-auth-mode .modal-form-header{display:none!important}
+.modal-overlay.year-journal-auth-mode .modal-body{
+  padding:24px 28px 20px;
+}
+.modal-overlay.year-journal-auth-mode .onb-close{
+  top:14px;right:14px;
+}
+.year-journal-auth .onb-hero{margin-bottom:14px}
+.year-journal-auth .onb-emoji{margin-bottom:8px}
+.year-journal-auth .onb-subtitle{margin-top:8px}
+.year-journal-auth .onb-steps{margin-bottom:12px;gap:8px}
+.year-journal-account{
+  margin:0 0 12px;
+  color:var(--text2);
+  font-size:.82rem;
+  line-height:1.55;
   text-align:center;
 }
-.year-journal-close{
-  display:none;position:absolute;top:10px;right:10px;
-  width:30px;height:30px;border-radius:8px;
-  border:1px solid rgba(124,106,247,.28);background:rgba(22,22,29,.55);
-  color:var(--text2);font-size:1rem;cursor:pointer;
-  align-items:center;justify-content:center;font-family:inherit;
-  transition:all var(--tr);
+.year-journal-auth .auth-tabs{margin-bottom:12px}
+.year-journal-auth .form-group{margin-bottom:10px}
+.year-journal-auth .auth-forgot{margin-bottom:10px}
+@media(min-width:1101px){
+  .modal-overlay.year-journal-auth-mode .modal{
+    max-width:480px;
+    border-radius:20px;
+    max-height:calc(100vh - 32px);
+  }
 }
-.year-journal-close:hover{border-color:var(--accent);color:var(--accent);background:var(--glow)}
-.year-journal-badge{
-  width:52px;height:52px;margin:0 auto 10px;border-radius:16px;
-  display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg, rgba(124,106,247,.28), rgba(124,106,247,.1));
-  border:1px solid rgba(167,139,250,.42);
-  box-shadow:0 0 0 6px rgba(124,106,247,.08), 0 0 22px rgba(124,106,247,.38);
-  color:#d7d0ff;
-}
-.year-journal-badge svg{width:30px;height:30px;display:block}
-.year-journal-hero-title{
-  font-size:1.12rem;font-weight:700;letter-spacing:-.02em;
-  color:var(--text);margin:0 0 8px;line-height:1.25;
-}
-.year-journal-lead{
-  font-size:.82rem;color:var(--text2);line-height:1.5;
-  margin:0 auto 12px;max-width:36em;
-}
-.year-journal-pills{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;margin:0 0 12px;
-}
-.year-journal-pill{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:5px;min-height:62px;padding:8px 6px 7px;
-  border-radius:12px;
-  background:rgba(15,15,19,.38);
-  border:1px solid rgba(124,106,247,.22);
-  color:var(--text);font-size:.68rem;font-weight:600;line-height:1.25;
-}
-.year-journal-pill svg{
-  width:16px;height:16px;flex-shrink:0;color:#b7adff;
-}
-.year-journal-account{
-  margin:0;padding-top:11px;
-  border-top:1px solid rgba(124,106,247,.18);
-  color:var(--text);font-size:.8rem;font-weight:600;line-height:1.45;
-}
-.year-journal-auth .auth-tabs{margin-bottom:16px}
-.year-journal-auth .form-group{margin-bottom:12px}
-@media(min-width:769px){
-  .year-journal-close{display:flex}
-  .modal-overlay.year-journal-auth-mode .modal{max-width:520px}
-}
-@media(max-width:768px){
-  .year-journal-hero{margin:0 0 12px;padding:12px 11px 11px;border-radius:14px}
-  .year-journal-badge{width:42px;height:42px;margin-bottom:8px;border-radius:13px;box-shadow:0 0 0 4px rgba(124,106,247,.08), 0 0 16px rgba(124,106,247,.32)}
-  .year-journal-badge svg{width:24px;height:24px}
-  .year-journal-hero-title{display:none}
-  .year-journal-lead{font-size:.76rem;line-height:1.42;margin-bottom:9px}
-  .year-journal-pills{gap:6px;margin-bottom:9px}
-  .year-journal-pill{min-height:54px;padding:6px 4px 6px;font-size:.62rem;border-radius:10px;gap:4px}
-  .year-journal-account{font-size:.75rem;padding-top:8px}
+@media(max-width:540px){
+  .modal-overlay.year-journal-auth-mode .modal-body{
+    padding:20px 20px calc(28px + var(--keyboard-safe-bottom));
+  }
+  .year-journal-auth .onb-emoji{font-size:2.6rem}
+  .year-journal-auth .onb-title{font-size:1.25rem}
+  .year-journal-auth .onb-hero{margin-bottom:16px}
+  .year-journal-auth .onb-steps{margin-bottom:12px;gap:8px}
+  .year-journal-account{font-size:.78rem;margin-bottom:12px}
   .year-journal-auth .auth-tabs{margin-bottom:12px}
   .year-journal-auth .form-group{margin-bottom:10px}
   .year-journal-auth .auth-forgot{margin-bottom:10px}
@@ -1389,10 +1361,15 @@ const EN={
   "Годовой дневник": "Year Journal",
   "Итоги и планы": "Review & plans",
   "Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.": "Review the past year's key moments and life areas, plan the next year, and keep every annual review saved privately in one place.",
+  "Вспомните ключевые моменты прошедшего года, наметьте план на следующий и храните все итоги в одном месте.": "Review the past year, plan the next one, and keep every annual review saved privately in one place.",
   "Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.": "Sign in or create an account to create Year Journals.",
   "Ключевые моменты": "Key moments",
+  "Зафиксируйте главные события, уроки и итоги прошедшего года": "Capture highlights, lessons, and turning points from the past year",
   "Сферы жизни": "Life areas",
+  "Оцените баланс сфер и сравните текущий год со следующим": "Rate your life areas and compare this year with next year",
   "План на следующий год": "Next-year plan",
+  "План и привычки": "Next-year plan & habits",
+  "Привычки на новый год сразу добавятся в ваш трекер": "Habits you pick for the new year sync straight to your calendar",
   "📅 На сегодня": "📅 Today",
   "Мои привычки": "My habits",
   "+ Добавить привычку": "+ Add habit",
@@ -2168,32 +2145,53 @@ function openYearJournalEntry(){
   if(currentUser){location.href='/year';return;}
   openAuthModal('login',{yearJournal:true,redirectTo:'/year'});
 }
-function yearJournalPillIcon(kind){
-  if(kind==='moments')return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l1.35 3.28 3.55.3-2.7 2.32.82 3.46L8 9.4l-3.02 1.76.82-3.46-2.7-2.32 3.55-.3L8 1.8z"/></svg>';
-  if(kind==='areas')return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.4"/><path d="M8 2.6v10.8M2.6 8h10.8M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>';
-  return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="3.2" width="11.2" height="10.2" rx="1.6"/><path d="M2.4 6.3h11.2M5.4 2.2v2.2M10.6 2.2v2.2M6.1 9.4l1.4 1.4 2.6-2.8"/></svg>';
+function yearJournalTitleHTML(){
+  if(lang==='ru')return `<span>${t("Годовой дневник")}</span>`;
+  return `Your <span>${t("Годовой дневник")}</span>`;
 }
 function yearJournalHeroHTML(){
-  return `<div class="year-journal-hero">
-      <button type="button" class="year-journal-close" id="yearJournalCloseBtn" aria-label="${t("Закрыть")}">✕</button>
-      <div class="year-journal-badge" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none">
-          <rect x="11" y="8" width="22" height="30" rx="3.2" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M16 15.5h12M16 20.5h12M16 25.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="33.5" cy="33.5" r="8.2" fill="#1a1730" stroke="currentColor" stroke-width="1.7"/>
-          <circle cx="33.5" cy="33.5" r="2.1" fill="currentColor"/>
-          <path d="M33.5 26.4v14.2M26.4 33.5h14.2M28.5 28.5l10 10M38.5 28.5l-10 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
+  const areasTitle=lang==='ru'?'Сферы жизни':'Wheel of Life';
+  return `<div class="onb-hero">
+      <span class="onb-emoji">📖</span>
+      <div class="onb-title">${yearJournalTitleHTML()}</div>
+      <p class="onb-subtitle">${t("Вспомните ключевые моменты прошедшего года, наметьте план на следующий и храните все итоги в одном месте.")}</p>
+    </div>
+    <div class="onb-steps">
+      <div class="onb-step">
+        <div class="onb-step-num">1</div>
+        <div class="onb-step-text">
+          <div class="onb-step-title">${t("Ключевые моменты")}</div>
+          <div class="onb-step-desc">${t("Зафиксируйте главные события, уроки и итоги прошедшего года")}</div>
+        </div>
       </div>
-      <div class="year-journal-hero-title">${t("Годовой дневник")}</div>
-      <p class="year-journal-lead">${t("Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.")}</p>
-      <div class="year-journal-pills">
-        <div class="year-journal-pill">${yearJournalPillIcon('moments')}<span>${t("Ключевые моменты")}</span></div>
-        <div class="year-journal-pill">${yearJournalPillIcon('areas')}<span>${t("Сферы жизни")}</span></div>
-        <div class="year-journal-pill">${yearJournalPillIcon('plan')}<span>${t("План на следующий год")}</span></div>
+      <div class="onb-step">
+        <div class="onb-step-num">2</div>
+        <div class="onb-step-text">
+          <div class="onb-step-title">${areasTitle}</div>
+          <div class="onb-step-desc">${t("Оцените баланс сфер и сравните текущий год со следующим")}</div>
+        </div>
       </div>
-      <p class="year-journal-account">${t("Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.")}</p>
-    </div>`;
+      <div class="onb-step">
+        <div class="onb-step-num">3</div>
+        <div class="onb-step-text">
+          <div class="onb-step-title">${t("План и привычки")}</div>
+          <div class="onb-step-desc">${t("Привычки на новый год сразу добавятся в ваш трекер")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="year-journal-account">${t("Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.")}</p>`;
+}
+function attachYearJournalClose(){
+  const modal=document.getElementById('modalBox');
+  modal.querySelector('#yearJournalCloseBtn')?.remove();
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='onb-close';
+  btn.id='yearJournalCloseBtn';
+  btn.setAttribute('aria-label',t("Закрыть"));
+  btn.textContent='✕';
+  btn.addEventListener('click',closeModal);
+  modal.appendChild(btn);
 }
 function openAuthModal(initialMode='login',options={}){
   const yearJournal=!!options.yearJournal;
@@ -2253,10 +2251,10 @@ function openAuthModal(initialMode='login',options={}){
     </div>`;
 
   const title = yearJournal ? t("📖 Годовой дневник") : (initialMode==='login' ? t("Войти") : t("Регистрация"));
-  openModal(html, {formMode: true, title});
   const overlay=document.getElementById('modalOverlay');
   overlay.classList.toggle('year-journal-auth-mode', yearJournal);
-  document.getElementById('yearJournalCloseBtn')?.addEventListener('click',closeModal);
+  openModal(html, yearJournal?{}:{formMode: true, title});
+  if(yearJournal)attachYearJournalClose();
 
   let mode=initialMode;
 
@@ -3407,7 +3405,7 @@ function openModal(html,options={}){
   function setH(){
     if(useFormMode){modal.style.maxHeight='';}
     else if(isMobile()){const vh=window.visualViewport?window.visualViewport.height:window.innerHeight;modal.style.maxHeight=Math.round(vh*0.92)+'px';}
-    else{modal.style.maxHeight='90vh';}
+    else{modal.style.maxHeight=overlay.classList.contains('year-journal-auth-mode')?'calc(100vh - 32px)':'90vh';}
   }
   setH();
   if(window.visualViewport){window.visualViewport.addEventListener('resize',setH);window._modalVPListener=setH;}
@@ -3427,6 +3425,7 @@ function closeModal(){
   overlay.classList.remove('open');
   overlay.classList.remove('form-mode');
   overlay.classList.remove('year-journal-auth-mode');
+  document.getElementById('yearJournalCloseBtn')?.remove();
   document.getElementById('modalFormHeader').style.display='none';
   document.getElementById('modalBox').style.maxHeight='';
   if(window.visualViewport&&window._modalVPListener){window.visualViewport.removeEventListener('resize',window._modalVPListener);window._modalVPListener=null;}
