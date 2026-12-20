@@ -449,8 +449,8 @@
   function currentWheelSeries() {
     if (sectionId === 'plans') {
       return [
-        { ratingFor: areaRating, fill: 'rgba(139,147,167,.16)', stroke: '#8b93a7' },
-        { ratingFor: planRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' },
+        { ratingFor: areaRating, fill: 'rgba(124,106,247,.18)', stroke: '#7c6af7' },
+        { ratingFor: planRating, fill: 'rgba(52,211,153,.22)', stroke: '#34d399' },
       ];
     }
     return [{ ratingFor: areaRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' }];
@@ -569,7 +569,7 @@
 
   function groupLabel(part) {
     if (part === 1) return tf('Итоги {pastYear} года', { pastYear: reviewYear });
-    return tf('Планы на {nextYear} год', { nextYear: reviewYear + 1 });
+    return '✨ ' + tf('Планы на {nextYear} год', { nextYear: reviewYear + 1 });
   }
 
   function sectionNavTitle(section) {
@@ -588,7 +588,7 @@
         );
       }).join('');
       return (
-        '<div class="year-nav-part">' +
+        '<div class="year-nav-part' + (part === 2 ? ' plan' : '') + '">' +
           '<div class="year-nav-kicker">' + esc(groupLabel(part)) + '</div>' +
           items +
         '</div>'
@@ -672,6 +672,7 @@
   }
 
   function renderList() {
+    root.classList.remove('year-planning');
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
     document.title = pageTitle();
     const cards = savedYears.map((item) => {
@@ -692,8 +693,7 @@
       '<div class="year-scroll year-list-scroll" id="yearScroll">' +
         '<div class="year-panel">' +
           '<div class="year-list-head">' +
-            '<h1 class="year-title">' + esc(t('Все годы')) + '</h1>' +
-            '<button type="button" class="year-btn-primary" id="yearAddYear">' + esc(t('Добавить год')) + '</button>' +
+            '<button type="button" class="year-btn-primary" id="yearAddYear">' + esc(t('Добавить годовой дневник')) + '</button>' +
           '</div>' +
           '<div class="year-list">' + cards + '</div>' +
         '</div>' +
@@ -710,6 +710,7 @@
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
     document.title = pageTitle();
     const section = SECTIONS.find((s) => s.id === sectionId) || SECTIONS[0];
+    root.classList.toggle('year-planning', section.part === 2);
     const idx = sectionIndex();
     const last = idx === SECTIONS.length - 1;
     const sectionTitle = t(section.title);
@@ -950,7 +951,8 @@
       btn.addEventListener('click', () => {
         const month = Number(btn.getAttribute('data-toggle-month'));
         openMonths[month] = !openMonths[month];
-        renderApp();
+        const row = btn.closest('.month-row');
+        if (row) row.classList.toggle('open', !!openMonths[month]);
       });
     });
     function addMomentRow(month) {
@@ -1061,6 +1063,7 @@
   }
 
   function renderLoading() {
+    root.classList.remove('year-planning');
     root.innerHTML = '<div class="year-loading">' + esc(t('Загрузка...')) + '</div>';
   }
 
@@ -1071,6 +1074,7 @@
   }
 
   function renderAuth() {
+    root.classList.remove('year-planning');
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
     document.title = pageTitle();
     const forgot = showForgot;

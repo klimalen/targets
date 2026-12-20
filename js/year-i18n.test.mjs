@@ -42,7 +42,7 @@ test('translator returns English for known keys', () => {
   assert.equal(i18n.t('К списку'), 'View list');
   assert.equal(i18n.t('Остаться здесь'), 'Stay here');
   assert.equal(i18n.t('← К списку'), '← Back to list');
-  assert.equal(i18n.t('Добавить год'), 'Add a year');
+  assert.equal(i18n.t('Добавить годовой дневник'), 'Add year journal');
 });
 
 test('removed step subtitles are gone from the dictionary', () => {
@@ -106,5 +106,5 @@ test('translator keeps Russian keys in Russian', () => {
   assert.equal(i18n.tf('Итоги {pastYear} → {nextYear} сохранены', { pastYear: 2026, nextYear: 2027 }), 'Итоги 2026 → 2027 сохранены');
   assert.equal(i18n.t('К списку'), 'К списку');
   assert.equal(i18n.t('← К списку'), '← К списку');
-  assert.equal(i18n.t('Добавить год'), 'Добавить год');
+  assert.equal(i18n.t('Добавить годовой дневник'), 'Добавить годовой дневник');
 });
