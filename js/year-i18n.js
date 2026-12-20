@@ -56,7 +56,7 @@
     'Самое яркое воспоминание': 'Most vivid memory',
     'Момент, который хочется сохранить': 'A moment worth keeping',
     'Что было трудно и чему это научило': 'What was hard, and what it taught me',
-    'Честный взгляд без самокритики ради самокритики': 'An honest look, without harshness',
+    'Главные сложности и выводы из них': 'The hard moments and the lessons from them',
     'Что я хочу оставить позади': 'What I want to leave behind',
     'Привычки, истории или груз, который больше не нужен': 'Habits, stories, or weight that can stay in the past',
     'Одна ясная формулировка, к которой можно возвращаться': 'One clear line you can return to',
