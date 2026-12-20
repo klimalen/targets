@@ -20,11 +20,11 @@
   const SAVE_MS = 700;
 
   const SECTIONS = [
-    { id: 'highlights', part: 1, title: 'Лента событий', lead: 'Отметьте месяцы, которые хочется помнить. Пустые месяцы можно спокойно пропустить.' },
+    { id: 'highlights', part: 1, title: 'Календарь событий', lead: 'Отметьте месяцы, которые хочется помнить. Пустые месяцы можно спокойно пропустить.' },
     { id: 'areas', part: 1, title: 'Сферы жизни', lead: 'Коротко о каждой сфере. Оценка от 1 до 5 по желанию.' },
     { id: 'takeaways', part: 1, title: 'Главные выводы', lead: 'Четыре вопроса, без спешки.' },
-    { id: 'goal', part: 2, title: 'Главная цель', lead: 'Один фокус на следующий год.' },
-    { id: 'plans', part: 2, title: 'Планы по сферам', lead: 'Опирайтесь на то, что вы уже написали о прошедшем годе.' },
+    { id: 'goal', part: 2, title: 'Основной фокус на год', navTitle: 'Фокус на год', lead: 'Один фокус на следующий год.' },
+    { id: 'plans', part: 2, title: 'Сферы жизни', lead: 'Опирайтесь на то, что вы уже написали о прошедшем годе.' },
     { id: 'habits', part: 2, title: 'Привычки года', lead: 'Три-пять конкретных привычек. Позже их можно связать с календарём.' },
     { id: 'wish', part: 2, title: 'Тайное желание', lead: 'Одно смелое желание, только для вас.' },
   ];
@@ -282,7 +282,7 @@
       );
     }).join('') + '</div>' +
       '<article class="notes-card">' +
-        '<h3>' + esc(t('Что-то еще')) + '</h3>' +
+        '<h3>' + esc(t('Другие события')) + '</h3>' +
         '<textarea class="year-textarea" data-highlight-notes maxlength="4000" placeholder="' + esc(t('Мысли, события или заметки без привязки к конкретному месяцу...')) + '">' + esc(review.highlightNotes) + '</textarea>' +
       '</article>';
   }
@@ -350,21 +350,12 @@
   }
 
   function renderPlans() {
-    return Model.AREA_IDS.map((id) => {
-      const past = review.areas[id];
-      const pastText = (past.note || '').trim();
-      return (
-        '<article class="plan-card">' +
-          '<div class="plan-head"><h3>' + esc(t(AREA_LABELS[id])) + '</h3></div>' +
-          '<details class="past-peek"' + (pastText || past.rating ? ' open' : '') + '>' +
-            '<summary>' + esc(t('В прошлом году')) + '</summary>' +
-            '<p>' + esc(pastText || t('Пока пусто')) + '</p>' +
-            (past.rating ? '<div class="past-rating">' + esc(t('Оценка')) + ' ' + past.rating + '/5</div>' : '') +
-          '</details>' +
-          '<textarea class="year-textarea" data-plan="' + id + '" maxlength="2000" placeholder="' + esc(t('Что я сделаю в этой сфере')) + '">' + esc(review.plans[id]) + '</textarea>' +
-        '</article>'
-      );
-    }).join('');
+    return Model.AREA_IDS.map((id) => (
+      '<article class="plan-card">' +
+        '<div class="plan-head"><h3>' + esc(t(AREA_LABELS[id])) + '</h3></div>' +
+        '<textarea class="year-textarea" data-plan="' + id + '" maxlength="2000" placeholder="' + esc(t('Что я сделаю в этой сфере')) + '">' + esc(review.plans[id]) + '</textarea>' +
+      '</article>'
+    )).join('');
   }
 
   function renderHabits() {
@@ -408,6 +399,15 @@
     return Math.max(0, SECTIONS.findIndex((s) => s.id === sectionId));
   }
 
+  function groupLabel(part) {
+    if (part === 1) return tf('Итоги {pastYear} года', { pastYear: reviewYear });
+    return tf('Планы на {nextYear} год', { nextYear: reviewYear + 1 });
+  }
+
+  function sectionNavTitle(section) {
+    return t(section.navTitle || section.title);
+  }
+
   function renderNav() {
     const parts = [1, 2].map((part) => {
       const items = SECTIONS.filter((s) => s.part === part).map((s, idx) => {
@@ -421,7 +421,7 @@
       }).join('');
       return (
         '<div class="year-nav-part">' +
-          '<div class="year-nav-kicker">' + esc(t(part === 1 ? 'Часть 1' : 'Часть 2')) + ' · ' + esc(t(part === 1 ? 'Год назад' : 'Год вперёд')) + '</div>' +
+          '<div class="year-nav-kicker">' + esc(groupLabel(part)) + '</div>' +
           items +
         '</div>'
       );
@@ -432,7 +432,7 @@
   function renderPills() {
     return '<div class="year-pills" aria-label="' + esc(t('Разделы')) + '">' +
       SECTIONS.map((s) => (
-        '<button type="button" class="year-pill' + (s.id === sectionId ? ' active' : '') + '" data-section="' + s.id + '">' + esc(t(s.title)) + '</button>'
+        '<button type="button" class="year-pill' + (s.id === sectionId ? ' active' : '') + '" data-section="' + s.id + '">' + esc(sectionNavTitle(s)) + '</button>'
       )).join('') +
     '</div>';
   }
@@ -465,7 +465,7 @@
     document.title = t('Итоги года и план');
     const section = SECTIONS.find((s) => s.id === sectionId) || SECTIONS[0];
     const idx = sectionIndex();
-    const goalTitle = section.id === 'goal' ? tf('Главная цель на {year}', { year: reviewYear + 1 }) : t(section.title);
+    const sectionTitle = t(section.title);
     root.innerHTML =
       renderHeader() +
       renderPills() +
@@ -474,8 +474,8 @@
         '<div class="year-main">' +
           '<div class="year-scroll" id="yearScroll">' +
             '<div class="year-panel">' +
-              '<div class="year-kicker">' + esc(t(section.part === 1 ? 'Год назад' : 'Год вперёд')) + '</div>' +
-              '<h1 class="year-title">' + esc(goalTitle) + '</h1>' +
+              '<div class="year-kicker">' + esc(groupLabel(section.part)) + '</div>' +
+              '<h1 class="year-title">' + esc(sectionTitle) + '</h1>' +
               '<p class="year-lead">' + esc(t(section.lead)) + '</p>' +
               renderSectionBody(section.id) +
             '</div>' +
