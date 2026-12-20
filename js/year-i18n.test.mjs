@@ -21,7 +21,7 @@ test('translator returns English for known keys', () => {
   assert.equal(i18n.t('Итоги года и планы'), 'Year Review & Plans');
   assert.equal(i18n.t('Годовой дневник'), 'Year Journal');
   assert.equal(i18n.t('‹ Назад'), '‹ Back');
-  assert.equal(i18n.t('Войдите, чтобы сохранять годовой дневник на всех устройствах.'), 'Sign in to save your Year Journal across devices.');
+  assert.equal(i18n.t('Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.'), 'Sign in or create an account to create Year Journals.');
   assert.equal(i18n.t('Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.'), 'Review the past year\'s key moments and life areas, plan the next year, and keep every annual review saved privately in one place.');
   assert.equal(i18n.tf('Итоги {pastYear} года', { pastYear: 2026 }), '2026 Review');
   assert.equal(i18n.tf('Планы на {nextYear} год', { nextYear: 2027 }), 'Plans for 2027');

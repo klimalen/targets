@@ -111,7 +111,7 @@
     'Войдите, чтобы сохранить итоги года': 'Sign in to keep your year review',
     'Записи хранятся в вашем аккаунте Mark the Day и доступны только вам.': 'Your notes stay in your Mark the Day account and are visible only to you.',
     'Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.': 'Review the past year\'s key moments and life areas, plan the next year, and keep every annual review saved privately in one place.',
-    'Войдите, чтобы сохранять годовой дневник на всех устройствах.': 'Sign in to save your Year Journal across devices.',
+    'Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.': 'Sign in or create an account to create Year Journals.',
     'Язык': 'Language',
     'Выберите год': 'Choose a year',
     'Разделы': 'Sections',
