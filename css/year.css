@@ -26,45 +26,46 @@ body{
 
 .year-header{
   flex-shrink:0;
-  min-height:48px;
-  display:flex;align-items:center;justify-content:flex-start;gap:10px;
-  padding:calc(8px + var(--safe-top)) 18px 8px;
+  height:54px;
+  display:flex;align-items:center;
+  padding:var(--safe-top) 18px 0;
   background:var(--bg2);border-bottom:1px solid var(--border);
   position:sticky;top:0;z-index:40;
+  box-sizing:content-box;
 }
-.year-brand{
-  display:flex;align-items:center;gap:8px;
-  color:var(--text);text-decoration:none;font-weight:700;font-size:1.02rem;
-  min-width:0;flex:0 1 auto;
+.year-back{
+  display:flex;align-items:center;gap:5px;
+  background:none;border:none;color:var(--accent);
+  font-size:.9rem;font-weight:600;cursor:pointer;
+  padding:4px 0;margin-right:12px;font-family:inherit;
+  text-decoration:none;flex-shrink:0;
 }
-.year-brand span{color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.year-back:hover{opacity:.85}
+.year-header-title{
+  font-size:1rem;font-weight:700;flex:1;min-width:0;
+  color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 
 .year-switcher{
-  display:flex;align-items:center;justify-content:center;
-  padding:12px 18px 8px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:14px 16px 12px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
   flex-shrink:0;
   min-width:0;
 }
-.year-switcher-main{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
-.year-back-btn{
-  height:32px;padding:0 10px;border-radius:10px;
-  border:1px solid var(--border);background:var(--bg3);color:var(--text2);
-  font-family:inherit;font-size:.75rem;font-weight:600;cursor:pointer;
-  white-space:nowrap;flex-shrink:0;
-}
-.year-back-btn:hover{border-color:var(--accent);color:var(--accent)}
-.year-switcher-main button{
-  width:36px;height:36px;border-radius:10px;
+.year-switcher button{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
   border:1px solid var(--border);background:var(--bg3);color:var(--text);
-  font-size:1.1rem;cursor:pointer;font-family:inherit;
+  font-size:1.15rem;cursor:pointer;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--tr);
 }
-.year-switcher-main button:hover{border-color:var(--accent);color:var(--accent)}
-.year-switcher-main button:disabled{opacity:.35;cursor:default}
+.year-switcher button:hover{background:var(--bg4);border-color:var(--accent);color:var(--accent)}
+.year-switcher button:disabled{opacity:.35;cursor:default}
 .year-switch-label{
-  min-width:0;text-align:center;
-  font-size:1.05rem;font-weight:700;letter-spacing:.01em;
+  flex:1;min-width:0;text-align:center;
+  font-size:1.05rem;font-weight:700;letter-spacing:.01em;color:var(--text);
 }
-.year-switch-label small{display:block;margin-top:2px;font-size:.68rem;font-weight:500;color:var(--text3);letter-spacing:.06em;text-transform:uppercase}
 
 .year-shell{display:flex;flex:1;min-height:0;overflow:hidden}
 .year-nav{
@@ -405,25 +406,17 @@ body{
   .year-title{font-size:1.32rem;margin-bottom:18px}
   .year-title.has-lead{margin-bottom:8px}
   .month-name{min-width:0;flex:1}
-  .year-switcher{padding:10px 16px 6px}
+  .year-switcher{padding:12px 16px 10px}
   .year-list-head{flex-direction:column}
   .year-list-head .year-btn-primary{width:100%}
 }
 @media(max-width:520px){
   .year-header{
-    padding:calc(var(--safe-top) + 8px) 12px 8px;
-    gap:8px;
-    flex-wrap:nowrap;
-    min-height:0;
+    padding:var(--safe-top) 16px 0;
   }
-  .year-brand{min-width:0;flex:0 1 auto}
-  .year-brand span{max-width:none}
-  .year-switcher{padding:8px 12px 4px}
-  .year-switcher-main{justify-content:center;gap:6px}
-  .year-switcher-main button{width:36px;height:36px}
-  .year-switch-label{font-size:.95rem}
-  .year-switch-label small{display:none}
-  .year-back-btn{height:32px;padding:0 8px;font-size:.72rem}
+  .year-switcher{padding:12px 16px 10px}
+  .year-switcher button{width:36px;height:36px}
+  .year-switch-label{font-size:1rem}
   .year-pills{padding:6px 12px 6px}
   .year-scroll{padding:12px 12px calc(18px + var(--keyboard-safe-bottom))}
   .year-footer{padding:10px 12px calc(10px + var(--keyboard-safe-bottom))}

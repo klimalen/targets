@@ -409,6 +409,9 @@ html.ios-shell .sidebar-appstore{display:none!important}
 
 /* AUTH MODAL */
 .auth-modal-wrap{max-width:380px;margin:0 auto}
+.year-journal-intro{margin:0 0 16px}
+.year-journal-intro p{font-size:.84rem;color:var(--text2);line-height:1.55;margin:0 0 8px}
+.year-journal-intro .year-journal-account{color:var(--text);font-weight:500;margin-bottom:0}
 .auth-tabs{display:flex;gap:0;margin-bottom:22px;border-bottom:1px solid var(--border)}
 .auth-tab{flex:1;padding:10px;text-align:center;font-size:.88rem;font-weight:600;cursor:pointer;border:none;background:none;color:var(--text3);transition:all var(--tr);border-bottom:2px solid transparent;margin-bottom:-1px}
 .auth-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
@@ -840,7 +843,7 @@ html.ios-shell .sidebar-appstore{display:none!important}
   .hdr-btn{padding:5px 9px;font-size:.73rem}
   .reset-pw-card{padding:22px 16px}
 }
-@media(min-width:769px){.stats-link-btn{display:none}}
+@media(min-width:769px){.stats-link-btn{display:none}.stats-link-btn.year-journal-link{display:flex}}
 @media(max-width:480px){
   .cal-day{min-height:46px;padding:4px}
   .day-habit-badge{width:18px;height:18px;font-size:.63rem}
@@ -963,6 +966,7 @@ html.ios-shell .sidebar-appstore{display:none!important}
     <div class="sb-title" data-i18n="Быстрая статистика">Quick stats</div>
     <div class="qs-list" id="qsList"></div>
     <button class="stats-link-btn" id="mobileStatsBtn" data-i18n="📊 Подробная статистика →">📊 Full statistics →</button>
+    <button class="stats-link-btn year-journal-link" id="yearJournalBtn" data-i18n="📖 Годовой дневник →">📖 Year Journal →</button>
   </div>
   <div class="sb-section" id="todayPlanSection" style="display:none">
     <div class="sb-title" data-i18n="📅 На сегодня">📅 Today</div>
@@ -1271,6 +1275,11 @@ const EN={
   "Все": "All",
   "Быстрая статистика": "Quick stats",
   "📊 Подробная статистика →": "📊 Full statistics →",
+  "📖 Годовой дневник →": "📖 Year Journal →",
+  "📖 Годовой дневник": "📖 Year Journal",
+  "Годовой дневник": "Year Journal",
+  "Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.": "Review the past year's key moments and life areas, plan the next year, and keep every annual review saved privately in one place.",
+  "Войдите, чтобы сохранять годовой дневник на всех устройствах.": "Sign in to save your Year Journal across devices.",
   "📅 На сегодня": "📅 Today",
   "Мои привычки": "My habits",
   "+ Добавить привычку": "+ Add habit",
@@ -2041,9 +2050,21 @@ function renderHeaderAuth(){
 /* ============================================================
    AUTH MODAL
 ============================================================ */
-function openAuthModal(initialMode='login'){
+let authRedirectAfter=null;
+function openYearJournalEntry(){
+  if(currentUser){location.href='/year';return;}
+  openAuthModal('login',{yearJournal:true,redirectTo:'/year'});
+}
+function openAuthModal(initialMode='login',options={}){
+  const yearJournal=!!options.yearJournal;
+  authRedirectAfter=options.redirectTo||null;
   const html=`
     <div class="auth-modal-wrap">
+      ${yearJournal?`<div class="modal-title">📖 ${t("Годовой дневник")}</div>
+      <div class="year-journal-intro">
+        <p>${t("Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.")}</p>
+        <p class="year-journal-account">${t("Войдите, чтобы сохранять годовой дневник на всех устройствах.")}</p>
+      </div>`:''}
       <div class="auth-tabs" id="authTabs">
         <button class="auth-tab ${initialMode==='login'?'active':''}" data-mode="login">${t("Войти")}</button>
         <button class="auth-tab ${initialMode==='register'?'active':''}" data-mode="register">${t("Регистрация")}</button>
@@ -2095,7 +2116,7 @@ function openAuthModal(initialMode='login'){
       </div>
     </div>`;
 
-  const title = initialMode==='login' ? t("Войти") : t("Регистрация");
+  const title = yearJournal ? t("📖 Годовой дневник") : (initialMode==='login' ? t("Войти") : t("Регистрация"));
   openModal(html, {formMode: true, title});
 
   let mode=initialMode;
@@ -2114,7 +2135,7 @@ function openAuthModal(initialMode='login'){
     if(pw){pw.placeholder=m==='register'?t("Минимум 6 символов"):t("Ваш пароль");pw.autocomplete=m==='register'?'new-password':'current-password';}
     document.getElementById('authBtnText').textContent=m==='login'?t("Войти"):t("Создать аккаунт");
     const fh=document.getElementById('modalFormTitle');
-    if(fh)fh.textContent=m==='login'?t("Войти"):t("Регистрация");
+    if(fh)fh.textContent=yearJournal?t("📖 Годовой дневник"):(m==='login'?t("Войти"):t("Регистрация"));
     hideAuthError();
   }
 
@@ -2151,12 +2172,20 @@ function openAuthModal(initialMode='login'){
       if(mode==='login'){
         const{error}=await sb.auth.signInWithPassword({email,password});
         if(error)throw error;
+        const redirect=authRedirectAfter;
+        authRedirectAfter=null;
         closeModal();ym(108360901,'reachGoal','user_logged_in');showToast(t("Добро пожаловать! 👋"),'success');
+        if(redirect){location.href=redirect;return;}
       }else{
         const{data,error}=await sb.auth.signUp({email,password});
         if(error)throw error;
+        const redirect=data.session?authRedirectAfter:null;
+        authRedirectAfter=null;
         closeModal();
-        if(data.session){ym(108360901,'reachGoal','user_registered');showToast(t("Аккаунт создан! Добро пожаловать 🎉"),'success');}
+        if(data.session){
+          ym(108360901,'reachGoal','user_registered');showToast(t("Аккаунт создан! Добро пожаловать 🎉"),'success');
+          if(redirect){location.href=redirect;return;}
+        }
         else showToast(t("Проверьте почту для подтверждения аккаунта"),'info');
       }
     }catch(e){console.error('[habits] auth error',e);ym(108360901,'reachGoal','auth_error',{mode:mode,error:(e.message||'').slice(0,50)});showAuthError(authErrorText(e));}
@@ -3253,6 +3282,7 @@ function openModal(html,options={}){
 
 function closeModal(){
   _pendingDayKey=null;
+  authRedirectAfter=null;
   if(window.HabitsPush&&HabitsPush.closePage)HabitsPush.closePage();
   const overlay=document.getElementById('modalOverlay');
   overlay.classList.remove('open');
@@ -3365,6 +3395,7 @@ document.getElementById('addHabitBtn').addEventListener('click',()=>openHabitMod
 document.getElementById('welcome-banner').addEventListener('click',()=>openHabitModal());
 document.getElementById('wbAddBtn').addEventListener('click',e=>{e.stopPropagation();openHabitModal();});
 document.getElementById('mobileStatsBtn').addEventListener('click',openStatsScreen);
+document.getElementById('yearJournalBtn').addEventListener('click',openYearJournalEntry);
 document.getElementById('statsBackBtn').addEventListener('click',closeStatsScreen);
 document.getElementById('fbBackBtn').addEventListener('click',closeFeedbackScreen);
 document.getElementById('fbSubmitBtn').addEventListener('click',submitFeedback);
