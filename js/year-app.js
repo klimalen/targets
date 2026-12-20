@@ -435,7 +435,7 @@
       '<header class="year-header">' +
         '<a class="year-brand" href="/">🌿 <span>Mark the Day</span></a>' +
         '<div class="year-header-tools">' +
-          '<div class="year-save" id="yearSave">' + esc(saveLabel(saveState)) + '</div>' +
+          '<div class="year-save' + (saveState === 'saved' ? '' : ' ' + saveState) + '" id="yearSave">' + esc(saveLabel(saveState)) + '</div>' +
           '<button type="button" class="year-text-btn" data-set-lang="' + (i18n.lang === 'ru' ? 'en' : 'ru') + '">' + (i18n.lang === 'ru' ? 'EN' : 'RU') + '</button>' +
           (preview ? '' : '<button type="button" class="year-text-btn" id="yearSignOut">' + esc(t('Выйти')) + '</button>') +
         '</div>' +
