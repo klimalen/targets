@@ -429,7 +429,6 @@
         '<div>' + cards + '</div>' +
         '<aside class="wheel-card">' +
           '<h3>' + esc(t('Колесо баланса')) + '</h3>' +
-          '<p>' + esc(t('Оценённые сферы подсвечены. Остальные остаются тихими.')) + '</p>' +
           wheelSvg([{ ratingFor: areaRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' }]) +
           '<div class="wheel-legend">' + legend + '</div>' +
         '</aside>' +
@@ -584,7 +583,7 @@
         '<div class="year-switcher-main">' +
           '<button type="button" id="yearPrev" ' + (reviewYear <= min ? 'disabled' : '') + ' aria-label="' + esc(t('Назад')) + '">‹</button>' +
           '<div class="year-switch-label">' + reviewYear + ' → ' + (reviewYear + 1) +
-            '<small>' + esc(t('Итоги года и план')) + '</small>' +
+            '<small>' + esc(t('Итоги года и планы')) + '</small>' +
           '</div>' +
           '<button type="button" id="yearNext" ' + (reviewYear >= max ? 'disabled' : '') + ' aria-label="' + esc(t('Далее')) + '">›</button>' +
         '</div>' +
@@ -630,7 +629,7 @@
 
   function renderList() {
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
-    document.title = t('Итоги года и план');
+    document.title = t('Итоги года и планы');
     const cards = savedYears.map((item) => {
       const updated = formatUpdated(item.updatedAt || (item.data && item.data.completedAt));
       const badge = item.data && item.data.completedAt ? t('Сохранено') : t('Черновик');
@@ -665,7 +664,7 @@
       return;
     }
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
-    document.title = t('Итоги года и план');
+    document.title = t('Итоги года и планы');
     const section = SECTIONS.find((s) => s.id === sectionId) || SECTIONS[0];
     const idx = sectionIndex();
     const last = idx === SECTIONS.length - 1;
@@ -948,7 +947,7 @@
 
   function renderAuth() {
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
-    document.title = t('Итоги года и план');
+    document.title = t('Итоги года и планы');
     const forgot = showForgot;
     root.innerHTML =
       '<header class="year-header">' +

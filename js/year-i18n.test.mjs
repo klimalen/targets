@@ -18,6 +18,7 @@ test('Russian keys used as copy have no em dash', () => {
 test('translator returns English for known keys', () => {
   const i18n = YearReviewI18n.createI18n('en');
   assert.equal(i18n.t('Итоги года'), 'Year Review');
+  assert.equal(i18n.t('Итоги года и планы'), 'Year Review & Plans');
   assert.equal(i18n.tf('Итоги {pastYear} года', { pastYear: 2026 }), '2026 Review');
   assert.equal(i18n.tf('Планы на {nextYear} год', { nextYear: 2027 }), 'Plans for 2027');
   assert.equal(i18n.monthName(0), 'January');
@@ -53,6 +54,8 @@ test('removed step subtitles are gone from the dictionary', () => {
     '{n} событий',
     '{n} разделов',
     'К списку годов',
+    'Итоги года и план',
+    'Оценённые сферы подсвечены. Остальные остаются тихими.',
   ].forEach((key) => {
     assert.equal(Object.prototype.hasOwnProperty.call(YearReviewI18n.EN, key), false, key);
   });
@@ -61,6 +64,7 @@ test('removed step subtitles are gone from the dictionary', () => {
 test('translator keeps Russian keys in Russian', () => {
   const i18n = YearReviewI18n.createI18n('ru');
   assert.equal(i18n.t('Итоги года'), 'Итоги года');
+  assert.equal(i18n.t('Итоги года и планы'), 'Итоги года и планы');
   assert.equal(i18n.monthName(0), 'Январь');
   assert.equal(i18n.tf('Итоги {pastYear} года', { pastYear: 2026 }), 'Итоги 2026 года');
   assert.equal(i18n.tf('Планы на {nextYear} год', { nextYear: 2027 }), 'Планы на 2027 год');

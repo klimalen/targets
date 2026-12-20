@@ -234,8 +234,7 @@ body{
   padding:16px 12px 14px;text-align:center;
   min-width:0;max-width:100%;
 }
-.wheel-card h3{font-size:.78rem;font-weight:650;margin-bottom:4px}
-.wheel-card p{font-size:.7rem;color:var(--text3);line-height:1.45;margin-bottom:8px}
+.wheel-card h3{font-size:.78rem;font-weight:650;margin-bottom:8px}
 .wheel-figure{
   position:relative;
   width:min(100%, 280px);

@@ -16,7 +16,7 @@
 
   const EN = {
     'Итоги года': 'Year Review',
-    'Итоги года и план': 'Year Review and Plan',
+    'Итоги года и планы': 'Year Review & Plans',
     'Спокойный взгляд назад и ясный план вперёд.': 'A calm look back, and a clear plan ahead.',
     'Итоги {pastYear} года': '{pastYear} Review',
     'Планы на {nextYear} год': 'Plans for {nextYear}',
@@ -45,7 +45,6 @@
     'Оценка': 'Rating',
     'Без оценки': 'No rating',
     'Колесо баланса': 'Balance wheel',
-    'Оценённые сферы подсвечены. Остальные остаются тихими.': 'Rated areas light up. The rest stay quiet.',
     'Чем я горжусь': 'What I am proud of',
     'Самые важные победы этого года': 'The wins that mattered most',
     'Самое яркое воспоминание': 'Most vivid memory',
