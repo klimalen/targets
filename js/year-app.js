@@ -7,6 +7,7 @@
 
   const Model = window.YearReviewModel;
   const I18nFactory = window.YearReviewI18n;
+  const HabitSync = window.YearReviewHabits;
   if (!Model || !I18nFactory) return;
 
   const i18n = I18nFactory.createI18n();
@@ -234,10 +235,43 @@
     }
   }
 
+  async function loadExistingCalendarHabits() {
+    const local = HabitSync ? HabitSync.readLocalState() : { habits: [] };
+    const existing = Array.isArray(local.habits) ? local.habits.slice() : [];
+    if (preview || !currentUser || !sb) return existing;
+    const { data, error } = await sb
+      .from('habits')
+      .select('name,is_archived,sort_order')
+      .eq('user_id', currentUser.id);
+    if (error) throw error;
+    return existing.concat(data || []);
+  }
+
+  async function syncYearHabitsOnSave() {
+    if (!HabitSync) return;
+    const localState = HabitSync.readLocalState();
+    const existing = await loadExistingCalendarHabits();
+    const names = HabitSync.namesToCreate(review, existing);
+    if (!names.length) return;
+    const created = names.map((name, idx) => HabitSync.buildLocalHabit(name, { now: Date.now() + idx }));
+    if (!preview && currentUser && sb) {
+      const start = HabitSync.nextSortOrder(existing.filter((habit) => habit && habit.sort_order != null));
+      const rows = created.map((habit, idx) => HabitSync.buildBackendRow(habit, currentUser.id, start + idx));
+      const { error } = await sb.from('habits').insert(rows);
+      if (error) throw error;
+    }
+    HabitSync.writeLocalState(HabitSync.mergeLocalHabits(localState, created));
+  }
+
   async function completeAndSave() {
     review = Model.completeReview(review);
     writeDraft(reviewYear, review);
     await flushSave();
+    try {
+      await syncYearHabitsOnSave();
+    } catch (e) {
+      console.error('[year] habit sync', e);
+    }
     await refreshSavedYears();
     showSuccess = true;
     renderApp();
@@ -401,10 +435,35 @@
           '<button type="button" class="rating-dot' + (rating === n ? ' on' : '') + '" ' + rateAttr + '="' + areaId + '" data-rating="' + n + '">' + n + '</button>'
         )).join('') +
       '</div>' +
-      (rating
-        ? '<button type="button" class="rating-clear" ' + clearAttr + '="' + areaId + '">' + esc(t('Без оценки')) + '</button>'
-        : '') +
+      '<button type="button" class="rating-clear' + (rating ? '' : ' is-empty') + '" ' + clearAttr + '="' + areaId + '"' + (rating ? '' : ' tabindex="-1" aria-hidden="true"') + '>' + esc(t('Без оценки')) + '</button>' +
     '</div>';
+  }
+
+  function areaLegendHtml() {
+    return Model.AREA_IDS.map((id) => {
+      const rating = review.areas[id].rating;
+      return '<span class="' + (rating ? 'on' : '') + '">' + esc(t(AREA_LABELS[id])) + (rating ? ' · ' + rating : '') + '</span>';
+    }).join('');
+  }
+
+  function currentWheelSeries() {
+    if (sectionId === 'plans') {
+      return [
+        { ratingFor: areaRating, fill: 'rgba(139,147,167,.16)', stroke: '#8b93a7' },
+        { ratingFor: planRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' },
+      ];
+    }
+    return [{ ratingFor: areaRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' }];
+  }
+
+  function renderWheelCard(extraHtml) {
+    return (
+      '<aside class="wheel-card">' +
+        '<h3>' + esc(t('Колесо баланса')) + '</h3>' +
+        wheelSvg(currentWheelSeries()) +
+        (extraHtml || '') +
+      '</aside>'
+    );
   }
 
   function renderAreas() {
@@ -420,18 +479,10 @@
         '</article>'
       );
     }).join('');
-    const legend = Model.AREA_IDS.map((id) => {
-      const rating = review.areas[id].rating;
-      return '<span class="' + (rating ? 'on' : '') + '">' + esc(t(AREA_LABELS[id])) + (rating ? ' · ' + rating : '') + '</span>';
-    }).join('');
     return (
       '<div class="areas-layout">' +
         '<div>' + cards + '</div>' +
-        '<aside class="wheel-card">' +
-          '<h3>' + esc(t('Колесо баланса')) + '</h3>' +
-          wheelSvg([{ ratingFor: areaRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' }]) +
-          '<div class="wheel-legend">' + legend + '</div>' +
-        '</aside>' +
+        renderWheelCard('<div class="wheel-legend">' + areaLegendHtml() + '</div>') +
       '</div>'
     );
   }
@@ -467,17 +518,12 @@
     return (
       '<div class="areas-layout">' +
         '<div>' + cards + '</div>' +
-        '<aside class="wheel-card">' +
-          '<h3>' + esc(t('Колесо баланса')) + '</h3>' +
-          wheelSvg([
-            { ratingFor: areaRating, fill: 'rgba(139,147,167,.16)', stroke: '#8b93a7' },
-            { ratingFor: planRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' },
-          ]) +
+        renderWheelCard(
           '<div class="wheel-years">' +
             '<span class="wheel-year past"><i></i>' + esc(String(reviewYear)) + '</span>' +
             '<span class="wheel-year next"><i></i>' + esc(String(reviewYear + 1)) + '</span>' +
-          '</div>' +
-        '</aside>' +
+          '</div>'
+        ) +
       '</div>'
     );
   }
@@ -559,14 +605,18 @@
     '</div>';
   }
 
+  function canReturnToYearList() {
+    return view === 'editor' && savedYears.length > 0;
+  }
+
   function renderTopBar(options) {
-    const showSave = !options || options.showSave !== false;
+    const showBack = !!(options && options.showBack);
     return (
       '<header class="year-header">' +
-        '<a class="year-brand" href="/">🌿 <span>Mark the Day</span></a>' +
-        (showSave
-          ? '<div class="year-header-tools"><div class="year-save' + (saveState === 'saved' ? '' : ' ' + saveState) + '" id="yearSave">' + esc(saveLabel(saveState)) + '</div></div>'
+        (showBack
+          ? '<button type="button" class="year-back-btn" id="yearAllYears" aria-label="' + esc(t('← К списку')) + '">' + esc(t('← К списку')) + '</button>'
           : '') +
+        '<a class="year-brand" href="/">🌿 <span>Mark the Day</span></a>' +
       '</header>'
     );
   }
@@ -577,7 +627,6 @@
     const max = years[years.length - 1];
     return (
       '<div class="year-switcher">' +
-        '<button type="button" class="year-back-btn" id="yearAllYears">' + esc(t('← К списку')) + '</button>' +
         '<div class="year-switcher-main">' +
           '<button type="button" id="yearPrev" ' + (reviewYear <= min ? 'disabled' : '') + ' aria-label="' + esc(t('Назад')) + '">‹</button>' +
           '<div class="year-switch-label">' + reviewYear + ' → ' + (reviewYear + 1) +
@@ -642,7 +691,7 @@
       );
     }).join('');
     root.innerHTML =
-      renderTopBar({ showSave: false }) +
+      renderTopBar() +
       '<div class="year-scroll year-list-scroll" id="yearScroll">' +
         '<div class="year-panel">' +
           '<div class="year-list-head">' +
@@ -668,7 +717,7 @@
     const last = idx === SECTIONS.length - 1;
     const sectionTitle = t(section.title);
     root.innerHTML =
-      renderTopBar() +
+      renderTopBar({ showBack: canReturnToYearList() }) +
       '<div class="year-shell">' +
         renderNav() +
         '<div class="year-main">' +
@@ -732,6 +781,126 @@
     showSuccess = false;
     showYearPicker = false;
     renderList();
+  }
+
+  function ratingOf(kind, id) {
+    return kind === 'plan' ? planRating(id) : (review.areas[id] && review.areas[id].rating);
+  }
+
+  function setRating(kind, id, rating) {
+    if (kind === 'plan') {
+      if (!review.planRatings) review.planRatings = {};
+      review.planRatings[id] = rating;
+      return;
+    }
+    review.areas[id].rating = rating;
+  }
+
+  function refreshWheelCard() {
+    const card = root.querySelector('.wheel-card');
+    if (!card) return;
+    const figure = card.querySelector('.wheel-figure');
+    if (figure) {
+      const holder = document.createElement('div');
+      holder.innerHTML = wheelSvg(currentWheelSeries());
+      if (holder.firstElementChild) figure.replaceWith(holder.firstElementChild);
+    }
+    const legend = card.querySelector('.wheel-legend');
+    if (legend) legend.innerHTML = areaLegendHtml();
+  }
+
+  function refreshRatingWrap(kind, id) {
+    const rateAttr = kind === 'plan' ? 'data-rate-plan' : 'data-rate-area';
+    const clearAttr = kind === 'plan' ? 'data-clear-plan' : 'data-clear-area';
+    const ratedBtn = root.querySelector('[' + rateAttr + '="' + id + '"]');
+    const wrap = ratedBtn && ratedBtn.closest('.rating-wrap');
+    if (!wrap) return;
+    const rating = ratingOf(kind, id);
+    wrap.querySelectorAll('.rating-dot').forEach((btn) => {
+      btn.classList.toggle('on', Number(btn.getAttribute('data-rating')) === rating);
+    });
+    const clearBtn = wrap.querySelector('.rating-clear');
+    if (!clearBtn) return;
+    clearBtn.classList.toggle('is-empty', !rating);
+    if (rating) {
+      clearBtn.removeAttribute('tabindex');
+      clearBtn.removeAttribute('aria-hidden');
+    } else {
+      clearBtn.setAttribute('tabindex', '-1');
+      clearBtn.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function keepScroll(scroller, scrollTop, pageY) {
+    if (scroller) scroller.scrollTop = scrollTop;
+    if (window.scrollY !== pageY) window.scrollTo(0, pageY);
+    requestAnimationFrame(() => {
+      if (scroller) scroller.scrollTop = scrollTop;
+      if (window.scrollY !== pageY) window.scrollTo(0, pageY);
+    });
+  }
+
+  function currentScroll() {
+    const scroller = document.getElementById('yearScroll');
+    return {
+      scroller: scroller,
+      scrollTop: scroller ? scroller.scrollTop : 0,
+      pageY: window.scrollY,
+    };
+  }
+
+  function applyRating(kind, id, rating, held) {
+    const pos = held || currentScroll();
+    setRating(kind, id, ratingOf(kind, id) === rating ? null : rating);
+    scheduleSave();
+    refreshRatingWrap(kind, id);
+    refreshWheelCard();
+    keepScroll(pos.scroller, pos.scrollTop, pos.pageY);
+  }
+
+  function bindClearRating(btn, kind) {
+    if (!btn) return;
+    let held = null;
+    btn.addEventListener('pointerdown', () => { held = currentScroll(); });
+    btn.addEventListener('mousedown', (e) => e.preventDefault());
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('is-empty')) return;
+      const pos = held || currentScroll();
+      held = null;
+      const id = btn.getAttribute(kind === 'plan' ? 'data-clear-plan' : 'data-clear-area');
+      setRating(kind, id, null);
+      scheduleSave();
+      refreshRatingWrap(kind, id);
+      refreshWheelCard();
+      keepScroll(pos.scroller, pos.scrollTop, pos.pageY);
+    });
+  }
+
+  function bindRatingControls() {
+    root.querySelectorAll('[data-rate-area]').forEach((btn) => {
+      let held = null;
+      btn.addEventListener('pointerdown', () => { held = currentScroll(); });
+      btn.addEventListener('mousedown', (e) => e.preventDefault());
+      btn.addEventListener('click', () => {
+        applyRating('area', btn.getAttribute('data-rate-area'), Number(btn.getAttribute('data-rating')), held);
+        held = null;
+      });
+    });
+    root.querySelectorAll('[data-clear-area]').forEach((btn) => {
+      bindClearRating(btn, 'area');
+    });
+    root.querySelectorAll('[data-rate-plan]').forEach((btn) => {
+      let held = null;
+      btn.addEventListener('pointerdown', () => { held = currentScroll(); });
+      btn.addEventListener('mousedown', (e) => e.preventDefault());
+      btn.addEventListener('click', () => {
+        applyRating('plan', btn.getAttribute('data-rate-plan'), Number(btn.getAttribute('data-rating')), held);
+        held = null;
+      });
+    });
+    root.querySelectorAll('[data-clear-plan]').forEach((btn) => {
+      bindClearRating(btn, 'plan');
+    });
   }
 
   function bindApp() {
@@ -838,40 +1007,7 @@
         scheduleSave();
       });
     });
-    root.querySelectorAll('[data-rate-area]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-rate-area');
-        const rating = Number(btn.getAttribute('data-rating'));
-        review.areas[id].rating = review.areas[id].rating === rating ? null : rating;
-        scheduleSave();
-        renderApp();
-      });
-    });
-    root.querySelectorAll('[data-clear-area]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        review.areas[btn.getAttribute('data-clear-area')].rating = null;
-        scheduleSave();
-        renderApp();
-      });
-    });
-    root.querySelectorAll('[data-rate-plan]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-rate-plan');
-        const rating = Number(btn.getAttribute('data-rating'));
-        if (!review.planRatings) review.planRatings = {};
-        review.planRatings[id] = review.planRatings[id] === rating ? null : rating;
-        scheduleSave();
-        renderApp();
-      });
-    });
-    root.querySelectorAll('[data-clear-plan]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!review.planRatings) review.planRatings = {};
-        review.planRatings[btn.getAttribute('data-clear-plan')] = null;
-        scheduleSave();
-        renderApp();
-      });
-    });
+    bindRatingControls();
     root.querySelectorAll('[data-takeaway]').forEach((el) => {
       el.addEventListener('input', () => {
         review.takeaways[el.getAttribute('data-takeaway')] = el.value;
