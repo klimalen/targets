@@ -98,3 +98,50 @@ test('default review year is the current calendar year', () => {
   assert.equal(YearReviewModel.clampYear(1999), null);
   assert.ok(YearReviewModel.yearChoices(new Date('2026-06-01')).includes(2025));
 });
+
+test('legacy reviews without completedAt stay readable', () => {
+  const review = YearReviewModel.normalizeReview({ wish: 'A quiet summer' });
+  assert.equal(review.completedAt, null);
+  assert.equal(review.wish, 'A quiet summer');
+});
+
+test('completeReview stores an ISO timestamp and keeps notes', () => {
+  const review = YearReviewModel.completeReview({ mainGoal: 'Stay close to family' }, new Date('2026-12-20T15:00:00.000Z'));
+  assert.equal(review.completedAt, '2026-12-20T15:00:00.000Z');
+  assert.equal(review.mainGoal, 'Stay close to family');
+  assert.equal(YearReviewModel.isListedReview(review), true);
+});
+
+test('empty reviews are not listed, content or completedAt are', () => {
+  assert.equal(YearReviewModel.reviewHasContent(YearReviewModel.emptyReview()), false);
+  assert.equal(YearReviewModel.isListedReview(YearReviewModel.emptyReview()), false);
+  assert.equal(YearReviewModel.reviewHasContent(YearReviewModel.normalizeReview({
+    highlights: { 1: ['Wedding'] },
+  })), true);
+  assert.equal(YearReviewModel.isListedReview({ completedAt: '2026-12-20T15:00:00.000Z' }), true);
+});
+
+test('landing view opens the editor only when nothing is saved', () => {
+  assert.equal(YearReviewModel.landingView(0), 'editor');
+  assert.equal(YearReviewModel.landingView(1), 'list');
+  assert.equal(YearReviewModel.landingView(3), 'list');
+});
+
+test('year list keeps saved reviews newest first', () => {
+  const list = YearReviewModel.buildYearList([
+    { review_year: 2026, data: { mainGoal: 'Family first' }, updated_at: '2026-12-01T10:00:00.000Z' },
+    { review_year: 2028, data: { wish: 'See the ocean' }, updated_at: '2028-01-02T10:00:00.000Z' },
+    { review_year: 2027, data: {}, updated_at: '2027-01-02T10:00:00.000Z' },
+  ], [
+    { year: 2025, data: { highlights: { 3: ['Move'] } } },
+  ]);
+  assert.deepEqual(list.map((item) => item.year), [2028, 2026, 2025]);
+  assert.equal(list[1].data.mainGoal, 'Family first');
+});
+
+test('next uncreated year prefers the current year, then a free later year', () => {
+  const now = new Date('2026-12-20T12:00:00Z');
+  assert.equal(YearReviewModel.nextUncreatedYear([], now), 2026);
+  assert.equal(YearReviewModel.nextUncreatedYear([2026], now), 2027);
+  assert.equal(YearReviewModel.nextUncreatedYear([2026, 2027], now), 2025);
+});

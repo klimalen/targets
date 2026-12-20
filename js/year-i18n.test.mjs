@@ -32,6 +32,12 @@ test('translator returns English for known keys', () => {
   assert.equal(i18n.t('Мысли, события или заметки без привязки к конкретному месяцу...'), 'Memories, notes, or moments not tied to a specific month...');
   assert.equal(i18n.t('Главные сложности и выводы из них'), 'The hard moments and the lessons from them');
   assert.equal(i18n.t('Без оценки'), 'No rating');
+  assert.equal(i18n.t('Сохранить'), 'Save');
+  assert.equal(i18n.tf('Итоги {pastYear} → {nextYear} сохранены', { pastYear: 2026, nextYear: 2027 }), '2026 → 2027 review saved');
+  assert.equal(i18n.t('К списку годов'), 'View all years');
+  assert.equal(i18n.t('Остаться здесь'), 'Stay here');
+  assert.equal(i18n.t('← Все годы'), '← All years');
+  assert.equal(i18n.t('Добавить год'), 'Add a year');
 });
 
 test('removed step subtitles are gone from the dictionary', () => {
@@ -61,4 +67,9 @@ test('translator keeps Russian keys in Russian', () => {
   assert.equal(i18n.t('Тайное желание'), 'Тайное желание');
   assert.equal(i18n.t('Главные сложности и выводы из них'), 'Главные сложности и выводы из них');
   assert.equal(i18n.t('Без оценки'), 'Без оценки');
+  assert.equal(i18n.t('Сохранить'), 'Сохранить');
+  assert.equal(i18n.tf('Итоги {pastYear} → {nextYear} сохранены', { pastYear: 2026, nextYear: 2027 }), 'Итоги 2026 → 2027 сохранены');
+  assert.equal(i18n.t('К списку годов'), 'К списку годов');
+  assert.equal(i18n.t('← Все годы'), '← Все годы');
+  assert.equal(i18n.t('Добавить год'), 'Добавить год');
 });
