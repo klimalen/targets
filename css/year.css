@@ -26,20 +26,19 @@ body{
 
 .year-header{
   flex-shrink:0;
-  min-height:54px;
+  min-height:48px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:var(--safe-top) 18px 0;
+  padding:calc(8px + var(--safe-top)) 18px 8px;
   background:var(--bg2);border-bottom:1px solid var(--border);
   position:sticky;top:0;z-index:40;
-  box-sizing:content-box;
 }
 .year-brand{
   display:flex;align-items:center;gap:8px;
   color:var(--text);text-decoration:none;font-weight:700;font-size:1.02rem;
-  min-width:0;
+  min-width:0;flex:1 1 auto;
 }
 .year-brand span{color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.year-header-tools{display:flex;align-items:center;gap:8px;flex-shrink:1;min-width:0}
+.year-header-tools{display:flex;align-items:center;justify-content:flex-end;flex:0 1 auto;min-width:0}
 .year-save{
   display:flex;align-items:center;gap:6px;
   padding:4px 9px;border-radius:20px;
@@ -51,14 +50,6 @@ body{
 .year-save.saving{background:rgba(124,106,247,.1);border-color:rgba(124,106,247,.25);color:var(--accent)}
 .year-save.local{background:rgba(247,201,79,.1);border-color:rgba(247,201,79,.25);color:var(--yellow)}
 .year-save.error{background:rgba(247,95,107,.1);border-color:rgba(247,95,107,.25);color:var(--red)}
-.year-icon-btn,.year-text-btn{
-  height:32px;border-radius:8px;border:1px solid var(--border);
-  background:var(--bg3);color:var(--text2);
-  font-family:inherit;cursor:pointer;transition:all var(--tr);
-}
-.year-icon-btn{width:32px;display:flex;align-items:center;justify-content:center;font-size:.95rem}
-.year-text-btn{padding:0 11px;font-size:.78rem;font-weight:500}
-.year-icon-btn:hover,.year-text-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--glow)}
 
 .year-switcher{
   display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;
@@ -432,21 +423,17 @@ body{
   .year-header{
     padding:calc(var(--safe-top) + 8px) 12px 8px;
     gap:8px;
-    flex-wrap:wrap;
+    flex-wrap:nowrap;
     min-height:0;
   }
-  .year-brand{min-width:0;flex:1 0 100%}
+  .year-brand{min-width:0;flex:1 1 auto}
   .year-brand span{max-width:none}
-  .year-header-tools{flex:1 0 100%;justify-content:flex-end;flex-wrap:wrap}
+  .year-header-tools{flex:0 1 auto;justify-content:flex-end;min-width:0}
   .year-save{
-    order:-1;
-    margin-right:auto;
     font-size:.68rem;
     padding:4px 8px;
-    max-width:none;
+    max-width:100%;
   }
-  .year-text-btn{padding:0 8px;height:36px}
-  .year-icon-btn{width:36px;height:36px}
   .year-switcher{grid-template-columns:auto minmax(0,1fr);gap:8px;padding:8px 12px 4px}
   .year-switcher-main{justify-content:flex-end;gap:6px}
   .year-switcher-main button{width:36px;height:36px}

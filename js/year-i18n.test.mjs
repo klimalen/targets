@@ -61,6 +61,27 @@ test('removed step subtitles are gone from the dictionary', () => {
   });
 });
 
+test('detectLang reads Mark the Day habitcal_lang', () => {
+  const store = {};
+  const previous = globalThis.localStorage;
+  globalThis.localStorage = {
+    getItem(key) { return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null; },
+    setItem(key, value) { store[key] = String(value); },
+  };
+  try {
+    store.habitcal_lang = 'ru';
+    assert.equal(YearReviewI18n.detectLang(), 'ru');
+    store.habitcal_lang = 'en';
+    assert.equal(YearReviewI18n.detectLang(), 'en');
+    assert.equal(YearReviewI18n.createI18n().lang, 'en');
+    store.habitcal_lang = 'ru';
+    assert.equal(YearReviewI18n.createI18n().lang, 'ru');
+  } finally {
+    if (previous === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = previous;
+  }
+});
+
 test('translator keeps Russian keys in Russian', () => {
   const i18n = YearReviewI18n.createI18n('ru');
   assert.equal(i18n.t('Итоги года'), 'Итоги года');

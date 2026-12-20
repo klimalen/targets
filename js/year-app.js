@@ -564,11 +564,9 @@
     return (
       '<header class="year-header">' +
         '<a class="year-brand" href="/">🌿 <span>Mark the Day</span></a>' +
-        '<div class="year-header-tools">' +
-          (showSave ? '<div class="year-save' + (saveState === 'saved' ? '' : ' ' + saveState) + '" id="yearSave">' + esc(saveLabel(saveState)) + '</div>' : '') +
-          '<button type="button" class="year-text-btn" data-set-lang="' + (i18n.lang === 'ru' ? 'en' : 'ru') + '">' + (i18n.lang === 'ru' ? 'EN' : 'RU') + '</button>' +
-          (preview ? '' : '<button type="button" class="year-text-btn" id="yearSignOut">' + esc(t('Выйти')) + '</button>') +
-        '</div>' +
+        (showSave
+          ? '<div class="year-header-tools"><div class="year-save' + (saveState === 'saved' ? '' : ' ' + saveState) + '" id="yearSave">' + esc(saveLabel(saveState)) + '</div></div>'
+          : '') +
       '</header>'
     );
   }
@@ -777,16 +775,6 @@
     });
     document.getElementById('yearPrev')?.addEventListener('click', () => changeYear(reviewYear - 1));
     document.getElementById('yearNext')?.addEventListener('click', () => changeYear(reviewYear + 1));
-    document.getElementById('yearSignOut')?.addEventListener('click', async () => {
-      await flushSave();
-      if (sb) await sb.auth.signOut();
-    });
-    root.querySelectorAll('[data-set-lang]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        i18n.setLang(btn.getAttribute('data-set-lang'));
-        location.reload();
-      });
-    });
 
     root.querySelectorAll('[data-toggle-month]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -952,9 +940,6 @@
     root.innerHTML =
       '<header class="year-header">' +
         '<a class="year-brand" href="/">🌿 <span>Mark the Day</span></a>' +
-        '<div class="year-header-tools">' +
-          '<button type="button" class="year-text-btn" data-set-lang="' + (i18n.lang === 'ru' ? 'en' : 'ru') + '">' + (i18n.lang === 'ru' ? 'EN' : 'RU') + '</button>' +
-        '</div>' +
       '</header>' +
       '<div class="year-auth">' +
         '<div class="year-auth-card">' +
