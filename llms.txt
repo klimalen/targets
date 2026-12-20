@@ -1,19 +1,31 @@
 # Mark the Day Habit Tracker
 
-> Mark the Day Habit Tracker is a simple free habit calendar for iPhone and the web. Mark the days you kept a habit, set weekly or monthly goals, and see streaks, stats, a heatmap, and levels.
+> Mark the Day Habit Tracker is a free habit calendar and Year Journal for iPhone and the web. Mark the days you kept a habit, set weekly or monthly goals, see streaks, stats, a heatmap, and levels, and run a free year in review with next-year planning.
 
 Base URL: https://your-habits-calendar.vercel.app/
 
 The product name in user-facing text is always **Mark the Day Habit Tracker**. The web app is a static PWA; the iOS app is on the App Store. Guests keep data on device; signed-in users sync via Supabase. The UI supports English and Russian (browser or saved language preference).
 
+## Year Journal
+
+Year Journal is a free 7-step year in review and next-year planning journal. It is available on the web and iPhone with no paywall or subscription. Sign in to keep each annual review private.
+
+- Events Calendar for key moments
+- Wheel of Life radar chart comparing this year vs next year across Family and Relationships, Career and Projects, Health and Fitness, Friends and Community, Rest and Hobbies, and Mental Wellbeing
+- Key Takeaways, Main Focus for the year ahead, habits that can become tracked daily habits, and a Secret Wish
+- Search terms: year journal, year in review, wheel of life, annual reflection, new year planning, free habit tracker
+
 ## App
 
-- [Web app](https://your-habits-calendar.vercel.app/): Interactive habit calendar (week / month / year), planning, streaks, stats
+- [Web app](https://your-habits-calendar.vercel.app/): Interactive habit calendar (week / month / year), planning, streaks, stats, Year Journal
+- [Year Journal](https://your-habits-calendar.vercel.app/year): Private signed-in Year Journal app
 - [App Store](https://apps.apple.com/us/app/mark-the-day-habit-tracker/id6843691592): iPhone app with local reminders
 - [About](https://your-habits-calendar.vercel.app/about): Product overview and FAQ
 
 ## Guides
 
+- [Year Journal](https://your-habits-calendar.vercel.app/year-journal): Free year in review, Wheel of Life, and new year planning
+- [Годовой дневник](https://your-habits-calendar.vercel.app/year-journal-ru): Итоги года, Колесо баланса и планы на следующий год
 - [Simple habit tracker app](https://your-habits-calendar.vercel.app/simple-habit-tracker-app): Calendar-first habit tracking without clutter
 - [Habit streak tracker](https://your-habits-calendar.vercel.app/habit-streak-tracker): Current and longest streaks from marked days
 - [Weekly and monthly goals tracker](https://your-habits-calendar.vercel.app/weekly-monthly-goals-tracker): Flexible weekly or monthly habit goals
