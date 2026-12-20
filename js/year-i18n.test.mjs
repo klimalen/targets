@@ -38,9 +38,11 @@ test('translator returns English for known keys', () => {
   assert.equal(i18n.t('Главные сложности и выводы из них'), 'The hard moments and the lessons from them');
   assert.equal(i18n.t('Без оценки'), 'No rating');
   assert.equal(i18n.t('Сохранить'), 'Save');
-  assert.equal(i18n.tf('Итоги {pastYear} → {nextYear} сохранены', { pastYear: 2026, nextYear: 2027 }), '2026 → 2027 review saved');
+  assert.equal(i18n.tf('{year} закрыт. Вперёд в {nextYear}', { year: 2026, nextYear: 2027 }), '2026 is closed. Ready for 2027');
   assert.equal(i18n.t('К списку'), 'View list');
-  assert.equal(i18n.t('Остаться здесь'), 'Stay here');
+  assert.equal(i18n.t('В календарь привычек'), 'Open habit calendar');
+  assert.equal(i18n.syncedHabitsLabel(1), '✨ +1 habit added to your calendar');
+  assert.equal(i18n.syncedHabitsLabel(3), '✨ +3 habits added to your calendar');
   assert.equal(i18n.t('← К списку'), '← Back to list');
   assert.equal(i18n.t('Добавить годовой дневник'), 'Add year journal');
 });
@@ -60,6 +62,9 @@ test('removed step subtitles are gone from the dictionary', () => {
     'К списку годов',
     'Итоги года и план',
     'Оценённые сферы подсвечены. Остальные остаются тихими.',
+    'Итоги {pastYear} → {nextYear} сохранены',
+    'Вы всегда можете вернуться к этому году и дополнить записи.',
+    'Остаться здесь',
   ].forEach((key) => {
     assert.equal(Object.prototype.hasOwnProperty.call(YearReviewI18n.EN, key), false, key);
   });
@@ -103,8 +108,12 @@ test('translator keeps Russian keys in Russian', () => {
   assert.equal(i18n.t('Главные сложности и выводы из них'), 'Главные сложности и выводы из них');
   assert.equal(i18n.t('Без оценки'), 'Без оценки');
   assert.equal(i18n.t('Сохранить'), 'Сохранить');
-  assert.equal(i18n.tf('Итоги {pastYear} → {nextYear} сохранены', { pastYear: 2026, nextYear: 2027 }), 'Итоги 2026 → 2027 сохранены');
+  assert.equal(i18n.tf('{year} закрыт. Вперёд в {nextYear}', { year: 2026, nextYear: 2027 }), '2026 закрыт. Вперёд в 2027');
   assert.equal(i18n.t('К списку'), 'К списку');
+  assert.equal(i18n.syncedHabitsLabel(1), '✨ +1 привычка добавлена в календарь');
+  assert.equal(i18n.syncedHabitsLabel(2), '✨ +2 привычки добавлены в календарь');
+  assert.equal(i18n.syncedHabitsLabel(5), '✨ +5 привычек добавлено в календарь');
+  assert.equal(i18n.syncedHabitsLabel(21), '✨ +21 привычка добавлена в календарь');
   assert.equal(i18n.t('← К списку'), '← К списку');
   assert.equal(i18n.t('Добавить годовой дневник'), 'Добавить годовой дневник');
 });

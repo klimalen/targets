@@ -71,6 +71,7 @@
   let view = 'editor';
   let savedYears = [];
   let showSuccess = false;
+  let syncedHabitCount = 0;
   let showYearPicker = false;
 
   function isLocalPreview() {
@@ -248,11 +249,11 @@
   }
 
   async function syncYearHabitsOnSave() {
-    if (!HabitSync) return;
+    if (!HabitSync) return 0;
     const localState = HabitSync.readLocalState();
     const existing = await loadExistingCalendarHabits();
     const names = HabitSync.namesToCreate(review, existing);
-    if (!names.length) return;
+    if (!names.length) return 0;
     const created = names.map((name, idx) => HabitSync.buildLocalHabit(name, { now: Date.now() + idx }));
     if (!preview && currentUser && sb) {
       const start = HabitSync.nextSortOrder(existing.filter((habit) => habit && habit.sort_order != null));
@@ -261,14 +262,16 @@
       if (error) throw error;
     }
     HabitSync.writeLocalState(HabitSync.mergeLocalHabits(localState, created));
+    return created.length;
   }
 
   async function completeAndSave() {
     review = Model.completeReview(review);
     writeDraft(reviewYear, review);
     await flushSave();
+    syncedHabitCount = 0;
     try {
-      await syncYearHabitsOnSave();
+      syncedHabitCount = await syncYearHabitsOnSave();
     } catch (e) {
       console.error('[year] habit sync', e);
     }
@@ -635,15 +638,41 @@
     );
   }
 
+  function successHeadlineHTML() {
+    const nextYear = String(reviewYear + 1);
+    const text = tf('{year} закрыт. Вперёд в {nextYear}', { year: reviewYear, nextYear: nextYear });
+    return esc(text).replace(esc(nextYear), '<span>' + esc(nextYear) + '</span>');
+  }
+
+  function successBurstHTML() {
+    return '<div class="year-success-burst" aria-hidden="true">' +
+      '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>' +
+    '</div>';
+  }
+
+  function closeSuccessModal() {
+    if (!showSuccess) return;
+    showSuccess = false;
+    renderApp();
+  }
+
   function renderSuccessModal() {
     if (!showSuccess) return '';
+    const habitPill = syncedHabitCount > 0
+      ? '<div class="year-success-habits">' + esc(i18n.syncedHabitsLabel(syncedHabitCount)) + '</div>'
+      : '';
     return (
-      '<div class="year-modal" id="yearSuccessModal" role="dialog" aria-modal="true">' +
-        '<div class="year-modal-card">' +
-          '<h2>' + esc(tf('Итоги {pastYear} → {nextYear} сохранены', { pastYear: reviewYear, nextYear: reviewYear + 1 })) + '</h2>' +
-          '<p>' + esc(t('Вы всегда можете вернуться к этому году и дополнить записи.')) + '</p>' +
+      '<div class="year-modal year-success-modal" id="yearSuccessModal" role="dialog" aria-modal="true">' +
+        '<div class="year-success-card">' +
+          '<button type="button" class="year-success-close" id="successClose" aria-label="' + esc(t('Закрыть')) + '">✕</button>' +
+          successBurstHTML() +
+          '<div class="year-success-emoji" aria-hidden="true">✨</div>' +
+          '<div class="year-success-years">' + reviewYear + ' → ' + (reviewYear + 1) + '</div>' +
+          '<h2>' + successHeadlineHTML() + '</h2>' +
+          '<p>' + esc(t('Главные моменты и планы на следующий год бережно сохранены. Вернитесь сюда через 365 дней, чтобы увидеть, сколько всего сбылось.')) + '</p>' +
+          habitPill +
           '<button type="button" class="year-btn-primary" id="successAllYears">' + esc(t('К списку')) + '</button>' +
-          '<button type="button" class="year-btn-ghost" id="successStay">' + esc(t('Остаться здесь')) + '</button>' +
+          '<button type="button" class="year-btn-ghost" id="successCalendar">' + esc(t('В календарь привычек')) + '</button>' +
         '</div>' +
       '</div>'
     );
@@ -926,9 +955,12 @@
     document.getElementById('successAllYears')?.addEventListener('click', () => {
       openList();
     });
-    document.getElementById('successStay')?.addEventListener('click', () => {
-      showSuccess = false;
-      renderApp();
+    document.getElementById('successCalendar')?.addEventListener('click', () => {
+      location.href = '/';
+    });
+    document.getElementById('successClose')?.addEventListener('click', closeSuccessModal);
+    document.getElementById('yearSuccessModal')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'yearSuccessModal') closeSuccessModal();
     });
     document.getElementById('yearAddYear')?.addEventListener('click', () => {
       showYearPicker = true;
@@ -1236,6 +1268,9 @@
     writeYearToUrl(reviewYear);
     document.documentElement.lang = i18n.lang === 'ru' ? 'ru' : 'en';
     keepFieldsAboveKeyboard();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && showSuccess) closeSuccessModal();
+    });
 
     if (typeof supabase === 'undefined' && !preview) {
       renderCrash();
