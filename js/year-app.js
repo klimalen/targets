@@ -20,12 +20,12 @@
   const SAVE_MS = 700;
 
   const SECTIONS = [
-    { id: 'highlights', part: 1, title: 'Календарь событий', lead: 'Отметьте месяцы, которые хочется помнить. Пустые месяцы можно спокойно пропустить.' },
+    { id: 'highlights', part: 1, title: 'Календарь событий', lead: 'Отметьте события, которые хочется запомнить.' },
     { id: 'areas', part: 1, title: 'Сферы жизни', lead: 'Коротко о каждой сфере. Оценка от 1 до 5 по желанию.' },
-    { id: 'takeaways', part: 1, title: 'Главные выводы', lead: 'Четыре вопроса, без спешки.' },
-    { id: 'goal', part: 2, title: 'Основной фокус на год', navTitle: 'Фокус на год', lead: 'Один фокус на следующий год.' },
-    { id: 'plans', part: 2, title: 'Сферы жизни', lead: 'Опирайтесь на то, что вы уже написали о прошедшем годе.' },
-    { id: 'habits', part: 2, title: 'Привычки года', lead: 'Три-пять конкретных привычек. Позже их можно связать с календарём.' },
+    { id: 'takeaways', part: 1, title: 'Главные выводы' },
+    { id: 'goal', part: 2, title: 'Основной фокус на год', navTitle: 'Фокус на год' },
+    { id: 'plans', part: 2, title: 'Сферы жизни' },
+    { id: 'habits', part: 2, title: 'Привычки года' },
     { id: 'wish', part: 2, title: 'Тайное желание', lead: 'Одно смелое желание, только для вас.' },
   ];
 
@@ -217,7 +217,30 @@
     }
   }
 
-  function wheelSvg() {
+  function wheelPoints(ratingFor, angles, point) {
+    const rated = [];
+    Model.AREA_IDS.forEach((id, i) => {
+      const rating = ratingFor(id);
+      if (!rating) return;
+      const [x, y] = point(angles[i], rating / 5);
+      rated.push({ x: x, y: y, rating: rating });
+    });
+    return rated;
+  }
+
+  function appendWheelSeries(svg, rated, fill, stroke) {
+    if (rated.length >= 3) {
+      svg += '<polygon points="' + rated.map((p) => p.x + ',' + p.y).join(' ') + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6"/>';
+    } else if (rated.length === 2) {
+      svg += '<line x1="' + rated[0].x + '" y1="' + rated[0].y + '" x2="' + rated[1].x + '" y2="' + rated[1].y + '" stroke="' + stroke + '" stroke-width="1.6"/>';
+    }
+    rated.forEach((p) => {
+      svg += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.2" fill="' + stroke + '"/>';
+    });
+    return svg;
+  }
+
+  function wheelSvg(series) {
     const cx = 110;
     const cy = 110;
     const radius = 72;
@@ -235,48 +258,46 @@
       const [x, y] = point(a, 1);
       svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="#2e2e3e" stroke-width="1"/>';
     });
-    const rated = [];
-    Model.AREA_IDS.forEach((id, i) => {
-      const rating = review.areas[id] && review.areas[id].rating;
-      if (!rating) return;
-      const [x, y] = point(angles[i], rating / 5);
-      rated.push({ x: x, y: y, rating: rating });
-    });
-    if (rated.length >= 3) {
-      svg += '<polygon points="' + rated.map((p) => p.x + ',' + p.y).join(' ') + '" fill="rgba(124,106,247,.22)" stroke="#7c6af7" stroke-width="1.6"/>';
-    } else if (rated.length === 2) {
-      svg += '<line x1="' + rated[0].x + '" y1="' + rated[0].y + '" x2="' + rated[1].x + '" y2="' + rated[1].y + '" stroke="#7c6af7" stroke-width="1.6"/>';
-    }
-    rated.forEach((p) => {
-      svg += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.2" fill="#7c6af7"/>';
+    (series || []).forEach((item) => {
+      svg = appendWheelSeries(svg, wheelPoints(item.ratingFor, angles, point), item.fill, item.stroke);
     });
     svg += '</svg>';
     return svg;
   }
 
+  function areaRating(id) {
+    return review.areas[id] && review.areas[id].rating;
+  }
+
+  function planRating(id) {
+    return review.planRatings && review.planRatings[id];
+  }
+
   function renderHighlights() {
     return '<div class="month-list">' + Model.MONTHS.map((month) => {
       const lines = review.highlights[String(month)] || [];
+      const filled = lines.filter((line) => String(line || '').trim());
       const open = !!openMonths[month];
-      const previewText = lines[0] || '';
+      const previewText = filled[0] || '';
       return (
-        '<article class="month-row' + (open ? ' open' : '') + (lines.length ? ' has-lines' : '') + '" data-month="' + month + '">' +
+        '<article class="month-row' + (open ? ' open' : '') + (filled.length ? ' has-lines' : '') + '" data-month="' + month + '">' +
           '<button type="button" class="month-toggle" data-toggle-month="' + month + '">' +
             '<span class="month-name">' + esc(i18n.monthName(month - 1)) + '</span>' +
             '<span class="month-preview">' + esc(previewText) + '</span>' +
-            '<span class="month-count">' + lines.length + '</span>' +
+            '<span class="month-count">' + filled.length + '</span>' +
           '</button>' +
           '<div class="month-body">' +
             '<div class="moment-list">' +
               lines.map((line, idx) => (
                 '<div class="moment-item">' +
-                  '<input data-month-line="' + month + '" data-line-idx="' + idx + '" value="' + esc(line) + '" maxlength="180">' +
+                  '<input data-month-line="' + month + '" data-line-idx="' + idx + '" value="' + esc(line) + '" maxlength="180" placeholder="' + esc(t('Например: 11 янв, свадьба')) + '">' +
                   '<button type="button" class="moment-remove" data-remove-line="' + month + '" data-line-idx="' + idx + '" aria-label="' + esc(t('Удалить')) + '">×</button>' +
                 '</div>'
               )).join('') +
             '</div>' +
-            '<input class="moment-add" data-add-month="' + month + '" maxlength="180" placeholder="' + esc(t('Например: 11 янв, свадьба')) + '">' +
-            '<div class="moment-hint">' + esc(t('Нажмите Enter, чтобы добавить следующее')) + '</div>' +
+            (lines.length < 12
+              ? '<button type="button" class="moment-add-btn" data-add-moment="' + month + '">+ ' + esc(t('Добавить событие')) + '</button>'
+              : '') +
           '</div>' +
         '</article>'
       );
@@ -293,11 +314,18 @@
     el.style.height = Math.max(el.scrollHeight, 120) + 'px';
   }
 
-  function ratingButtons(areaId, rating) {
-    return '<div class="rating-row" role="group" aria-label="' + esc(t('Оценка')) + '">' +
-      [1, 2, 3, 4, 5].map((n) => (
-        '<button type="button" class="rating-dot' + (rating === n ? ' on' : '') + '" data-rate-area="' + areaId + '" data-rating="' + n + '">' + n + '</button>'
-      )).join('') +
+  function ratingButtons(areaId, rating, kind) {
+    const rateAttr = kind === 'plan' ? 'data-rate-plan' : 'data-rate-area';
+    const clearAttr = kind === 'plan' ? 'data-clear-plan' : 'data-clear-area';
+    return '<div class="rating-wrap">' +
+      '<div class="rating-row" role="group" aria-label="' + esc(t('Оценка')) + '">' +
+        [1, 2, 3, 4, 5].map((n) => (
+          '<button type="button" class="rating-dot' + (rating === n ? ' on' : '') + '" ' + rateAttr + '="' + areaId + '" data-rating="' + n + '">' + n + '</button>'
+        )).join('') +
+      '</div>' +
+      (rating
+        ? '<button type="button" class="rating-clear" ' + clearAttr + '="' + areaId + '">' + esc(t('Без оценки')) + '</button>'
+        : '') +
     '</div>';
   }
 
@@ -308,7 +336,7 @@
         '<article class="area-card">' +
           '<div class="area-head">' +
             '<div class="area-name">' + esc(t(AREA_LABELS[id])) + '</div>' +
-            ratingButtons(id, area.rating) +
+            ratingButtons(id, area.rating, 'area') +
           '</div>' +
           '<textarea class="year-textarea" data-area-note="' + id + '" maxlength="2000" placeholder="' + esc(t('Как прошёл год в этой сфере')) + '">' + esc(area.note) + '</textarea>' +
         '</article>'
@@ -324,7 +352,7 @@
         '<aside class="wheel-card">' +
           '<h3>' + esc(t('Колесо баланса')) + '</h3>' +
           '<p>' + esc(t('Оценённые сферы подсвечены. Остальные остаются тихими.')) + '</p>' +
-          wheelSvg() +
+          wheelSvg([{ ratingFor: areaRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' }]) +
           '<div class="wheel-legend">' + legend + '</div>' +
         '</aside>' +
       '</div>'
@@ -350,12 +378,31 @@
   }
 
   function renderPlans() {
-    return Model.AREA_IDS.map((id) => (
+    const cards = Model.AREA_IDS.map((id) => (
       '<article class="plan-card">' +
-        '<div class="plan-head"><h3>' + esc(t(AREA_LABELS[id])) + '</h3></div>' +
+        '<div class="plan-head">' +
+          '<h3>' + esc(t(AREA_LABELS[id])) + '</h3>' +
+          ratingButtons(id, planRating(id), 'plan') +
+        '</div>' +
         '<textarea class="year-textarea" data-plan="' + id + '" maxlength="2000" placeholder="' + esc(t('Что я сделаю в этой сфере')) + '">' + esc(review.plans[id]) + '</textarea>' +
       '</article>'
     )).join('');
+    return (
+      '<div class="areas-layout">' +
+        '<div>' + cards + '</div>' +
+        '<aside class="wheel-card">' +
+          '<h3>' + esc(t('Колесо баланса')) + '</h3>' +
+          wheelSvg([
+            { ratingFor: areaRating, fill: 'rgba(139,147,167,.16)', stroke: '#8b93a7' },
+            { ratingFor: planRating, fill: 'rgba(124,106,247,.22)', stroke: '#7c6af7' },
+          ]) +
+          '<div class="wheel-years">' +
+            '<span class="wheel-year past"><i></i>' + esc(String(reviewYear)) + '</span>' +
+            '<span class="wheel-year next"><i></i>' + esc(String(reviewYear + 1)) + '</span>' +
+          '</div>' +
+        '</aside>' +
+      '</div>'
+    );
   }
 
   function renderHabits() {
@@ -370,9 +417,7 @@
     )).join('');
     return (
       '<div class="habit-card"><div class="habit-list">' + rows + '</div>' +
-        (review.habits.length < Model.MAX_HABITS
-          ? '<button type="button" class="habit-add" id="addHabitSlot">' + esc(t('Добавить привычку')) + '</button>'
-          : '') +
+        '<button type="button" class="habit-add" id="addHabitSlot">' + esc(t('Добавить привычку')) + '</button>' +
       '</div>'
     );
   }
@@ -475,8 +520,8 @@
           '<div class="year-scroll" id="yearScroll">' +
             '<div class="year-panel">' +
               '<div class="year-kicker">' + esc(groupLabel(section.part)) + '</div>' +
-              '<h1 class="year-title">' + esc(sectionTitle) + '</h1>' +
-              '<p class="year-lead">' + esc(t(section.lead)) + '</p>' +
+              '<h1 class="year-title' + (section.lead ? ' has-lead' : '') + '">' + esc(sectionTitle) + '</h1>' +
+              (section.lead ? '<p class="year-lead">' + esc(t(section.lead)) + '</p>' : '') +
               renderSectionBody(section.id) +
             '</div>' +
           '</div>' +
@@ -530,25 +575,23 @@
         const month = Number(btn.getAttribute('data-toggle-month'));
         openMonths[month] = !openMonths[month];
         renderApp();
-        if (openMonths[month]) {
-          const input = root.querySelector('[data-add-month="' + month + '"]');
-          if (input) input.focus();
-        }
       });
     });
-    root.querySelectorAll('[data-add-month]').forEach((input) => {
-      input.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter') return;
-        e.preventDefault();
-        const month = input.getAttribute('data-add-month');
-        const value = input.value.trim();
-        if (!value) return;
-        review.highlights[month] = (review.highlights[month] || []).concat([value]).slice(0, 12);
-        openMonths[month] = true;
-        scheduleSave();
-        renderApp();
-        const next = root.querySelector('[data-add-month="' + month + '"]');
-        if (next) next.focus();
+    function addMomentRow(month) {
+      const key = String(month);
+      const lines = review.highlights[key] || [];
+      if (lines.length >= 12) return;
+      review.highlights[key] = lines.concat(['']);
+      openMonths[month] = true;
+      scheduleSave();
+      renderApp();
+      const inputs = root.querySelectorAll('[data-month-line="' + month + '"]');
+      const next = inputs[inputs.length - 1];
+      if (next) next.focus();
+    }
+    root.querySelectorAll('[data-add-moment]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        addMomentRow(Number(btn.getAttribute('data-add-moment')));
       });
     });
     root.querySelectorAll('[data-month-line]').forEach((input) => {
@@ -557,6 +600,12 @@
         const idx = Number(input.getAttribute('data-line-idx'));
         review.highlights[month][idx] = input.value;
         scheduleSave();
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        if (!input.value.trim()) return;
+        addMomentRow(Number(input.getAttribute('data-month-line')));
       });
     });
     const notes = root.querySelector('[data-highlight-notes]');
@@ -588,6 +637,31 @@
         const id = btn.getAttribute('data-rate-area');
         const rating = Number(btn.getAttribute('data-rating'));
         review.areas[id].rating = review.areas[id].rating === rating ? null : rating;
+        scheduleSave();
+        renderApp();
+      });
+    });
+    root.querySelectorAll('[data-clear-area]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        review.areas[btn.getAttribute('data-clear-area')].rating = null;
+        scheduleSave();
+        renderApp();
+      });
+    });
+    root.querySelectorAll('[data-rate-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-rate-plan');
+        const rating = Number(btn.getAttribute('data-rating'));
+        if (!review.planRatings) review.planRatings = {};
+        review.planRatings[id] = review.planRatings[id] === rating ? null : rating;
+        scheduleSave();
+        renderApp();
+      });
+    });
+    root.querySelectorAll('[data-clear-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!review.planRatings) review.planRatings = {};
+        review.planRatings[btn.getAttribute('data-clear-plan')] = null;
         scheduleSave();
         renderApp();
       });

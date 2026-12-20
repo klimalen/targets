@@ -10,8 +10,7 @@
   const AREA_IDS = ['family', 'career', 'health', 'friends', 'rest', 'mind'];
   const TAKEAWAY_IDS = ['proud', 'memory', 'hard', 'leave'];
   const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-  const MIN_HABITS = 3;
-  const MAX_HABITS = 5;
+  const MIN_HABITS = 1;
   const MIN_YEAR = 2000;
   const MAX_YEAR = 2100;
 
@@ -33,9 +32,11 @@
     MONTHS.forEach((m) => { highlights[String(m)] = []; });
     const areas = {};
     const plans = {};
+    const planRatings = {};
     AREA_IDS.forEach((id) => {
       areas[id] = emptyArea();
       plans[id] = '';
+      planRatings[id] = null;
     });
     const takeaways = {};
     TAKEAWAY_IDS.forEach((id) => { takeaways[id] = ''; });
@@ -46,7 +47,8 @@
       takeaways: takeaways,
       mainGoal: '',
       plans: plans,
-      habits: [emptyHabit(), emptyHabit(), emptyHabit()],
+      planRatings: planRatings,
+      habits: [emptyHabit()],
       wish: '',
     };
   }
@@ -93,10 +95,28 @@
     return out;
   }
 
+  function planText(value) {
+    if (value && typeof value === 'object') return asNote(value.text != null ? value.text : value.note, 2000);
+    return asNote(value, 2000);
+  }
+
   function normalizePlans(raw) {
     const out = {};
     AREA_IDS.forEach((id) => {
-      out[id] = asNote(raw && raw[id], 2000);
+      out[id] = planText(raw && raw[id]);
+    });
+    return out;
+  }
+
+  function normalizePlanRatings(raw, plansRaw) {
+    const out = {};
+    AREA_IDS.forEach((id) => {
+      if (raw && typeof raw === 'object' && Object.prototype.hasOwnProperty.call(raw, id)) {
+        out[id] = asRating(raw[id]);
+        return;
+      }
+      const plan = plansRaw && plansRaw[id];
+      out[id] = asRating(plan && typeof plan === 'object' ? plan.rating : null);
     });
     return out;
   }
@@ -111,7 +131,7 @@
 
   function normalizeHabits(raw) {
     const list = Array.isArray(raw) ? raw : [];
-    const habits = list.slice(0, MAX_HABITS).map((item) => {
+    const habits = list.map((item) => {
       const src = item && typeof item === 'object' ? item : { text: item };
       return {
         id: asText(src.id, 80) || uid(),
@@ -134,6 +154,7 @@
       takeaways: normalizeTakeaways(src.takeaways),
       mainGoal: asNote(src.mainGoal, 2000),
       plans: normalizePlans(src.plans),
+      planRatings: normalizePlanRatings(src.planRatings, src.plans),
       habits: normalizeHabits(src.habits),
       wish: asNote(src.wish, 2000),
     };
@@ -170,9 +191,13 @@
     return AREA_IDS.filter((id) => asRating(review.areas[id] && review.areas[id].rating)).length;
   }
 
+  function planRatedCount(review) {
+    if (!review || !review.planRatings) return 0;
+    return AREA_IDS.filter((id) => asRating(review.planRatings[id])).length;
+  }
+
   function addHabitSlot(review) {
     const next = normalizeReview(review);
-    if (next.habits.length >= MAX_HABITS) return next;
     next.habits.push(emptyHabit());
     return next;
   }
@@ -190,7 +215,6 @@
     TAKEAWAY_IDS: TAKEAWAY_IDS,
     MONTHS: MONTHS,
     MIN_HABITS: MIN_HABITS,
-    MAX_HABITS: MAX_HABITS,
     MIN_YEAR: MIN_YEAR,
     MAX_YEAR: MAX_YEAR,
     emptyReview: emptyReview,
@@ -201,6 +225,7 @@
     yearChoices: yearChoices,
     monthHasLines: monthHasLines,
     ratedCount: ratedCount,
+    planRatedCount: planRatedCount,
     addHabitSlot: addHabitSlot,
     removeHabitSlot: removeHabitSlot,
   };
