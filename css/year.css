@@ -6,6 +6,7 @@
   --bg:#0f0f13;--bg2:#16161d;--bg3:#1e1e28;--bg4:#252532;
   --border:#2e2e3e;--text:#e8e8f0;--text2:#9090a8;--text3:#5a5a72;
   --accent:#7c6af7;--accent2:#5e4fd6;--glow:rgba(124,106,247,.25);
+  --plan:#34d399;--plan2:#10b981;--plan-glow:rgba(52,211,153,.28);
   --green:#3ecf8e;--red:#f75f6b;--yellow:#f7c94f;
   --r:14px;--rs:8px;--shadow:0 4px 24px rgba(0,0,0,.5);--tr:.18s ease;
 }
@@ -90,6 +91,7 @@ body{
 .year-nav-btn span:last-child{min-width:0}
 .year-nav-btn:hover{background:var(--bg3);color:var(--text)}
 .year-nav-btn.active{background:rgba(124,106,247,.14);border-color:rgba(124,106,247,.35);color:var(--text)}
+.year-nav-part.plan .year-nav-kicker{color:var(--plan)}
 .year-nav-num{
   width:22px;height:22px;border-radius:7px;
   display:flex;align-items:center;justify-content:center;
@@ -112,6 +114,26 @@ body{
   font-family:inherit;font-size:.75rem;font-weight:600;cursor:pointer;white-space:nowrap;
 }
 .year-pill.active{border-color:var(--accent);background:rgba(124,106,247,.18);color:#fff}
+#year-app.year-planning{
+  --accent:var(--plan);
+  --accent2:var(--plan2);
+  --glow:var(--plan-glow);
+}
+#year-app.year-planning .year-back,
+#year-app.year-planning .year-switcher button:hover{
+  color:#7c6af7;
+}
+#year-app.year-planning .year-switcher button:hover{
+  border-color:#7c6af7;
+}
+#year-app.year-planning .year-nav-btn.active{
+  background:rgba(52,211,153,.14);
+  border-color:rgba(52,211,153,.4);
+}
+#year-app.year-planning .year-pill.active{
+  background:rgba(52,211,153,.18);
+  border-color:var(--plan);
+}
 
 .year-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;max-width:100%}
 .year-scroll{
@@ -242,8 +264,8 @@ body{
 .wheel-years{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:10px}
 .wheel-year{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:650;color:var(--text2)}
 .wheel-year i{width:10px;height:10px;border-radius:2px;display:inline-block}
-.wheel-year.past i{background:#8b93a7}
-.wheel-year.next i{background:var(--accent)}
+.wheel-year.past i{background:#7c6af7}
+.wheel-year.next i{background:var(--plan)}
 
 .takeaway-card h3,.plan-card h3{font-size:.95rem;margin-bottom:4px}
 .takeaway-card p{font-size:.78rem;color:var(--text2);margin-bottom:10px;line-height:1.45}
@@ -274,6 +296,10 @@ body{
   background:linear-gradient(180deg,rgba(124,106,247,.1),var(--bg2) 42%);
   border-color:rgba(124,106,247,.28);
   padding:22px 18px 18px;
+}
+#year-app.year-planning .wish-card{
+  background:linear-gradient(180deg,rgba(52,211,153,.12),var(--bg2) 42%);
+  border-color:rgba(52,211,153,.32);
 }
 .wish-card .year-textarea{min-height:150px;background:rgba(15,15,19,.35)}
 
@@ -330,10 +356,9 @@ body{
 
 .year-list-scroll{flex:1}
 .year-list-head{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  display:flex;align-items:center;justify-content:flex-start;
   margin-bottom:18px;
 }
-.year-list-head .year-title{margin-bottom:0}
 .year-list-head .year-btn-primary{
   flex-shrink:0;padding:11px 16px;border-radius:var(--rs);
   font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
@@ -371,6 +396,101 @@ body{
   font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
 }
 .year-modal-card .year-btn-ghost{margin-top:8px}
+.year-success-modal{background:rgba(0,0,0,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.year-success-card{
+  position:relative;
+  width:100%;max-width:420px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px 28px 24px;
+  box-shadow:0 24px 64px rgba(0,0,0,.7),0 0 0 1px rgba(52,211,153,.16);
+  text-align:center;
+  overflow:hidden;
+  min-width:0;
+}
+.year-success-close{
+  position:absolute;top:14px;right:14px;
+  width:32px;height:32px;border-radius:8px;
+  border:1px solid var(--border);background:var(--bg3);
+  color:var(--text2);font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:inherit;line-height:1;z-index:2;
+}
+.year-success-close:hover{border-color:var(--plan);color:var(--plan);background:var(--plan-glow)}
+.year-success-emoji{
+  display:block;font-size:2.8rem;line-height:1;margin:4px 0 12px;
+  animation:yearSuccessPop .5s cubic-bezier(.34,1.4,.64,1) both;
+}
+.year-success-years{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(52,211,153,.12);
+  border:1px solid rgba(52,211,153,.28);
+  color:var(--plan);font-size:.78rem;font-weight:700;
+  letter-spacing:.02em;margin-bottom:14px;
+}
+.year-success-card h2{
+  font-size:1.28rem;line-height:1.3;margin:0 0 10px;font-weight:800;color:var(--text);
+}
+.year-success-card h2 span{color:var(--plan)}
+.year-success-card p{
+  font-size:.9rem;color:var(--text2);line-height:1.55;margin:0 0 16px;
+}
+.year-success-habits{
+  display:inline-flex;align-items:center;justify-content:center;
+  max-width:100%;
+  padding:7px 12px;border-radius:999px;
+  background:rgba(52,211,153,.12);
+  border:1px solid rgba(52,211,153,.28);
+  color:#6ee7b7;font-size:.78rem;font-weight:650;
+  margin:0 0 16px;
+}
+.year-success-card .year-btn-primary,
+.year-success-card .year-btn-ghost{
+  width:100%;padding:11px 16px;border-radius:var(--rs);
+  font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
+}
+.year-success-card .year-btn-primary{
+  background:var(--plan);color:#06281c;
+}
+.year-success-card .year-btn-primary:hover{background:var(--plan2);box-shadow:0 0 14px var(--plan-glow)}
+.year-success-card .year-btn-ghost{margin-top:8px}
+.year-success-burst{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.year-success-burst i{
+  position:absolute;top:42px;left:50%;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--plan);
+  opacity:0;
+  animation:yearSuccessSpark .9s ease-out both;
+}
+.year-success-burst i:nth-child(1){--dx:-78px;--dy:-28px;background:#34d399;animation-delay:.02s}
+.year-success-burst i:nth-child(2){--dx:74px;--dy:-24px;background:#a7f3d0;animation-delay:.05s}
+.year-success-burst i:nth-child(3){--dx:-52px;--dy:18px;background:#6ee7b7;animation-delay:.04s}
+.year-success-burst i:nth-child(4){--dx:58px;--dy:22px;background:#34d399;animation-delay:.07s}
+.year-success-burst i:nth-child(5){--dx:-96px;--dy:6px;background:#fde68a;animation-delay:.03s}
+.year-success-burst i:nth-child(6){--dx:92px;--dy:8px;background:#6ee7b7;animation-delay:.06s}
+.year-success-burst i:nth-child(7){--dx:-28px;--dy:-42px;background:#a7f3d0;animation-delay:.01s}
+.year-success-burst i:nth-child(8){--dx:26px;--dy:-46px;background:#34d399;animation-delay:.08s}
+.year-success-burst i:nth-child(9){--dx:-64px;--dy:-8px;width:5px;height:5px;animation-delay:.09s}
+.year-success-burst i:nth-child(10){--dx:66px;--dy:-6px;width:5px;height:5px;background:#fde68a;animation-delay:.1s}
+.year-success-burst i:nth-child(11){--dx:-14px;--dy:34px;width:4px;height:4px;animation-delay:.05s}
+.year-success-burst i:nth-child(12){--dx:16px;--dy:36px;width:4px;height:4px;background:#a7f3d0;animation-delay:.07s}
+@keyframes yearSuccessPop{
+  0%{transform:scale(.5) rotate(-10deg);opacity:0}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+@keyframes yearSuccessSpark{
+  0%{transform:translate(-50%,0) scale(.4);opacity:0}
+  18%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)), var(--dy)) scale(1);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .year-success-emoji{animation:none}
+  .year-success-burst{display:none}
+}
 .year-picker{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
 .year-picker-btn{
   width:100%;padding:11px 12px;border-radius:var(--rs);
@@ -406,16 +526,18 @@ body{
   .year-title{font-size:1.32rem;margin-bottom:18px}
   .year-title.has-lead{margin-bottom:8px}
   .month-name{min-width:0;flex:1}
-  .year-switcher{padding:12px 16px 10px}
-  .year-list-head{flex-direction:column}
+  .year-switcher{padding:8px 16px}
+  .year-switcher button{width:36px;height:32px;border-radius:9px;font-size:1.05rem}
+  .year-switch-label{font-size:1rem}
+  .year-list-head{display:block}
   .year-list-head .year-btn-primary{width:100%}
 }
 @media(max-width:520px){
   .year-header{
     padding:var(--safe-top) 16px 0;
   }
-  .year-switcher{padding:12px 16px 10px}
-  .year-switcher button{width:36px;height:36px}
+  .year-switcher{padding:8px 16px}
+  .year-switcher button{width:36px;height:32px}
   .year-switch-label{font-size:1rem}
   .year-pills{padding:6px 12px 6px}
   .year-scroll{padding:12px 12px calc(18px + var(--keyboard-safe-bottom))}
@@ -432,6 +554,9 @@ body{
   .moment-add-btn,.habit-add{width:100%}
   .year-modal{padding:12px}
   .year-modal-card{padding:18px 14px 14px}
+  .year-success-card{padding:28px 18px 18px}
+  .year-success-emoji{font-size:2.4rem}
+  .year-success-card h2{font-size:1.16rem}
   .habit-remove{width:40px;height:40px}
   .year-list-card{padding:14px 12px}
 }

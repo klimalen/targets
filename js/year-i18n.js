@@ -67,11 +67,14 @@
     'Сохранить': 'Save',
     'Сохранение...': 'Saving...',
     'Сохранено': 'Saved',
-    'Итоги {pastYear} → {nextYear} сохранены': '{pastYear} → {nextYear} review saved',
-    'Вы всегда можете вернуться к этому году и дополнить записи.': 'You can come back to this year and edit your notes anytime.',
+    '{year} закрыт. Вперёд в {nextYear}': '{year} is closed. Ready for {nextYear}',
+    'Главные моменты и планы на следующий год бережно сохранены. Вернитесь сюда через 365 дней, чтобы увидеть, сколько всего сбылось.': 'Your favorite moments and plans for next year are safely kept here. Come back in 365 days to see how much came true.',
+    '✨ +{n} привычка добавлена в календарь': '✨ +{n} habit added to your calendar',
+    '✨ +{n} привычки добавлены в календарь': '✨ +{n} habits added to your calendar',
+    '✨ +{n} привычек добавлено в календарь': '✨ +{n} habits added to your calendar',
     'К списку': 'View list',
-    'Остаться здесь': 'Stay here',
-    'Все годы': 'All years',
+    'В календарь привычек': 'Open habit calendar',
+    'Закрыть': 'Close',
     '← К списку': '← Back to list',
     'Семья': 'Family',
     'Карьера': 'Career',
@@ -79,7 +82,7 @@
     'Друзья': 'Friends',
     'Отдых': 'Rest',
     'Ум': 'Mind',
-    'Добавить год': 'Add a year',
+    'Добавить годовой дневник': 'Add year journal',
     'Обновлено {date}': 'Updated {date}',
     'Черновик': 'Draft',
     'Черновик на устройстве': 'Draft on this device',
@@ -162,6 +165,20 @@
       return (lang === 'ru' ? MONTHS_SHORT_RU : MONTHS_SHORT_EN)[index];
     }
 
+    function syncedHabitsLabel(count) {
+      const n = Number(count) || 0;
+      if (n <= 0) return '';
+      if (lang !== 'ru') {
+        return tf(n === 1 ? '✨ +{n} привычка добавлена в календарь' : '✨ +{n} привычек добавлено в календарь', { n: n });
+      }
+      const n10 = n % 10;
+      const n100 = n % 100;
+      let key = '✨ +{n} привычек добавлено в календарь';
+      if (n10 === 1 && n100 !== 11) key = '✨ +{n} привычка добавлена в календарь';
+      else if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) key = '✨ +{n} привычки добавлены в календарь';
+      return tf(key, { n: n });
+    }
+
     return {
       LANG_KEY: LANG_KEY,
       get lang() { return lang; },
@@ -170,6 +187,7 @@
       setLang: setLang,
       monthName: monthName,
       monthShort: monthShort,
+      syncedHabitsLabel: syncedHabitsLabel,
       EN: EN,
     };
   }

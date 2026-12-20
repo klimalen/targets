@@ -449,12 +449,11 @@ html.ios-shell .sidebar-appstore{display:none!important}
 .modal-overlay.year-journal-auth-mode .onb-close{
   top:14px;right:14px;
 }
-.year-journal-auth .onb-hero{margin-bottom:14px}
+.year-journal-auth .onb-hero{margin-bottom:12px}
 .year-journal-auth .onb-emoji{margin-bottom:8px}
-.year-journal-auth .onb-subtitle{margin-top:8px}
-.year-journal-auth .onb-steps{margin-bottom:12px;gap:8px}
+.year-journal-auth .onb-subtitle{margin-top:8px;line-height:1.5;font-size:.84rem}
 .year-journal-account{
-  margin:0 0 12px;
+  margin:0 0 16px;
   color:var(--text2);
   font-size:.82rem;
   line-height:1.55;
@@ -476,9 +475,9 @@ html.ios-shell .sidebar-appstore{display:none!important}
   }
   .year-journal-auth .onb-emoji{font-size:2.6rem}
   .year-journal-auth .onb-title{font-size:1.25rem}
-  .year-journal-auth .onb-hero{margin-bottom:16px}
-  .year-journal-auth .onb-steps{margin-bottom:12px;gap:8px}
-  .year-journal-account{font-size:.78rem;margin-bottom:12px}
+  .year-journal-auth .onb-hero{margin-bottom:12px}
+  .year-journal-auth .onb-subtitle{font-size:.82rem;line-height:1.48}
+  .year-journal-account{font-size:.78rem;margin-bottom:14px}
   .year-journal-auth .auth-tabs{margin-bottom:12px}
   .year-journal-auth .form-group{margin-bottom:10px}
   .year-journal-auth .auth-forgot{margin-bottom:10px}
@@ -1360,16 +1359,8 @@ const EN={
   "📖 Годовой дневник": "📖 Year Journal",
   "Годовой дневник": "Year Journal",
   "Итоги и планы": "Review & plans",
-  "Вспомните ключевые моменты и сферы жизни прошедшего года, наметьте план на следующий год и храните все годовые итоги в одном месте, только для вас.": "Review the past year's key moments and life areas, plan the next year, and keep every annual review saved privately in one place.",
-  "Вспомните ключевые моменты прошедшего года, наметьте план на следующий и храните все итоги в одном месте.": "Review the past year, plan the next one, and keep every annual review saved privately in one place.",
+  "Вспомните главные моменты и уроки года, оцените сферы жизни на Колесе баланса и наметьте планы с привычками на следующий год. Все итоги хранятся приватно в одном месте.": "Capture the past year's key moments and lessons, rate your life areas on the Wheel of Life, and plan next year's habits. Every annual review stays saved privately in one place.",
   "Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.": "Sign in or create an account to create Year Journals.",
-  "Ключевые моменты": "Key moments",
-  "Зафиксируйте главные события, уроки и итоги прошедшего года": "Capture highlights, lessons, and turning points from the past year",
-  "Сферы жизни": "Life areas",
-  "Оцените баланс сфер и сравните текущий год со следующим": "Rate your life areas and compare this year with next year",
-  "План на следующий год": "Next-year plan",
-  "План и привычки": "Next-year plan & habits",
-  "Привычки на новый год сразу добавятся в ваш трекер": "Habits you pick for the new year sync straight to your calendar",
   "📅 На сегодня": "📅 Today",
   "Мои привычки": "My habits",
   "+ Добавить привычку": "+ Add habit",
@@ -2150,34 +2141,10 @@ function yearJournalTitleHTML(){
   return `Your <span>${t("Годовой дневник")}</span>`;
 }
 function yearJournalHeroHTML(){
-  const areasTitle=lang==='ru'?'Сферы жизни':'Wheel of Life';
   return `<div class="onb-hero">
       <span class="onb-emoji">📖</span>
       <div class="onb-title">${yearJournalTitleHTML()}</div>
-      <p class="onb-subtitle">${t("Вспомните ключевые моменты прошедшего года, наметьте план на следующий и храните все итоги в одном месте.")}</p>
-    </div>
-    <div class="onb-steps">
-      <div class="onb-step">
-        <div class="onb-step-num">1</div>
-        <div class="onb-step-text">
-          <div class="onb-step-title">${t("Ключевые моменты")}</div>
-          <div class="onb-step-desc">${t("Зафиксируйте главные события, уроки и итоги прошедшего года")}</div>
-        </div>
-      </div>
-      <div class="onb-step">
-        <div class="onb-step-num">2</div>
-        <div class="onb-step-text">
-          <div class="onb-step-title">${areasTitle}</div>
-          <div class="onb-step-desc">${t("Оцените баланс сфер и сравните текущий год со следующим")}</div>
-        </div>
-      </div>
-      <div class="onb-step">
-        <div class="onb-step-num">3</div>
-        <div class="onb-step-text">
-          <div class="onb-step-title">${t("План и привычки")}</div>
-          <div class="onb-step-desc">${t("Привычки на новый год сразу добавятся в ваш трекер")}</div>
-        </div>
-      </div>
+      <p class="onb-subtitle">${t("Вспомните главные моменты и уроки года, оцените сферы жизни на Колесе баланса и наметьте планы с привычками на следующий год. Все итоги хранятся приватно в одном месте.")}</p>
     </div>
     <p class="year-journal-account">${t("Чтобы создавать годовые дневники, необходимо войти или зарегистрировать аккаунт.")}</p>`;
 }
