@@ -1,0 +1,195 @@
+name: Synthetic monitoring
+
+on:
+  schedule:
+    # Twice a day, about 07:00 and 15:00 UTC. Schedule uses the default branch.
+    - cron: '0 7 * * *'
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+  deployment_status:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: synthetic-monitoring
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Production flows
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: monitoring
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: monitoring/package-lock.json
+
+      - name: Require monitor secrets
+        id: secrets
+        env:
+          MONITOR_EMAIL: ${{ secrets.MONITOR_EMAIL }}
+          MONITOR_PASSWORD: ${{ secrets.MONITOR_PASSWORD }}
+        run: |
+          if [ -z "$MONITOR_EMAIL" ] || [ -z "$MONITOR_PASSWORD" ]; then
+            echo "::error::Add repository secrets MONITOR_EMAIL and MONITOR_PASSWORD. Do not print their values."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run production flows
+        id: test
+        env:
+          MONITOR_EMAIL: ${{ secrets.MONITOR_EMAIL }}
+          MONITOR_PASSWORD: ${{ secrets.MONITOR_PASSWORD }}
+          MONITOR_BASE_URL: https://your-habits-calendar.vercel.app
+        run: npx playwright test
+
+      - name: Redact secrets from failure artifacts
+        if: failure()
+        env:
+          MONITOR_PASSWORD: ${{ secrets.MONITOR_PASSWORD }}
+        run: node redact-artifacts.mjs
+
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoring-failure-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            monitoring/test-results
+            monitoring/playwright-report
+
+      - name: Open or update the monitoring issue
+        if: failure()
+        uses: actions/github-script@v7
+        env:
+          SECRETS_OUTCOME: ${{ steps.secrets.outcome }}
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const missingSecrets = process.env.SECRETS_OUTCOME === 'failure';
+            const title = missingSecrets
+              ? 'Synthetic monitoring is blocked: add MONITOR_EMAIL and MONITOR_PASSWORD'
+              : 'Synthetic monitoring failed on production';
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const body = missingSecrets
+              ? [
+                  'Synthetic monitoring did not run because the repository secrets are missing.',
+                  '',
+                  'Add `MONITOR_EMAIL` and `MONITOR_PASSWORD`, then re-run this workflow.',
+                  `The monitor account is alenaksenova+monitor@gmail.com.`,
+                  '',
+                  `- Run: ${runUrl}`,
+                ].join('\n')
+              : [
+                  'Production synthetic monitoring failed.',
+                  '',
+                  `- Run: ${runUrl}`,
+                  `- Event: \`${context.eventName}\``,
+                  `- SHA: \`${context.sha}\``,
+                  '',
+                  'The check signs in as the monitor account, creates a habit named `monitor-test`, marks today, reloads, deletes that habit, and signs out.',
+                  'Screenshot and trace artifacts on the run have the monitor password redacted.',
+                ].join('\n');
+
+            try {
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: 'monitoring',
+                color: 'b60205',
+                description: 'Synthetic production monitoring',
+              });
+            } catch (error) {
+              if (error.status !== 422) throw error;
+            }
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'open',
+              labels: 'monitoring',
+              per_page: 20,
+            });
+            const existing = issues.find((issue) => issue.title === title) || issues[0];
+            if (existing) {
+              if (existing.title !== title) {
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  title,
+                });
+              }
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: existing.number,
+                body: `Still failing.\n\n${body}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner,
+                repo,
+                title,
+                body,
+                labels: ['monitoring'],
+              });
+            }
+
+      - name: Close the monitoring issue
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const titles = new Set([
+              'Synthetic monitoring failed on production',
+              'Synthetic monitoring is blocked: add MONITOR_EMAIL and MONITOR_PASSWORD',
+            ]);
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'open',
+              labels: 'monitoring',
+              per_page: 20,
+            });
+            for (const issue of issues) {
+              if (!titles.has(issue.title)) continue;
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: issue.number,
+                body: `Production synthetic monitoring passed: ${runUrl}`,
+              });
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: issue.number,
+                state: 'closed',
+                state_reason: 'completed',
+              });
+            }
