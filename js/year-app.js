@@ -1324,7 +1324,7 @@
       renderList();
       return;
     }
-    reviewYear = Model.defaultReviewYear();
+    reviewYear = readYearFromUrl();
     writeYearToUrl(reviewYear);
     await loadReview(reviewYear);
   }

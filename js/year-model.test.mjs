@@ -92,11 +92,27 @@ test('empty saved habits become one blank row', () => {
   assert.equal(review.habits[0].text, '');
 });
 
-test('default review year is the current calendar year', () => {
+test('default review year is the current calendar year outside January', () => {
   assert.equal(YearReviewModel.defaultReviewYear(new Date('2026-12-20T12:00:00Z')), 2026);
+  assert.equal(YearReviewModel.defaultReviewYear(new Date(2027, 1, 1)), 2027);
+  assert.equal(YearReviewModel.defaultReviewYear(new Date(2027, 11, 31)), 2027);
   assert.equal(YearReviewModel.clampYear(2025), 2025);
   assert.equal(YearReviewModel.clampYear(1999), null);
   assert.ok(YearReviewModel.yearChoices(new Date('2026-06-01')).includes(2025));
+});
+
+test('default review year is the previous year throughout January', () => {
+  assert.equal(YearReviewModel.defaultReviewYear(new Date(2027, 0, 1)), 2026);
+  assert.equal(YearReviewModel.defaultReviewYear(new Date(2027, 0, 15)), 2026);
+  assert.equal(YearReviewModel.defaultReviewYear(new Date(2027, 0, 31, 23, 59, 59)), 2026);
+});
+
+test('year choices in January still include the previous year and the current year', () => {
+  const january = new Date(2027, 0, 10);
+  const choices = YearReviewModel.yearChoices(january);
+  assert.deepEqual(choices, [2022, 2023, 2024, 2025, 2026, 2027, 2028]);
+  assert.ok(choices.includes(YearReviewModel.defaultReviewYear(january)));
+  assert.ok(choices.includes(2027));
 });
 
 test('legacy reviews without completedAt stay readable', () => {
@@ -144,4 +160,11 @@ test('next uncreated year prefers the current year, then a free later year', () 
   assert.equal(YearReviewModel.nextUncreatedYear([], now), 2026);
   assert.equal(YearReviewModel.nextUncreatedYear([2026], now), 2027);
   assert.equal(YearReviewModel.nextUncreatedYear([2026, 2027], now), 2025);
+});
+
+test('next uncreated year in January prefers the previous review year', () => {
+  const now = new Date(2027, 0, 8);
+  assert.equal(YearReviewModel.nextUncreatedYear([], now), 2026);
+  assert.equal(YearReviewModel.nextUncreatedYear([2026], now), 2028);
+  assert.equal(YearReviewModel.nextUncreatedYear([2026, 2028], now), 2027);
 });
