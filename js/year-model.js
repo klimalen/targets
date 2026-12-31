@@ -176,13 +176,20 @@
     return n;
   }
 
-  function defaultReviewYear(now) {
+  function calendarYear(now) {
     const date = now instanceof Date ? now : new Date();
     return date.getFullYear();
   }
 
+  function defaultReviewYear(now) {
+    const date = now instanceof Date ? now : new Date();
+    const year = date.getFullYear();
+    if (date.getMonth() === 0) return clampYear(year - 1) || year;
+    return year;
+  }
+
   function yearChoices(now) {
-    const current = defaultReviewYear(now);
+    const current = calendarYear(now);
     const years = [];
     for (let y = current - 5; y <= current + 1; y++) {
       if (y >= MIN_YEAR && y <= MAX_YEAR) years.push(y);
